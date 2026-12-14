@@ -1,0 +1,358 @@
+<!-- Erzeugt von werkzeuge/md_bauen.py aus werkzeuge/pdf_bauen.py – hier nicht von Hand ändern. -->
+
+Als PDF zum Ausdrucken: [ir_sender_loetanleitung.pdf](ir_sender_loetanleitung.pdf)
+
+# IR-Sender mit ESP32 – Lötanleitung
+
+*Lochraster 60 × 40 mm · 4 IR-LEDs · IR-Empfänger · Status-LED · Stand 14.12.2026*
+
+<p><img src="bilder/00_uebersicht.png" width="88%"></p>
+
+*Fertig bestückte Platte, ESP32 abgenommen. Der ESP steckt später in den beiden schwarzen Buchsenleisten.*
+
+### So liest du die Pläne
+
+- Jedes Loch hat eine Adresse **(Spalte, Reihe)**. **Spalte 1–20** zählt vom **USB-Ende** aus, **Reihe 1–14** von hinten nach vorn. Reihe 1 und 10 sind die Buchsenleisten, die LEDs sitzen vorn in Reihe 12–14.
+- **Oberseite** = Bauteilseite. **Unterseite** = Lötseite, hier liegen Brücken und Drähte.
+- Die Platte **immer über die lange Kante drehen**. Dann bleibt das USB-Ende rechts, nur vorn und hinten tauschen. Genau so sind die Pläne der Unterseite gezeichnet.
+- In jedem Schritt ist **Neues farbig**, schon Verbautes grau. **Rote Kreise** sind die Lötstellen dieses Schritts.
+- Am Rand der Pläne steht unter jeder Spalte, welcher ESP-Pin dort in Reihe 10 steckt. **SD2, SD3 und G12** (Spalte 3, 4, 7) sind tabu: keine Brücke, kein Zinn daneben.
+
+---
+
+## Teile und Werkzeug
+
+| Teil | Anzahl | Hinweis |
+|---|---|---|
+| ESP32-DevKitC, 38 Pin (ESP-32S, USB-C) | 1 | wird nur gesteckt |
+| Buchsenleiste 2,54 mm, je 19 Pole | 2 | aus 40er-Leiste schneiden (Schritt 1) |
+| Lochraster 60 × 40 mm | 1 | 14 × 20 Löcher |
+| IR-LED TSAL6200 (5 mm) | 4 | langes Bein = Anode (A) |
+| IR-Empfänger TSOP4838 | 1 | Linse (Kuppel) nach vorn |
+| Transistor BC337-40 | 1 | flache Seite nach vorn |
+| LED 5 mm, beliebige Farbe | 1 | Status |
+| Widerstand 22 Ω | 2 | je eine LED-Reihe |
+| Widerstand 220 Ω | 1 | Status-LED |
+| Widerstand 470 Ω | 1 | Basis |
+| Elko 100–220 µF, ≥ 6,3 V, Ø ≤ 6,3 mm | 1 | Streifen = Minus |
+| Silikonlitze 30 AWG (0,05 mm²), 6 Farben | ca. 50 cm | Farben und Längen: Abschnitt „Draht, Farben und Höhen“ |
+| Gehäuse: Wanne + Haube | 1 | druck/ir_sender_wanne.stl, …_haube.stl |
+
+| Werkzeug | Warum |
+|---|---|
+| Lötkolben 330–350 °C, Meißelspitze | gibt die Wärme besser ab als eine Nadelspitze |
+| Lötzinn 0,5–0,8 mm mit Flussmittelkern | bleihaltig (Sn60Pb40) fließt leichter |
+| Flussmittelstift | für Brücken und nachgelötete Drähte |
+| Entlötlitze oder Entlötpumpe | zum Korrigieren |
+| Seitenschneider (bündig), Flachzange, Pinzette | Beine kürzen, biegen, halten |
+| Dritte Hand | Platte halten |
+| Multimeter mit Durchgangsprüfer | Prüfen vor dem ersten Einschalten |
+| Schutzbrille | abgeschnittene Beine fliegen |
+
+### Eine gute Lötstelle
+
+1. Spitze so ansetzen, dass sie **Lötauge und Bein zugleich** berührt, 1–2 s warten.
+2. Zinn an die **Gegenseite** des Beins halten, nicht an die Spitze. Es fließt zur Wärme.
+3. Wenig Zinn, bis ein kleiner **glänzender Kegel** steht. Erst Zinn weg, dann Kolben weg.
+4. Nicht bewegen, bis es erstarrt ist. Matt und kugelig = kalte Lötstelle: kurz nachwärmen.
+5. Insgesamt 2–3 s. LEDs, TSOP und Transistor nie länger als 3 s am Stück heizen.
+
+> ⚠️ **Abgeschnittene Widerstandsbeine aufheben** – sie sind die Brücken in Schritt 6.
+
+---
+
+## Draht, Farben und Höhen
+
+### Womit wird verbunden?
+
+- **Bauteilbeine** stecken in den Löchern und werden direkt gelötet.
+- **Blanke Brücken** (abgeschnittene Widerstandsbeine) verbinden Löcher, die direkt nebeneinander oder in einer Linie liegen – 6 Stück, Schritt 6.
+- **Isolierte Drähte** nur dort, wo ein Weg andere Lötstellen kreuzt oder länger ist – 13 Stück, Schritt 7 und 8.
+
+### Welcher Draht? Die 30-AWG-Silikonlitze, nicht die Dupont-Kabel
+
+- **Strom reicht:** Der stärkste Draht trägt rund 160 mA (eine LED-Reihe). 30 AWG verträgt auf wenigen Zentimetern deutlich mehr. Die 5V-Versorgung des ESP läuft über seinen eigenen Pin, nicht über die Drähte.
+- **Platz:** Unter der Platte sind im Gehäuse 3,5 mm frei, an der engsten Stelle bleiben nach den Drähten nur rund 1 mm. Die Silikonlitze ist ca. 0,6 mm dick, eine Dupont-Ader ca. 1,3 mm – zwei gekreuzte Dupont-Adern wären schon zu hoch.
+- **Hitze:** Silikon schmilzt nicht am Lötkolben, PVC (Dupont) schon. Das verzeiht Anfängerfehler.
+- Dupont-Kabel eignen sich gut zum **Üben** auf der Restplatte.
+
+### Silikonlitze abisolieren
+
+- Nur **2 mm** abisolieren. Die Isolierung ist weich: mit dem Daumennagel gegen den Zeigefinger kneifen und abziehen, oder Abisolierzange in der kleinsten Kerbe (0,25 mm).
+- Die feinen Adern sofort verdrillen und **vorverzinnen** – dann spleißt nichts auf.
+- Länge nach der Tabelle in Schritt 7/8 zuschneiden. Sie enthält je Ende 1,5 mm für den Weg zum Lötauge und 4 mm Zugabe.
+
+### Farbcode
+
+| Farbe | Bedeutung | Drähte |
+|---|---|---|
+| **rot** | 5 V | 07, 11 |
+| **schwarz** | Masse (GND) | 05, 06, 12 |
+| **weiß** | 3,3 V | 04 |
+| **blau** | Signale vom/zum ESP (GPIO32-Basis, GPIO14) | 02, 13 |
+| **grün** | Status-LED | 03 |
+| **gelb** | Strom durch die IR-LEDs | 01, 08, 09, 10 |
+| blank (Beinreste) | kurze Brücken über benachbarte Löcher | 6 Brücken |
+
+### Höhenregel für die Unterseite
+
+| Was | Wie weit unten herausstehen lassen |
+|---|---|
+| Beine von Widerständen, Elko, LEDs, TSOP, BC337 | nach dem Löten auf **1 mm** kürzen (bündiger Seitenschneider) |
+| Stifte der Buchsenleisten | **nicht kürzen** (ragen ca. 1,5 mm heraus). Nur wenn länger als 2,5 mm: auf 1,5 mm kürzen |
+| Drähte | flach an der Platte, an einer Stelle höchstens **zwei** Drähte übereinander |
+| Lötstellen | kleiner Kegel, keine Kugel |
+
+---
+
+## Schritt 1 – Vorbereiten
+
+### Buchsenleisten kürzen
+
+1. Bei der 40er-Leiste die **20. Kammer** abzählen – sie wird geopfert. So entstehen zwei Stücke mit je 19 Polen.
+2. Den Kontakt der 20. Kammer mit der Flachzange unten am Bein herausziehen (klemmt er, von oben mit einer Nadel nachdrücken).
+3. Mitten durch die leere Kammer schneiden: Seitenschneider mit der flachen Seite zum Teil, das du behältst, oder mit dem Cutter von beiden Seiten einritzen und brechen.
+4. Die Schnittkante auf flach aufgelegtem Schleifpapier glatt ziehen.
+
+### Platte vorbereiten
+
+1. Mit Bleistift **„USB“** an die rechte Kante schreiben und auf der Oberseite **„oben“**.
+2. Am Rand Reihe 1, 10 und 12 markieren. Dann verzählst du dich nicht.
+3. Erst auf einer Restplatte üben: fünf Widerstandsbeine, eine Brücke über drei Löcher, einen Draht. Eine halbe Stunde Übung spart später Nacharbeit.
+
+<p><img src="bilder/p00_oben_gesamt.png" width="97%"></p>
+
+*Gesamtplan der Oberseite – zum Ausdrucken und Abhaken.*
+
+---
+
+## Schritt 2 – Widerstände und Elko
+
+Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, kommen die flachsten Teile zuerst.
+
+<p><img src="bilder/02_widerstaende.png" width="32%"> <img src="bilder/p02_widerstaende.png" width="66%"></p>
+
+| Teil | Loch 1 | Loch 2 | □ |
+|---|---|---|---|
+| 22 Ω (Reihe A, für IR 1 + IR 2) | (1, 9) | (1, 5) | □ |
+| 22 Ω (Reihe B, für die Eck-LEDs) | (3, 8) | (3, 4) | □ |
+| 220 Ω (Status-LED) | (5, 9) | (5, 5) | □ |
+| 470 Ω (Basis) | (13, 9) | (13, 5) | □ |
+| Elko 100 µF, liegend, Körper nach hinten | + (9, 8) | − (10, 8) | □ |
+
+<p><img src="bilder/d2_widerstand_leiste_seite.png" width="49%"> <img src="bilder/d3_elko_seite.png" width="49%"></p>
+
+*Links: Widerstand liegt flach unter dem späteren ESP (grau). Rechts: Elko liegend, Beine direkt am Körper abgewinkelt.*
+
+1. Widerstand: Beine **direkt am Körper** (1–2 mm) rechtwinklig biegen, sodass sie 4 Löcher auseinander passen (10,2 mm). Ganz durchstecken, der Körper **liegt auf**.
+2. Auf der Unterseite die Beine leicht **nach außen spreizen** (45°), dann fällt nichts heraus, wenn du die Platte drehst.
+3. Elko: Der **Streifen** auf dem Gehäuse markiert **Minus** → Spalte 10. Beide Beine ca. **1 mm hinter dem Gehäuse** um 90° biegen, durchstecken, bis der Körper flach nach hinten auf der Platte liegt.
+4. Löten, Beine unten auf **1 mm** kürzen, **Reste aufheben** (gerade Stücke ≥ 8 mm sind Brücken für Schritt 6).
+
+---
+
+## Schritt 3 – Buchsenleisten
+
+<p><img src="bilder/03_leisten.png" width="32%"> <img src="bilder/p03_leisten.png" width="66%"></p>
+
+| Leiste | Löcher | □ |
+|---|---|---|
+| vordere Leiste (5V/3V3-Seite des ESP) | Reihe 10, Spalte 1–19 | □ |
+| hintere Leiste | Reihe 1, Spalte 1–19 | □ |
+
+1. Spalte 20 bleibt bei beiden Leisten frei.
+2. Die Leiste **bis zum Anschlag** einstecken: Der Kunststoff liegt plan auf der Platte, die Stifte ragen unten ca. 1,5 mm heraus. **Nicht kürzen.**
+3. Den ESP in **beide** Leisten stecken, USB-Buchse nach rechts, und das Ganze in die Platte setzen. Der ESP ist die Lehre für den Abstand der Leisten.
+4. Erst je **einen Stift an beiden Enden** jeder Leiste anlöten. Prüfen, ob beide Leisten gerade und plan aufliegen.
+5. Dann die übrigen 17 Stifte je Leiste löten.
+6. **ESP wieder abziehen.** Bis Schritt 10 bleibt er draußen.
+
+> ⚠️ Kritisch: Spalte 3, 4 und 7 in Reihe 10 (SD3, SD2, GPIO12). Dort darf kein Zinn zum Nachbarloch laufen – GPIO12 hat beim Start eine Sonderfunktion, eine Brücke dort verhindert das Booten.
+
+---
+
+## Schritt 4 – IR-Empfänger und Transistor
+
+<p><img src="bilder/04_tsop_bc337.png" width="32%"> <img src="bilder/p04_tsop_bc.png" width="66%"></p>
+
+| Teil | Beine | Ausrichtung | □ |
+|---|---|---|---|
+| TSOP4838 | OUT (6, 12) · GND (7, 12) · VS (8, 12) | Kuppel (Linse) nach **vorn** | □ |
+| BC337 | C (17, 12) · B (18, 12) · E (19, 12) | flache Seite nach **vorn** | □ |
+
+<p><img src="bilder/d4_tsop_bc337_nah.png" width="62%"></p>
+
+*TSOP (links, Kuppel nach vorn) und BC337 (rechts, flache Seite nach vorn) zwischen Leiste und LEDs.*
+
+1. **TSOP:** Von vorn auf die Kuppel geschaut sind die Beine von links nach rechts OUT – GND – VS. **Bis zum Anschlag** einstecken (die Beine werden kurz unter dem Körper breiter, dort sitzt er auf). So liegt die Linse hinter dem Fenster der Haube.
+2. **BC337:** Von vorn auf die flache Seite geschaut sind die Beine von links nach rechts C – B – E. **Nicht ganz durchdrücken**: ca. 3 mm Bein zwischen Körper und Platte lassen, die Beine gerade, nicht gespreizt. Die Höhe ist unkritisch, darüber sind 8 mm Luft.
+3. Jeweils das mittlere Bein zuerst löten, Sitz prüfen, dann die äußeren. Höchstens 3 s je Bein. Unten auf 1 mm kürzen.
+
+*Gegenprobe vor dem Einlöten: Die Pinbelegung steht auf dem Datenblatt des Herstellers. Beim BC337 hilft der Diodentest des Multimeters: Rot an B, Schwarz an C bzw. E zeigt je ca. 0,6–0,7 V.*
+
+---
+
+## Schritt 5 – LEDs, ausgerichtet in der Wanne
+
+<p><img src="bilder/05_leds.png" width="32%"> <img src="bilder/p05_leds.png" width="53%"></p>
+
+| LED | Anode A (langes Bein) | Kathode K | Richtung | □ |
+|---|---|---|---|---|
+| IR 1 | (12, 12) | (13, 12) | geradeaus | □ |
+| IR 2 | (15, 12) | (16, 12) | 20° nach oben | □ |
+| IR Ecke rechts | (1, 13) | (1, 14) | 45° nach rechts vorn | □ |
+| IR Ecke links | (20, 13) | (20, 14) | 45° nach links vorn | □ |
+| Status | (4, 12) | (3, 12) | geradeaus | □ |
+
+<p><img src="bilder/d1_led_schnitt.png" width="45%"></p>
+
+*Schnitt durch IR 1 in Wanne und Haube: Die LED liegt waagerecht im Schlitz, ihre Beine knicken direkt hinter dem Bund nach unten durch die Platte. Der Bund schwebt 0,1 mm über der Platte.*
+
+> ⚠️ **Vor dem Biegen die Anode markieren** (z. B. Edding-Punkt auf dem langen Bein). Nach dem Biegen und Kürzen sind beide Beine gleich lang. Zweites Merkmal: Die **abgeflachte Stelle am Bund** liegt auf der Seite der Kathode.
+
+Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wanne als Lehre** vor:
+
+1. Platte ohne LEDs in die Wanne legen.
+2. LED von oben in ihren Schlitz legen, Kuppel nach außen. Die Beine zeigen nach hinten über die Platte.
+3. Jedes Bein mit der Pinzette **ca. 1 mm hinter dem Bund** rechtwinklig nach unten biegen und in sein Loch stecken (die Löcher liegen direkt hinter dem Bund). Bei den Eck-LEDs laufen die Beine schräg nach hinten zu ihren Löchern. Nicht ganz durchziehen: Die LED muss im Schlitz liegen, nicht auf der Platte.
+4. Alle fünf LEDs so einsetzen. Jede LED von **oben** mit einem Punkt Zinn am Lötauge anheften (die Platte ist beidseitig).
+5. Platte herausnehmen, auf der Unterseite fertig löten, Beine kürzen.
+6. Probe: Platte wieder einlegen – alle LEDs müssen ohne Druck in ihren Schlitzen liegen.
+
+---
+
+## Schritt 6 – Lötbrücken auf der Unterseite
+
+<p><img src="bilder/p06_bruecken.png" width="88%"></p>
+
+| Brücke | Löcher | verbindet | □ |
+|---|---|---|---|
+| 5V | (1, 10) – (1, 9) | 5V-Pin → 22 Ω Reihe A | □ |
+| GPIO13 | (5, 10) – (5, 9) | GPIO13 → 220 Ω | □ |
+| GPIO32 | (13, 10) – (13, 9) | GPIO32 → 470 Ω | □ |
+| GND Status | (2, 10) – (2, 11) – (2, 12) – (3, 12) | GND → Kathode Status-LED | □ |
+| IR 1 → IR 2 | (13, 12) – (14, 12) – (15, 12) | Kathode IR 1 → Anode IR 2 | □ |
+| IR 2 → C | (16, 12) – (17, 12) | Kathode IR 2 → Kollektor | □ |
+
+1. Ein abgeschnittenes Widerstandsbein gerade ziehen, flach über die Lötaugen legen und an **jedem** Auge anlöten.
+2. Bei zwei benachbarten Löchern genügt es, die beiden Beinreste zueinander zu biegen und zu verlöten.
+3. Wo schon ein Bauteilbein steckt, die Brücke an dessen Lötstelle anlegen und kurz nachwärmen (Flussmittel hilft).
+
+---
+
+## Schritt 7 – Drähte: Signale und Masse
+
+<p><img src="bilder/p07_draehte_a.png" width="88%"></p>
+
+| Nr. | von | nach | Zweck | Farbe | Länge | □ |
+|---|---|---|---|---|---|---|
+| 01 | (1, 5) | (12, 12) | 22 Ω Reihe A → Anode IR 1 | **gelb** | 60 mm | □ |
+| 02 | (13, 5) | (18, 12) | 470 Ω → Basis | **blau** | 45 mm | □ |
+| 03 | (5, 5) | (4, 12) | 220 Ω → Anode Status | **grün** | 35 mm | □ |
+| 04 | (19, 10) | (8, 12) | 3V3-Pin → TSOP VS | **weiß** | 45 mm | □ |
+| 05 | (6, 10) | (7, 12) | GND-Pin → TSOP GND | **schwarz** | 20 mm | □ |
+| 06 | (7, 12) | (19, 12) | TSOP GND → Emitter | **schwarz** | 45 mm | □ |
+| 13 | (8, 10) | (6, 12) | GPIO14 → TSOP OUT | **blau** | 25 mm | □ |
+
+1. Draht nach der Tabelle zuschneiden, an beiden Enden 2 mm abisolieren, vorverzinnen.
+2. Die Löcher an den Enden sind schon belegt. Das verzinnte Ende **flach an den Beinstumpf** bzw. Leistenstift legen, mit der Pinzette halten und die vorhandene Lötstelle kurz nachwärmen, bis das Zinn den Draht umschließt.
+3. Erst das eine Ende löten, Draht entlang des Plans an die Platte legen, an den Ecken mit dem Fingernagel scharf knicken, dann das andere Ende kürzen und löten.
+4. Draht flach an der Platte führen. Kreuzungen sind erlaubt, die Drähte sind isoliert.
+5. Nach jedem Draht im Plan abhaken.
+
+---
+
+## Schritt 8 – Drähte: 5V, Elko und Eck-LEDs
+
+<p><img src="bilder/p08_draehte_b.png" width="88%"></p>
+
+| Nr. | von | nach | Zweck | Farbe | Länge | □ |
+|---|---|---|---|---|---|---|
+| 07 | (1, 9) | (3, 8) | 5V → 22 Ω Reihe B | **rot** | 20 mm | □ |
+| 08 | (3, 4) | (1, 13) | 22 Ω Reihe B → Anode Ecke rechts | **gelb** | 40 mm | □ |
+| 09 | (1, 14) | (20, 13) | Kathode Ecke rechts → Anode Ecke links | **gelb** | 65 mm | □ |
+| 10 | (20, 14) | (17, 12) | Kathode Ecke links → Kollektor | **gelb** | 30 mm | □ |
+| 11 | (3, 8) | (9, 8) | 5V → Elko + | **rot** | 30 mm | □ |
+| 12 | (10, 8) | (6, 10) | Elko − → GND-Pin | **schwarz** | 30 mm | □ |
+
+> ⚠️ Draht 09 und 10 laufen an der Vorderkante entlang zu den Eck-LEDs. Alle Drähte müssen flach liegen: Unter der Platte ist an der engsten Stelle nur rund 1 mm Luft bis zum Boden.
+
+---
+
+## Schritt 9 – Prüfen, bevor der ESP draufkommt
+
+<p><img src="bilder/d5_unterseite_schraeg.png" width="49%"> <img src="bilder/p09_unten_gesamt.png" width="49%"></p>
+
+### Sichtprüfung
+
+- Platte gegen das Licht halten, mit Lupe oder Handy-Zoom jede Lötstelle ansehen: glänzend, kegelförmig, kein Zinn zum Nachbarloch.
+- Besonders Reihe 10, Spalte 3, 4 und 7 (SD3, SD2, GPIO12).
+- Beinreste ≤ 1 mm, Drähte flach.
+
+### Durchgangsprüfung mit dem Multimeter
+
+| Netz | Diese Löcher müssen untereinander Durchgang haben | □ |
+|---|---|---|
+| 5V | (1, 10) · (1, 9) · (3, 8) · Elko + (9, 8) | □ |
+| GND | (2, 10) · (6, 10) · Elko − (10, 8) · Status K (3, 12) · TSOP GND (7, 12) · Emitter (19, 12) | □ |
+| 3V3 | (19, 10) · TSOP VS (8, 12) | □ |
+| GPIO14 | (8, 10) · TSOP OUT (6, 12) | □ |
+| GPIO32 | (13, 10) · (13, 9) | □ |
+| Basis | (13, 5) · B (18, 12) | □ |
+| GPIO13 | (5, 10) · (5, 9) | □ |
+| Status A | (5, 5) · (4, 12) | □ |
+| IR-Reihe A | (1, 5) · (12, 12) │ (13, 12) · (15, 12) │ (16, 12) · C (17, 12) | □ |
+| IR-Reihe B | (3, 4) · (1, 13) │ (1, 14) · (20, 13) │ (20, 14) · C (17, 12) | □ |
+
+| Darf KEINEN Durchgang haben | □ |
+|---|---|
+| 5V (1, 10) ↔ GND (2, 10) | □ |
+| 3V3 (19, 10) ↔ GND (2, 10) | □ |
+| 5V (1, 10) ↔ 3V3 (19, 10) | □ |
+| Kollektor (17, 12) ↔ Emitter (19, 12) | □ |
+| (3, 10), (4, 10), (7, 10) ↔ jedes Nachbarloch | □ |
+
+*„│“ trennt Abschnitte, die über eine LED laufen – zwischen ihnen piept der Prüfer nicht.*
+
+---
+
+## Schritt 10 – Erster Start
+
+1. ESP in die Buchsenleisten stecken, **USB-Buchse rechts** am USB-Ende der Platte.
+2. USB-Kabel an ein Netzteil mit mindestens 1 A. Nach 10 s mit dem Finger fühlen: Wird ein Bauteil warm, sofort abziehen.
+3. ESPHome flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED GPIO13).
+4. Status-LED in HA schalten – sie muss leuchten.
+5. **IR-LEDs prüfen:** Einen IR-Befehl senden und dabei mit der **Frontkamera** des Handys auf die LEDs schauen. Die Kamera zeigt IR als violettes Flackern. Alle vier müssen blinken – sie hängen in zwei Reihen, eine dunkle Reihe zeigt also auf deren Draht oder Brücke.
+6. Empfänger prüfen: Eine Fernbedienung auf den TSOP richten, im ESPHome-Log müssen Codes erscheinen.
+
+| Fehlerbild | Wahrscheinliche Ursache |
+|---|---|
+| ESP startet nicht / Bootschleife | Zinn an GPIO12 (Spalte 7) oder 5V–GND-Schluss |
+| Keine IR-LED leuchtet | BC337 verdreht, Draht 02 oder Brücke GPIO32 |
+| Nur IR 1 + IR 2 oder nur die Eck-LEDs | Drähte 07–10 bzw. 01 / Brücken der anderen Reihe |
+| Eine LED einer Reihe dunkel, die andere auch | LED verpolt (langes Bein = Anode) |
+| Empfänger liefert nichts | TSOP verdreht (Kuppel nach vorn, OUT links), Draht 13 oder 04 |
+
+---
+
+## Schritt 11 – Gehäuse
+
+<p><img src="bilder/10_gehaeuse_explodiert.png" width="49%"> <img src="bilder/11_gehaeuse_zu.png" width="49%"></p>
+
+1. Wanne und Haube drucken (keine Stützen nötig; Haube mit der Decke nach unten). Am besten zuerst nur die Wanne drucken und die LED-Passung testen.
+2. Bestückte Platte mit gestecktem ESP **senkrecht von oben** in die Wanne setzen. Die LEDs gleiten in ihre Schlitze, die Platte liegt auf dem umlaufenden Absatz.
+3. USB-Kabel noch nicht einstecken.
+4. Haube senkrecht aufsetzen. Ihre vier Niederhalter drücken die Platte auf den Absatz, der Falz zentriert.
+5. USB-Kabel durch die Öffnung an der Schmalseite einstecken.
+
+| Stelle | Spiel |
+|---|---|
+| Lochraster in der Wanne | 0,5 mm je Seite |
+| LED in ihrer Bohrung | 0,25 mm rundum (IR 2 schräg: 0,15 mm) |
+| Haube auf der Wanne (Falz) | 0,15 mm |
+| ESP zur Haube | 1,4 mm |
+| Niederhalter auf dem Lochraster | 0,1 mm |
+| Unterseite (Drähte) zum Boden | ca. 1 mm an der engsten Stelle |
+| USB-Stecker in der Öffnung (13,6 × 8,6 mm) | 0,28 mm |
+
+*Außenmaß 65,8 × 45,8 × 26,5 mm. Dateien: druck/ir_sender_wanne.stl, druck/ir_sender_haube.stl.*

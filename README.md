@@ -6,6 +6,8 @@ Fernbedienungen und ein zweiteiliges 3D-Druck-Gehäuse. Gesteuert wird er über 
 
 ![Bestückte Platte](anleitung/bilder/00_uebersicht.png)
 
+**→ [Lötanleitung Schritt für Schritt](anleitung/ANLEITUNG.md)** · [als PDF zum Ausdrucken](anleitung/ir_sender_loetanleitung.pdf)
+
 | | |
 |---|---|
 | Platine | Lochraster 60 × 40 mm (14 × 20 Löcher), ESP32-DevKitC 38 Pin in Buchsenleisten |
@@ -20,11 +22,11 @@ Fernbedienungen und ein zweiteiliges 3D-Druck-Gehäuse. Gesteuert wird er über 
 
 | Ordner | Was |
 |---|---|
-| [`anleitung/`](anleitung/) | **[Lötanleitung als PDF](anleitung/ir_sender_loetanleitung.pdf)** (14 Seiten, Schritt für Schritt mit 3D-Ansichten, Lochplänen, Drahtfarben und -längen, Prüftabelle) und alle Bilder |
+| [`anleitung/`](anleitung/) | **[Lötanleitung](anleitung/ANLEITUNG.md)** und dieselbe als [PDF](anleitung/ir_sender_loetanleitung.pdf) (14 Seiten, Schritt für Schritt mit 3D-Ansichten, Lochplänen, Drahtfarben und -längen, Prüftabelle) und alle Bilder |
 | [`druck/`](druck/) | STL und STEP für Wanne und Haube, bereits in Drucklage |
 | [`cad/`](cad/) | FreeCAD-Modelle: `ir_sender.FCStd` (Gehäuse mit Elektronik als Maßreferenz), `ir_sender_loetplan.FCStd` (jedes Bauteil, jede Brücke, jeder Draht einzeln) |
 | [`esphome/`](esphome/) | ESPHome-Konfiguration und Vorlage für `secrets.yaml` |
-| [`werkzeuge/`](werkzeuge/) | Python-Skripte für Lochpläne, PDF und Netzliste |
+| [`werkzeuge/`](werkzeuge/) | Python-Skripte für Lochpläne, PDF, Markdown-Anleitung und Netzliste |
 
 ## Schaltung
 
@@ -72,10 +74,11 @@ in der YAML als Hinweis vermerkt, weil die Komponente noch experimentell ist.
 python3 -m venv .venv && .venv/bin/pip install -r werkzeuge/requirements.txt
 .venv/bin/python werkzeuge/plaene.py      # Lochpläne + Drahtlängen
 .venv/bin/python werkzeuge/pdf_bauen.py   # PDF
+.venv/bin/python werkzeuge/md_bauen.py    # anleitung/ANLEITUNG.md aus demselben Inhalt
 .venv/bin/python werkzeuge/netzliste.py   # Gegenprobe: Netze aus dem Lötplan
 ```
 
-Die 3D-Ansichten stammen aus den FreeCAD-Modellen. Die Schrift ist Arial (macOS) oder DejaVu Sans (Linux).
+Der Text der Anleitung steht nur einmal, in `pdf_bauen.py`; `ANLEITUNG.md` wird daraus erzeugt und nicht von Hand geändert. Die 3D-Ansichten stammen aus den FreeCAD-Modellen. Die Schrift ist Arial (macOS) oder DejaVu Sans (Linux).
 
 ## Stand
 

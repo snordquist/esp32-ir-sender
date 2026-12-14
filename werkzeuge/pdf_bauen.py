@@ -136,7 +136,7 @@ story += [P("Teile und Werkzeug", "h1"),
                  ["IR-LED TSAL6200 (5 mm)", "4", "langes Bein = Anode (A)"],
                  ["IR-Empfänger TSOP4838", "1", "Linse (Kuppel) nach vorn"],
                  ["Transistor BC337-40", "1", "flache Seite nach vorn"],
-                 ["LED 5 mm, beliebige Farbe", "1", "Status"],
+                 ["LED 5 mm, rot, gelb oder grün", "1", "Status; blau/weiß leuchten an 3,3 V nur schwach"],
                  ["Widerstand 22 Ω", "2", "je eine LED-Reihe"],
                  ["Widerstand 220 Ω", "1", "Status-LED"],
                  ["Widerstand 470 Ω", "1", "Basis"],
@@ -162,6 +162,8 @@ story += [P("Teile und Werkzeug", "h1"),
                  "Wenig Zinn, bis ein kleiner <b>glänzender Kegel</b> steht. Erst Zinn weg, dann Kolben weg.",
                  "Nicht bewegen, bis es erstarrt ist. Matt und kugelig = kalte Lötstelle: kurz nachwärmen.",
                  "Insgesamt 2–3 s. LEDs, TSOP und Transistor nie länger als 3 s am Stück heizen."]),
+          P("Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. Nach der Arbeit mit bleihaltigem Lot "
+            "<b>Hände waschen</b>, nicht nebenher essen.", "p"),
           P("<b>Abgeschnittene Widerstandsbeine aufheben</b> – sie sind die Brücken in Schritt 6.", "warn"),
           PageBreak()]
 
@@ -184,7 +186,8 @@ story += [P("Draht, Farben und Höhen", "h1"),
           bullets(["<b>Strom reicht:</b> Der stärkste Draht trägt rund 160 mA (eine LED-Reihe). 30 AWG verträgt auf wenigen Zentimetern "
                    "deutlich mehr. Die 5V-Versorgung des ESP läuft über seinen eigenen Pin, nicht über die Drähte.",
                    "<b>Platz:</b> Unter der Platte sind im Gehäuse 3,5 mm frei, an der engsten Stelle bleiben nach den Drähten nur rund 1 mm. "
-                   "Die Silikonlitze ist ca. 0,6 mm dick, eine Dupont-Ader ca. 1,3 mm – zwei gekreuzte Dupont-Adern wären schon zu hoch.",
+                   "Die Silikonlitze ist deutlich unter 1 mm dick (am besten kurz nachmessen), eine Dupont-Ader ca. 1,3 mm – "
+                   "zwei gekreuzte Dupont-Adern wären schon zu hoch.",
                    "<b>Hitze:</b> Silikon schmilzt nicht am Lötkolben, PVC (Dupont) schon. Das verzeiht Anfängerfehler.",
                    "Dupont-Kabel eignen sich gut zum <b>Üben</b> auf der Restplatte."]),
           P("Silikonlitze abisolieren", "h2"),
@@ -205,11 +208,13 @@ story += [P("Draht, Farben und Höhen", "h1"),
 # ---------- Schritt 1 ----------
 story += [P("Schritt 1 – Vorbereiten", "h1"),
           P("Buchsenleisten kürzen", "h2"),
-          steps(["Bei der 40er-Leiste die <b>20. Kammer</b> abzählen – sie wird geopfert. So entstehen zwei Stücke mit je 19 Polen.",
+          steps(["Bei der 40er-Leiste die <b>20. Kammer</b> abzählen – sie wird geopfert. Danach hast du ein Stück mit 19 und eines mit 20 Polen.",
                  "Den Kontakt der 20. Kammer mit der Flachzange unten am Bein herausziehen (klemmt er, von oben mit einer Nadel nachdrücken).",
                  "Mitten durch die leere Kammer schneiden: Seitenschneider mit der flachen Seite zum Teil, das du behältst, "
                  "oder mit dem Cutter von beiden Seiten einritzen und brechen.",
-                 "Die Schnittkante auf flach aufgelegtem Schleifpapier glatt ziehen."]),
+                 "Beim Stück mit 20 Polen genauso die <b>letzte Kammer</b> opfern: Kontakt herausziehen, durch die leere Kammer schneiden. "
+                 "Jetzt hast du zwei Stücke mit je 19 Polen.",
+                 "Die Schnittkanten auf flach aufgelegtem Schleifpapier glatt ziehen."]),
           P("Platte vorbereiten", "h2"),
           steps(["Mit Bleistift <b>„USB“</b> an die rechte Kante schreiben und auf der Oberseite <b>„oben“</b>.",
                  "Am Rand Reihe 1, 10 und 12 markieren. Dann verzählst du dich nicht.",
@@ -234,8 +239,8 @@ story += [P("Schritt 2 – Widerstände und Elko", "h1"),
           Spacer(1, 2 * mm),
           two_img("d2_widerstand_leiste_seite", "d3_elko_seite", h=45 * mm),
           P("Links: Widerstand liegt flach unter dem späteren ESP (grau). Rechts: Elko liegend, Beine direkt am Körper abgewinkelt.", "s"),
-          steps(["Widerstand: Beine <b>direkt am Körper</b> (1–2 mm) rechtwinklig biegen, sodass sie 4 Löcher auseinander passen "
-                 "(10,2 mm). Ganz durchstecken, der Körper <b>liegt auf</b>.",
+          steps(["Widerstand: Beine <b>direkt am Körper</b> (1–2 mm) rechtwinklig biegen, sodass sie von Reihe 9 bis Reihe 5 passen "
+                 "(4 Raster, 10,2 mm; beim 22 Ω der Reihe B von Reihe 8 bis 4). Ganz durchstecken, der Körper <b>liegt auf</b>.",
                  "Auf der Unterseite die Beine leicht <b>nach außen spreizen</b> (45°), dann fällt nichts heraus, wenn du die Platte drehst.",
                  "Elko: Der <b>Streifen</b> auf dem Gehäuse markiert <b>Minus</b> → Spalte 10. Beide Beine ca. <b>1 mm hinter dem Gehäuse</b> "
                  "um 90° biegen, durchstecken, bis der Körper flach nach hinten auf der Platte liegt.",
@@ -272,7 +277,7 @@ story += [P("Schritt 4 – IR-Empfänger und Transistor", "h1"),
           img("d4_tsop_bc337_nah", width=105 * mm),
           P("TSOP (links, Kuppel nach vorn) und BC337 (rechts, flache Seite nach vorn) zwischen Leiste und LEDs.", "s"),
           steps(["<b>TSOP:</b> Von vorn auf die Kuppel geschaut sind die Beine von links nach rechts OUT – GND – VS. "
-                 "<b>Bis zum Anschlag</b> einstecken (die Beine werden kurz unter dem Körper breiter, dort sitzt er auf). "
+                 "<b>So weit einstecken, bis der Körper aufsitzt.</b> "
                  "So liegt die Linse hinter dem Fenster der Haube.",
                  "<b>BC337:</b> Von vorn auf die flache Seite geschaut sind die Beine von links nach rechts C – B – E. "
                  "<b>Nicht ganz durchdrücken</b>: ca. 3 mm Bein zwischen Körper und Platte lassen, die Beine gerade, nicht gespreizt. "
@@ -305,6 +310,8 @@ story += [P("Schritt 5 – LEDs, ausgerichtet in der Wanne", "h1"),
                  "LED von oben in ihren Schlitz legen, Kuppel nach außen. Die Beine zeigen nach hinten über die Platte.",
                  "Jedes Bein mit der Pinzette <b>ca. 1 mm hinter dem Bund</b> rechtwinklig nach unten biegen und in sein Loch stecken "
                  "(die Löcher liegen direkt hinter dem Bund). Bei den Eck-LEDs laufen die Beine schräg nach hinten zu ihren Löchern. "
+                 "<b>IR 2</b> liegt 20° geneigt im Schlitz: Die Beine erst nach dem Einlegen biegen, sodass sie ohne Zug senkrecht "
+                 "in ihre Löcher gehen – der Knick ist dann flacher als 90°. "
                  "Nicht ganz durchziehen: Die LED muss im Schlitz liegen, nicht auf der Platte.",
                  "Alle fünf LEDs so einsetzen. Jede LED von <b>oben</b> mit einem Punkt Zinn am Lötauge anheften "
                  "(die Platte ist beidseitig).",
@@ -382,7 +389,8 @@ story += [P("Schritt 9 – Prüfen, bevor der ESP draufkommt", "h1"),
           P("Durchgangsprüfung mit dem Multimeter", "h2"),
           table([["Netz", "Diese Löcher müssen untereinander Durchgang haben", BOX],
                  ["5V", "(1, 10) · (1, 9) · (3, 8) · Elko + (9, 8)", BOX],
-                 ["GND", "(2, 10) · (6, 10) · Elko − (10, 8) · Status K (3, 12) · TSOP GND (7, 12) · Emitter (19, 12)", BOX],
+                 ["GND 1", "(2, 10) · Status K (3, 12)", BOX],
+                 ["GND 2", "(6, 10) · Elko − (10, 8) · TSOP GND (7, 12) · Emitter (19, 12)", BOX],
                  ["3V3", "(19, 10) · TSOP VS (8, 12)", BOX],
                  ["GPIO14", "(8, 10) · TSOP OUT (6, 12)", BOX],
                  ["GPIO32", "(13, 10) · (13, 9)", BOX],
@@ -397,14 +405,18 @@ story += [P("Schritt 9 – Prüfen, bevor der ESP draufkommt", "h1"),
                  ["5V (1, 10) ↔ GND (2, 10)", BOX], ["3V3 (19, 10) ↔ GND (2, 10)", BOX], ["5V (1, 10) ↔ 3V3 (19, 10)", BOX],
                  ["Kollektor (17, 12) ↔ Emitter (19, 12)", BOX],
                  ["(3, 10), (4, 10), (7, 10) ↔ jedes Nachbarloch", BOX]], [148 * mm, 12 * mm]),
-          P("„│“ trennt Abschnitte, die über eine LED laufen – zwischen ihnen piept der Prüfer nicht.", "s"),
+          P("„│“ trennt Abschnitte, die über eine LED laufen – zwischen ihnen piept der Prüfer nicht. "
+            "<b>GND 1 und GND 2</b> sind getrennt, solange der ESP nicht steckt: Erst er verbindet seine beiden GND-Stifte "
+            "(2, 10) und (6, 10). Zwischen den Gruppen piept es also noch nicht – das ist richtig.", "s"),
           PageBreak()]
 
 # ---------- Schritt 10 ----------
 story += [P("Schritt 10 – Erster Start", "h1"),
           steps(["ESP in die Buchsenleisten stecken, <b>USB-Buchse rechts</b> am USB-Ende der Platte.",
-                 "USB-Kabel an ein Netzteil mit mindestens 1 A. Nach 10 s mit dem Finger fühlen: Wird ein Bauteil warm, sofort abziehen.",
-                 "ESPHome flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED GPIO13).",
+                 "USB-Kabel an den <b>Rechner</b>. Nach 10 s mit dem Finger fühlen: Wird ein Bauteil warm, sofort abziehen.",
+                 "ESPHome per USB flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED GPIO13). "
+                 "Der erste Flash geht nur über USB, alle weiteren drahtlos.",
+                 "Erst danach an ein Netzteil mit mindestens 1 A umstecken.",
                  "Status-LED in HA schalten – sie muss leuchten.",
                  "<b>IR-LEDs prüfen:</b> Einen IR-Befehl senden und dabei mit der <b>Frontkamera</b> des Handys auf die LEDs schauen. "
                  "Die Kamera zeigt IR als violettes Flackern. Alle vier müssen blinken – sie hängen in zwei Reihen, "
@@ -415,7 +427,7 @@ story += [P("Schritt 10 – Erster Start", "h1"),
                  ["ESP startet nicht / Bootschleife", "Zinn an GPIO12 (Spalte 7) oder 5V–GND-Schluss"],
                  ["Keine IR-LED leuchtet", "BC337 verdreht, Draht 02 oder Brücke GPIO32"],
                  ["Nur IR 1 + IR 2 oder nur die Eck-LEDs", "Drähte 07–10 bzw. 01 / Brücken der anderen Reihe"],
-                 ["Eine LED einer Reihe dunkel, die andere auch", "LED verpolt (langes Bein = Anode)"],
+                 ["Eine Reihe dunkel, obwohl ihre Drähte und Brücken Durchgang haben", "eine LED dieser Reihe verpolt (langes Bein = Anode)"],
                  ["Empfänger liefert nichts", "TSOP verdreht (Kuppel nach vorn, OUT links), Draht 13 oder 04"]],
                 [70 * mm, 100 * mm]),
           PageBreak()]

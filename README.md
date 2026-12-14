@@ -52,7 +52,7 @@ GPIO12, SD2 und SD3 bleiben frei – GPIO12 ist ein Strapping-Pin, eine Lötbrü
 | IR-LED TSAL6200 | 4 |
 | IR-Empfänger TSOP4838 | 1 |
 | Transistor BC337-40 | 1 |
-| LED 5 mm (Status) | 1 |
+| LED 5 mm rot, gelb oder grün (Status) | 1 |
 | Widerstände 22 Ω (2), 220 Ω (1), 470 Ω (1) | 4 |
 | Elko 100–220 µF, ≥ 6,3 V, Ø ≤ 6,3 mm | 1 |
 | Silikonlitze 30 AWG in 6 Farben | ca. 50 cm |

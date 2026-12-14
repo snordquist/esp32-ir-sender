@@ -30,7 +30,7 @@ Als PDF zum Ausdrucken: [ir_sender_loetanleitung.pdf](ir_sender_loetanleitung.pd
 | IR-LED TSAL6200 (5 mm) | 4 | langes Bein = Anode (A) |
 | IR-Empfänger TSOP4838 | 1 | Linse (Kuppel) nach vorn |
 | Transistor BC337-40 | 1 | flache Seite nach vorn |
-| LED 5 mm, beliebige Farbe | 1 | Status |
+| LED 5 mm, rot, gelb oder grün | 1 | Status; blau/weiß leuchten an 3,3 V nur schwach |
 | Widerstand 22 Ω | 2 | je eine LED-Reihe |
 | Widerstand 220 Ω | 1 | Status-LED |
 | Widerstand 470 Ω | 1 | Basis |
@@ -57,6 +57,8 @@ Als PDF zum Ausdrucken: [ir_sender_loetanleitung.pdf](ir_sender_loetanleitung.pd
 4. Nicht bewegen, bis es erstarrt ist. Matt und kugelig = kalte Lötstelle: kurz nachwärmen.
 5. Insgesamt 2–3 s. LEDs, TSOP und Transistor nie länger als 3 s am Stück heizen.
 
+Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. Nach der Arbeit mit bleihaltigem Lot **Hände waschen**, nicht nebenher essen.
+
 > ⚠️ **Abgeschnittene Widerstandsbeine aufheben** – sie sind die Brücken in Schritt 6.
 
 ---
@@ -72,7 +74,7 @@ Als PDF zum Ausdrucken: [ir_sender_loetanleitung.pdf](ir_sender_loetanleitung.pd
 ### Welcher Draht? Die 30-AWG-Silikonlitze, nicht die Dupont-Kabel
 
 - **Strom reicht:** Der stärkste Draht trägt rund 160 mA (eine LED-Reihe). 30 AWG verträgt auf wenigen Zentimetern deutlich mehr. Die 5V-Versorgung des ESP läuft über seinen eigenen Pin, nicht über die Drähte.
-- **Platz:** Unter der Platte sind im Gehäuse 3,5 mm frei, an der engsten Stelle bleiben nach den Drähten nur rund 1 mm. Die Silikonlitze ist ca. 0,6 mm dick, eine Dupont-Ader ca. 1,3 mm – zwei gekreuzte Dupont-Adern wären schon zu hoch.
+- **Platz:** Unter der Platte sind im Gehäuse 3,5 mm frei, an der engsten Stelle bleiben nach den Drähten nur rund 1 mm. Die Silikonlitze ist deutlich unter 1 mm dick (am besten kurz nachmessen), eine Dupont-Ader ca. 1,3 mm – zwei gekreuzte Dupont-Adern wären schon zu hoch.
 - **Hitze:** Silikon schmilzt nicht am Lötkolben, PVC (Dupont) schon. Das verzeiht Anfängerfehler.
 - Dupont-Kabel eignen sich gut zum **Üben** auf der Restplatte.
 
@@ -109,10 +111,11 @@ Als PDF zum Ausdrucken: [ir_sender_loetanleitung.pdf](ir_sender_loetanleitung.pd
 
 ### Buchsenleisten kürzen
 
-1. Bei der 40er-Leiste die **20. Kammer** abzählen – sie wird geopfert. So entstehen zwei Stücke mit je 19 Polen.
+1. Bei der 40er-Leiste die **20. Kammer** abzählen – sie wird geopfert. Danach hast du ein Stück mit 19 und eines mit 20 Polen.
 2. Den Kontakt der 20. Kammer mit der Flachzange unten am Bein herausziehen (klemmt er, von oben mit einer Nadel nachdrücken).
 3. Mitten durch die leere Kammer schneiden: Seitenschneider mit der flachen Seite zum Teil, das du behältst, oder mit dem Cutter von beiden Seiten einritzen und brechen.
-4. Die Schnittkante auf flach aufgelegtem Schleifpapier glatt ziehen.
+4. Beim Stück mit 20 Polen genauso die **letzte Kammer** opfern: Kontakt herausziehen, durch die leere Kammer schneiden. Jetzt hast du zwei Stücke mit je 19 Polen.
+5. Die Schnittkanten auf flach aufgelegtem Schleifpapier glatt ziehen.
 
 ### Platte vorbereiten
 
@@ -144,7 +147,7 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 
 *Links: Widerstand liegt flach unter dem späteren ESP (grau). Rechts: Elko liegend, Beine direkt am Körper abgewinkelt.*
 
-1. Widerstand: Beine **direkt am Körper** (1–2 mm) rechtwinklig biegen, sodass sie 4 Löcher auseinander passen (10,2 mm). Ganz durchstecken, der Körper **liegt auf**.
+1. Widerstand: Beine **direkt am Körper** (1–2 mm) rechtwinklig biegen, sodass sie von Reihe 9 bis Reihe 5 passen (4 Raster, 10,2 mm; beim 22 Ω der Reihe B von Reihe 8 bis 4). Ganz durchstecken, der Körper **liegt auf**.
 2. Auf der Unterseite die Beine leicht **nach außen spreizen** (45°), dann fällt nichts heraus, wenn du die Platte drehst.
 3. Elko: Der **Streifen** auf dem Gehäuse markiert **Minus** → Spalte 10. Beide Beine ca. **1 mm hinter dem Gehäuse** um 90° biegen, durchstecken, bis der Körper flach nach hinten auf der Platte liegt.
 4. Löten, Beine unten auf **1 mm** kürzen, **Reste aufheben** (gerade Stücke ≥ 8 mm sind Brücken für Schritt 6).
@@ -184,7 +187,7 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 
 *TSOP (links, Kuppel nach vorn) und BC337 (rechts, flache Seite nach vorn) zwischen Leiste und LEDs.*
 
-1. **TSOP:** Von vorn auf die Kuppel geschaut sind die Beine von links nach rechts OUT – GND – VS. **Bis zum Anschlag** einstecken (die Beine werden kurz unter dem Körper breiter, dort sitzt er auf). So liegt die Linse hinter dem Fenster der Haube.
+1. **TSOP:** Von vorn auf die Kuppel geschaut sind die Beine von links nach rechts OUT – GND – VS. **So weit einstecken, bis der Körper aufsitzt.** So liegt die Linse hinter dem Fenster der Haube.
 2. **BC337:** Von vorn auf die flache Seite geschaut sind die Beine von links nach rechts C – B – E. **Nicht ganz durchdrücken**: ca. 3 mm Bein zwischen Körper und Platte lassen, die Beine gerade, nicht gespreizt. Die Höhe ist unkritisch, darüber sind 8 mm Luft.
 3. Jeweils das mittlere Bein zuerst löten, Sitz prüfen, dann die äußeren. Höchstens 3 s je Bein. Unten auf 1 mm kürzen.
 
@@ -214,7 +217,7 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 1. Platte ohne LEDs in die Wanne legen.
 2. LED von oben in ihren Schlitz legen, Kuppel nach außen. Die Beine zeigen nach hinten über die Platte.
-3. Jedes Bein mit der Pinzette **ca. 1 mm hinter dem Bund** rechtwinklig nach unten biegen und in sein Loch stecken (die Löcher liegen direkt hinter dem Bund). Bei den Eck-LEDs laufen die Beine schräg nach hinten zu ihren Löchern. Nicht ganz durchziehen: Die LED muss im Schlitz liegen, nicht auf der Platte.
+3. Jedes Bein mit der Pinzette **ca. 1 mm hinter dem Bund** rechtwinklig nach unten biegen und in sein Loch stecken (die Löcher liegen direkt hinter dem Bund). Bei den Eck-LEDs laufen die Beine schräg nach hinten zu ihren Löchern. **IR 2** liegt 20° geneigt im Schlitz: Die Beine erst nach dem Einlegen biegen, sodass sie ohne Zug senkrecht in ihre Löcher gehen – der Knick ist dann flacher als 90°. Nicht ganz durchziehen: Die LED muss im Schlitz liegen, nicht auf der Platte.
 4. Alle fünf LEDs so einsetzen. Jede LED von **oben** mit einem Punkt Zinn am Lötauge anheften (die Platte ist beidseitig).
 5. Platte herausnehmen, auf der Unterseite fertig löten, Beine kürzen.
 6. Probe: Platte wieder einlegen – alle LEDs müssen ohne Druck in ihren Schlitzen liegen.
@@ -294,7 +297,8 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 | Netz | Diese Löcher müssen untereinander Durchgang haben | □ |
 |---|---|---|
 | 5V | (1, 10) · (1, 9) · (3, 8) · Elko + (9, 8) | □ |
-| GND | (2, 10) · (6, 10) · Elko − (10, 8) · Status K (3, 12) · TSOP GND (7, 12) · Emitter (19, 12) | □ |
+| GND 1 | (2, 10) · Status K (3, 12) | □ |
+| GND 2 | (6, 10) · Elko − (10, 8) · TSOP GND (7, 12) · Emitter (19, 12) | □ |
 | 3V3 | (19, 10) · TSOP VS (8, 12) | □ |
 | GPIO14 | (8, 10) · TSOP OUT (6, 12) | □ |
 | GPIO32 | (13, 10) · (13, 9) | □ |
@@ -312,25 +316,26 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 | Kollektor (17, 12) ↔ Emitter (19, 12) | □ |
 | (3, 10), (4, 10), (7, 10) ↔ jedes Nachbarloch | □ |
 
-*„│“ trennt Abschnitte, die über eine LED laufen – zwischen ihnen piept der Prüfer nicht.*
+*„│“ trennt Abschnitte, die über eine LED laufen – zwischen ihnen piept der Prüfer nicht. **GND 1 und GND 2** sind getrennt, solange der ESP nicht steckt: Erst er verbindet seine beiden GND-Stifte (2, 10) und (6, 10). Zwischen den Gruppen piept es also noch nicht – das ist richtig.*
 
 ---
 
 ## Schritt 10 – Erster Start
 
 1. ESP in die Buchsenleisten stecken, **USB-Buchse rechts** am USB-Ende der Platte.
-2. USB-Kabel an ein Netzteil mit mindestens 1 A. Nach 10 s mit dem Finger fühlen: Wird ein Bauteil warm, sofort abziehen.
-3. ESPHome flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED GPIO13).
-4. Status-LED in HA schalten – sie muss leuchten.
-5. **IR-LEDs prüfen:** Einen IR-Befehl senden und dabei mit der **Frontkamera** des Handys auf die LEDs schauen. Die Kamera zeigt IR als violettes Flackern. Alle vier müssen blinken – sie hängen in zwei Reihen, eine dunkle Reihe zeigt also auf deren Draht oder Brücke.
-6. Empfänger prüfen: Eine Fernbedienung auf den TSOP richten, im ESPHome-Log müssen Codes erscheinen.
+2. USB-Kabel an den **Rechner**. Nach 10 s mit dem Finger fühlen: Wird ein Bauteil warm, sofort abziehen.
+3. ESPHome per USB flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED GPIO13). Der erste Flash geht nur über USB, alle weiteren drahtlos.
+4. Erst danach an ein Netzteil mit mindestens 1 A umstecken.
+5. Status-LED in HA schalten – sie muss leuchten.
+6. **IR-LEDs prüfen:** Einen IR-Befehl senden und dabei mit der **Frontkamera** des Handys auf die LEDs schauen. Die Kamera zeigt IR als violettes Flackern. Alle vier müssen blinken – sie hängen in zwei Reihen, eine dunkle Reihe zeigt also auf deren Draht oder Brücke.
+7. Empfänger prüfen: Eine Fernbedienung auf den TSOP richten, im ESPHome-Log müssen Codes erscheinen.
 
 | Fehlerbild | Wahrscheinliche Ursache |
 |---|---|
 | ESP startet nicht / Bootschleife | Zinn an GPIO12 (Spalte 7) oder 5V–GND-Schluss |
 | Keine IR-LED leuchtet | BC337 verdreht, Draht 02 oder Brücke GPIO32 |
 | Nur IR 1 + IR 2 oder nur die Eck-LEDs | Drähte 07–10 bzw. 01 / Brücken der anderen Reihe |
-| Eine LED einer Reihe dunkel, die andere auch | LED verpolt (langes Bein = Anode) |
+| Eine Reihe dunkel, obwohl ihre Drähte und Brücken Durchgang haben | eine LED dieser Reihe verpolt (langes Bein = Anode) |
 | Empfänger liefert nichts | TSOP verdreht (Kuppel nach vorn, OUT links), Draht 13 oder 04 |
 
 ---

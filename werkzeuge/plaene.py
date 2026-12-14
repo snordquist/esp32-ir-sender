@@ -16,15 +16,18 @@ cy = lambda c: Y(c) + 1.27
 ESP_A = {1: '5V', 2: 'GND', 3: 'SD3', 4: 'SD2', 5: 'G13', 6: 'GND', 7: 'G12', 8: 'G14', 9: 'G27', 10: 'G26',
          11: 'G25', 12: 'G33', 13: 'G32', 14: 'G35', 15: 'G34', 16: 'SVN', 17: 'SVP', 18: 'EN', 19: '3V3'}
 
-RES = {"R_22a": ("22 Ω", 1, 9, 5), "R_22b": ("22 Ω", 3, 8, 4), "R_220": ("220 Ω", 5, 9, 5), "R_470": ("470 Ω", 13, 9, 5)}
+# Elko-Beine in Reihe 8: + an J (10), − an K (11) – so ist der Prototyp gelötet.
+ELKO_PLUS, ELKO_MINUS = 10, 11
+
+RES = {"R_22a": ("22 Ω", 1, 9, 5), "R_22b": ("22 Ω", 3, 8, 4), "R_220": ("220 Ω", 5, 9, 5), "R_470": ("470 Ω", 14, 9, 5)}
 LEDS = {"IR1": ((12, 12), (13, 12), (0, 1), "IR 1"), "IR2": ((15, 12), (16, 12), (0, 1), "IR 2 (20° hoch)"),
         "EckeR": ((1, 13), (1, 14), (0.7, 0.7), "Ecke rechts"), "EckeL": ((20, 13), (20, 14), (-0.7, 0.7), "Ecke links"),
         "Status": ((4, 12), (3, 12), (0, 1), "Status")}
-BR = {"B_5V": [(1, 10), (1, 9)], "B_G13": [(5, 10), (5, 9)], "B_G32": [(13, 10), (13, 9)],
+BR = {"B_5V": [(1, 10), (1, 9)], "B_G13": [(5, 10), (5, 9)], "B_G32": [(13, 10), (13, 9), (14, 9)],
       "B_GND": [(2, 10), (2, 11), (2, 12), (3, 12)], "B_IR12": [(13, 12), (14, 12), (15, 12)], "B_IR2C": [(16, 12), (17, 12)]}
 W = {
     "01": ([(X(1), Y(5)), (X(1), cy(5)), (cx(11), cy(5)), (cx(11), Y(12)), (X(12), Y(12))], "22 Ω → IR 1 Anode"),
-    "02": ([(X(13), Y(5)), (X(13), cy(5)), (cx(17), cy(5)), (cx(17), Y(12)), (X(18), Y(12))], "470 Ω → Basis"),
+    "02": ([(X(14), Y(5)), (X(14), cy(5)), (cx(17), cy(5)), (cx(17), Y(12)), (X(18), Y(12))], "470 Ω → Basis"),
     "03": ([(X(5), Y(5)), (X(5), cy(4)), (cx(4), cy(4)), (cx(4), Y(12)), (X(4), Y(12))], "220 Ω → Status-Anode"),
     "04": ([(X(19), Y(10)), (X(19), cy(10)), (cx(8), cy(10)), (cx(8), Y(12)), (X(8), Y(12))], "3V3 → TSOP VS"),
     "05": ([(X(6), Y(10)), (cx(6), Y(10)), (cx(6), Y(12)), (X(7), Y(12))], "GND → TSOP GND"),
@@ -34,8 +37,8 @@ W = {
     "08": ([(X(3), Y(4)), (X(3), cy(4)), (cx(1), cy(4)), (cx(1), Y(13)), (X(1), Y(13))], "22 Ω → Ecke rechts Anode"),
     "09": ([(X(1), Y(14)), (X(1), cy(13)), (X(20), cy(13)), (X(20), Y(13))], "Ecke rechts K → Ecke links A"),
     "10": ([(X(20), Y(14)), (X(20), Y(14) + 1.27), (cx(16), Y(14) + 1.27), (cx(16), Y(12)), (X(17), Y(12))], "Ecke links K → Kollektor"),
-    "11": ([(X(3), Y(8)), (X(3), cy(7)), (X(9), cy(7)), (X(9), Y(8))], "5V → Elko +"),
-    "12": ([(X(10), Y(8)), (X(10), cy(8)), (X(6), cy(8)), (X(6), Y(10))], "Elko − → GND"),
+    "11": ([(X(3), Y(8)), (X(3), cy(7)), (X(ELKO_PLUS), cy(7)), (X(ELKO_PLUS), Y(8))], "5V → Elko +"),
+    "12": ([(X(ELKO_MINUS), Y(8)), (X(ELKO_MINUS), cy(8)), (X(6), cy(8)), (X(6), Y(10))], "Elko − → GND"),
 }
 GREY = "#b8b8b8"
 FARBE = {"01": "gelb", "02": "blau", "03": "grün", "04": "weiß", "05": "schwarz", "06": "schwarz", "07": "rot",
@@ -114,17 +117,17 @@ def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True):
     # Elko
     if "ELKO" in show:
         k = "ELKO"
-        xm = (X(9) + X(10)) / 2
+        xm = (X(ELKO_PLUS) + X(ELKO_MINUS)) / 2
         y0 = fy(Y(8) - 1.2); y1 = fy(Y(8) - 1.2 - 11)
         ax.add_patch(Rectangle((xm - 3.15, min(y0, y1)), 6.3, 11, fc=col(k, "elko"), ec="#111", lw=0.6, zorder=4, alpha=al(k) * 0.9))
         if k in new:
-            ax.text(X(9), fy(Y(8)) + (1.3 if not bottom else -1.3), "+", ha="center", va="center", fontsize=11, color="white",
+            ax.text(X(ELKO_PLUS), fy(Y(8)) + (1.3 if not bottom else -1.3), "+", ha="center", va="center", fontsize=11, color="white",
                     fontweight="bold", zorder=9)
-            ax.text(X(10), fy(Y(8)) + (1.3 if not bottom else -1.3), "−", ha="center", va="center", fontsize=11, color="white",
+            ax.text(X(ELKO_MINUS), fy(Y(8)) + (1.3 if not bottom else -1.3), "−", ha="center", va="center", fontsize=11, color="white",
                     fontweight="bold", zorder=9)
             ax.text(xm, (y0 + y1) / 2, "100 µF\nliegend", ha="center", va="center", fontsize=6.5, color="white", zorder=9)
             if pads:
-                pad(ax, fy, 9, 8, "#e00000"); pad(ax, fy, 10, 8, "#e00000")
+                pad(ax, fy, ELKO_PLUS, 8, "#e00000"); pad(ax, fy, ELKO_MINUS, 8, "#e00000")
     # TSOP
     if "TSOP" in show:
         k = "TSOP"

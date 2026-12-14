@@ -163,8 +163,8 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 | 22 Ω (Strang 1, für IR 1 + IR 2) | A9 | A5 | □ |
 | 22 Ω (Strang 2, für die Eck-LEDs) | C8 | C4 | □ |
 | 220 Ω (Status-LED) | E9 | E5 | □ |
-| 470 Ω (Basis) | M9 | M5 | □ |
-| Elko 100 µF, liegend, Körper nach hinten | + I8 | − J8 | □ |
+| 470 Ω (Basis) | N9 | N5 | □ |
+| Elko 100 µF, liegend, Körper nach hinten | + J8 | − K8 | □ |
 
 <p><img src="bilder/d2_widerstand_leiste_seite.png" width="49%"> <img src="bilder/d3_elko_seite.png" width="49%"></p>
 
@@ -172,7 +172,7 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 
 1. Widerstand: Beine **direkt am Körper** (1–2 mm) rechtwinklig biegen, sodass sie von Reihe 9 bis Reihe 5 passen (4 Raster, 10,2 mm; beim 22 Ω von Strang 2 von Reihe 8 bis 4). Ganz durchstecken, der Körper **liegt auf**.
 2. Auf der Unterseite die Beine leicht **nach außen spreizen** (45°), dann fällt nichts heraus, wenn du die Platte drehst.
-3. Elko: Der **Streifen** auf dem Elko markiert **Minus** → Spalte J. Beide Beine ca. **1 mm hinter dem Gehäuse** um 90° biegen, durchstecken, bis der Körper flach nach hinten auf der Platte liegt.
+3. Elko: Der **Streifen** auf dem Elko markiert **Minus** → Spalte K. Beide Beine ca. **1 mm hinter dem Gehäuse** um 90° biegen, durchstecken, bis der Körper flach nach hinten auf der Platte liegt.
 4. Löten, Beine unten auf **1 mm** kürzen, **Reste aufheben** (gerade Stücke ≥ 8 mm sind Brücken für Schritt 6).
 
 ---
@@ -255,7 +255,7 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 |---|---|---|---|
 | 5V | A10 – A9 | 5V-Pin → 22 Ω Strang 1 | □ |
 | GPIO13 | E10 – E9 | GPIO13 → 220 Ω | □ |
-| GPIO32 | M10 – M9 | GPIO32 → 470 Ω | □ |
+| GPIO32 | M10 – M9 – N9 | GPIO32 → 470 Ω | □ |
 | GND Status | B10 – B11 – B12 – C12 | GND → Kathode Status-LED | □ |
 | IR 1 → IR 2 | M12 – N12 – O12 | Kathode IR 1 → Anode IR 2 | □ |
 | IR 2 → C | P12 – Q12 | Kathode IR 2 → Kollektor | □ |
@@ -263,6 +263,7 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 1. Ein abgeschnittenes Widerstandsbein gerade ziehen, flach über die Lötaugen legen und an **jedem** Auge anlöten.
 2. Bei zwei benachbarten Löchern genügt es, die beiden Beinreste zueinander zu biegen und zu verlöten.
 3. Wo schon ein Bauteilbein steckt, die Brücke an dessen Lötstelle anlegen und kurz nachwärmen (Flussmittel hilft).
+4. **GPIO32** knickt um die Ecke: M10 → M9 → N9. Kein Zinn an **N10** – dort steckt GPIO35.
 
 ---
 
@@ -273,7 +274,7 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 | Nr. | von | nach | Zweck | Farbe | Länge | □ |
 |---|---|---|---|---|---|---|
 | 01 | A5 | L12 | 22 Ω Strang 1 → Anode IR 1 | **gelb** | 60 mm | □ |
-| 02 | M5 | R12 | 470 Ω → Basis | **blau** | 45 mm | □ |
+| 02 | N5 | R12 | 470 Ω → Basis | **blau** | 40 mm | □ |
 | 03 | E5 | D12 | 220 Ω → Anode Status | **grün** | 35 mm | □ |
 | 04 | S10 | H12 | 3V3-Pin → TSOP VS | **weiß** | 45 mm | □ |
 | 05 | F10 | G12 | GND-Pin → TSOP GND | **schwarz** | 20 mm | □ |
@@ -298,8 +299,8 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 | 08 | C4 | A13 | 22 Ω Strang 2 → Anode Ecke rechts | **gelb** | 40 mm | □ |
 | 09 | A14 | T13 | Kathode Ecke rechts → Anode Ecke links | **gelb** | 65 mm | □ |
 | 10 | T14 | Q12 | Kathode Ecke links → Kollektor | **gelb** | 30 mm | □ |
-| 11 | C8 | I8 | 5V → Elko + | **rot** | 30 mm | □ |
-| 12 | J8 | F10 | Elko − → GND-Pin | **schwarz** | 30 mm | □ |
+| 11 | C8 | J8 | 5V → Elko + | **rot** | 35 mm | □ |
+| 12 | K8 | F10 | Elko − → GND-Pin | **schwarz** | 30 mm | □ |
 
 > ⚠️ Draht 09 und 10 laufen an der Vorderkante entlang zu den Eck-LEDs. Alle Drähte müssen flach liegen: Unter der Platte ist an der engsten Stelle nur rund 1 mm Luft bis zum Boden.
 
@@ -319,13 +320,13 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 | Netz | Diese Löcher müssen untereinander Durchgang haben | □ |
 |---|---|---|
-| 5V | A10 · A9 · C8 · Elko + I8 | □ |
+| 5V | A10 · A9 · C8 · Elko + J8 | □ |
 | GND 1 | B10 · Status K C12 | □ |
-| GND 2 | F10 · Elko − J8 · TSOP GND G12 · Emitter S12 | □ |
+| GND 2 | F10 · Elko − K8 · TSOP GND G12 · Emitter S12 | □ |
 | 3V3 | S10 · TSOP VS H12 | □ |
 | GPIO14 | H10 · TSOP OUT F12 | □ |
-| GPIO32 | M10 · M9 | □ |
-| Basis | M5 · Basis R12 | □ |
+| GPIO32 | M10 · M9 · N9 | □ |
+| Basis | N5 · Basis R12 | □ |
 | GPIO13 | E10 · E9 | □ |
 | Status A | E5 · D12 | □ |
 | IR-Strang 1 | A5 · L12 │ M12 · O12 │ P12 · Kollektor Q12 | □ |

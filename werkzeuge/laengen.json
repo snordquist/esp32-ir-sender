@@ -5,8 +5,8 @@
   "farbe": "gelb"
  },
  "02": {
-  "pfad": 30.5,
-  "schnitt": 45,
+  "pfad": 27.9,
+  "schnitt": 40,
   "farbe": "blau"
  },
  "03": {
@@ -55,12 +55,12 @@
   "farbe": "gelb"
  },
  "11": {
-  "pfad": 17.8,
-  "schnitt": 30,
+  "pfad": 20.3,
+  "schnitt": 35,
   "farbe": "rot"
  },
  "12": {
-  "pfad": 15.2,
+  "pfad": 17.8,
   "schnitt": 30,
   "farbe": "schwarz"
  }

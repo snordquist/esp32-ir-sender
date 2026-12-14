@@ -111,6 +111,19 @@ umgebung = dict(P=P, img=img, two_img=two_img, table=table, Table=Table, TableSt
 exec(inhalt, umgebung)
 
 teile = [b.md for b in umgebung["story"] if b.md != ""]
+
+
+def anker(titel):
+    """Anker wie GitHub: klein, Satzzeichen weg, Leerzeichen → '-'."""
+    return re.sub(r"[^\w\- ]", "", titel.lower()).replace(" ", "-")
+
+
+kapitel = [t[3:] for t in teile if t.startswith("## ")]
+inhalt_md = ("## Inhalt\n\n" + "\n".join(f"- [{k}](#{anker(k)})" for k in kapitel) +
+             "\n\nWeitere Dokumente: [Einkaufsliste mit Links](../docs/EINKAUFSLISTE.md) · "
+             "[Architekturentscheidungen](../docs/ARCHITEKTUR.md) · [Glossar](../docs/GLOSSAR.md)")
+erst = teile.index("---")
+teile[erst + 1:erst + 1] = [inhalt_md, "---"]
 text = "\n\n".join(teile)
 text = re.sub(r"(\n\n---)+\s*$", "", text)
 kopf = ("<!-- Erzeugt von werkzeuge/md_bauen.py aus werkzeuge/pdf_bauen.py – hier nicht von Hand ändern. -->\n\n"

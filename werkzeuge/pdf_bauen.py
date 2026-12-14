@@ -32,6 +32,7 @@ os.makedirs(CROP, exist_ok=True)
 GRUEN = colors.HexColor("#1f6b3a")
 st = {
     "h0": ParagraphStyle("h0", fontName="Arial-Bold", fontSize=22, leading=27, textColor=GRUEN, spaceAfter=4),
+    "inhalt": ParagraphStyle("inhalt", fontName="Arial-Bold", fontSize=15, leading=19, textColor=GRUEN, spaceAfter=8),
     "h1": ParagraphStyle("h1", fontName="Arial-Bold", fontSize=15, leading=19, textColor=GRUEN, spaceBefore=2, spaceAfter=5),
     "h2": ParagraphStyle("h2", fontName="Arial-Bold", fontSize=11, leading=14, spaceBefore=6, spaceAfter=3),
     "p": ParagraphStyle("p", fontName="Arial", fontSize=9.5, leading=13, spaceAfter=4),
@@ -131,7 +132,7 @@ story += [P("IR-Sender mit ESP32 – Lötanleitung", "h0"),
 story += [P("Teile und Werkzeug", "h1"),
           table([["Teil", "Anzahl", "Hinweis"],
                  ["ESP32-DevKitC, 38 Pin (ESP-32S, USB-C)", "1", "wird nur gesteckt"],
-                 ["Buchsenleiste 2,54 mm, je 19 Pole", "2", "aus 40er-Leiste schneiden (Schritt 1)"],
+                 ["Buchsenleiste 2,54 mm, 8,5 mm hoch, je 19 Pole", "2", "aus zwei 20er- oder einer 40er-Leiste (Schritt 1)"],
                  ["Lochraster 60 × 40 mm", "1", "14 × 20 Löcher"],
                  ["IR-LED TSAL6200 (5 mm)", "4", "langes Bein = Anode (A)"],
                  ["IR-Empfänger TSOP4838", "1", "Linse (Kuppel) nach vorn"],
@@ -208,6 +209,8 @@ story += [P("Draht, Farben und Höhen", "h1"),
 # ---------- Schritt 1 ----------
 story += [P("Schritt 1 – Vorbereiten", "h1"),
           P("Buchsenleisten kürzen", "h2"),
+          P("<b>Zwei 20er-Leisten</b> (wie in der Einkaufsliste): Bei jeder nur die <b>letzte Kammer</b> opfern, wie unten "
+            "in Schritt 2 und 3 beschrieben. <b>Eine 40er-Leiste:</b> alle Schritte.", "p"),
           steps(["Bei der 40er-Leiste die <b>20. Kammer</b> abzählen – sie wird geopfert. Danach hast du ein Stück mit 19 und eines mit 20 Polen.",
                  "Den Kontakt der 20. Kammer mit der Flachzange unten am Bein herausziehen (klemmt er, von oben mit einer Nadel nachdrücken).",
                  "Mitten durch die leere Kammer schneiden: Seitenschneider mit der flachen Seite zum Teil, das du behältst, "
@@ -221,7 +224,7 @@ story += [P("Schritt 1 – Vorbereiten", "h1"),
                  "Erst auf einer Restplatte üben: fünf Widerstandsbeine, eine Brücke über drei Löcher, einen Draht. "
                  "Eine halbe Stunde Übung spart später Nacharbeit."]),
           Spacer(1, 3 * mm),
-          img("p00_oben_gesamt", width=165 * mm),
+          img("p00_oben_gesamt", width=155 * mm),
           P("Gesamtplan der Oberseite – zum Ausdrucken und Abhaken.", "s"),
           PageBreak()]
 
@@ -464,7 +467,30 @@ def deko(c, d):
     c.restoreState()
 
 
-doc = SimpleDocTemplate(f"{BASE}/ir_sender_loetanleitung.pdf", pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm,
-                        topMargin=16 * mm, bottomMargin=17 * mm, title="IR-Sender ESP32 – Lötanleitung", author="esp32-ir-sender")
-doc.build(story, onFirstPage=deko, onLaterPages=deko)
+# ---------- Inhaltsverzeichnis (nur im PDF; md_bauen.py baut seins aus den Überschriften) ----------
+from reportlab.platypus.tableofcontents import TableOfContents
+
+
+class Dokument(SimpleDocTemplate):
+    def afterFlowable(self, f):
+        if isinstance(f, Paragraph) and f.style.name == "h1":
+            text = f.getPlainText()
+            schluessel = f"k{id(f)}"
+            self.canv.bookmarkPage(schluessel)
+            self.canv.addOutlineEntry(text, schluessel, 0)
+            self.notify("TOCEntry", (0, text, self.page, schluessel))
+
+
+verzeichnis = TableOfContents(dotsMinLevel=0)
+verzeichnis.levelStyles = [ParagraphStyle("toc0", fontName="Arial", fontSize=10.5, leading=17, leftIndent=0)]
+erst = next(i for i, f in enumerate(story) if isinstance(f, Paragraph) and f.getPlainText() == "Teile und Werkzeug")
+story[erst:erst] = [Paragraph("Inhalt", st["inhalt"]), verzeichnis, Spacer(1, 6 * mm),
+                    Paragraph("Weitere Dokumente im Repository: <b>docs/EINKAUFSLISTE.md</b> (Teile mit Links), "
+                              "<b>docs/ARCHITEKTUR.md</b> (Entscheidungen und ihre Gründe), "
+                              "<b>docs/GLOSSAR.md</b> (Begriffe).", st["p"]),
+                    PageBreak()]
+
+doc = Dokument(f"{BASE}/ir_sender_loetanleitung.pdf", pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm,
+               topMargin=16 * mm, bottomMargin=17 * mm, title="IR-Sender ESP32 – Lötanleitung", author="esp32-ir-sender")
+doc.multiBuild(story, onFirstPage=deko, onLaterPages=deko)
 print("ok")

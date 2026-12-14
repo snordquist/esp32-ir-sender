@@ -20,12 +20,32 @@ Als PDF zum Ausdrucken: [ir_sender_loetanleitung.pdf](ir_sender_loetanleitung.pd
 
 ---
 
+## Inhalt
+
+- [Teile und Werkzeug](#teile-und-werkzeug)
+- [Draht, Farben und Höhen](#draht-farben-und-höhen)
+- [Schritt 1 – Vorbereiten](#schritt-1--vorbereiten)
+- [Schritt 2 – Widerstände und Elko](#schritt-2--widerstände-und-elko)
+- [Schritt 3 – Buchsenleisten](#schritt-3--buchsenleisten)
+- [Schritt 4 – IR-Empfänger und Transistor](#schritt-4--ir-empfänger-und-transistor)
+- [Schritt 5 – LEDs, ausgerichtet in der Wanne](#schritt-5--leds-ausgerichtet-in-der-wanne)
+- [Schritt 6 – Lötbrücken auf der Unterseite](#schritt-6--lötbrücken-auf-der-unterseite)
+- [Schritt 7 – Drähte: Signale und Masse](#schritt-7--drähte-signale-und-masse)
+- [Schritt 8 – Drähte: 5V, Elko und Eck-LEDs](#schritt-8--drähte-5v-elko-und-eck-leds)
+- [Schritt 9 – Prüfen, bevor der ESP draufkommt](#schritt-9--prüfen-bevor-der-esp-draufkommt)
+- [Schritt 10 – Erster Start](#schritt-10--erster-start)
+- [Schritt 11 – Gehäuse](#schritt-11--gehäuse)
+
+Weitere Dokumente: [Einkaufsliste mit Links](../docs/EINKAUFSLISTE.md) · [Architekturentscheidungen](../docs/ARCHITEKTUR.md) · [Glossar](../docs/GLOSSAR.md)
+
+---
+
 ## Teile und Werkzeug
 
 | Teil | Anzahl | Hinweis |
 |---|---|---|
 | ESP32-DevKitC, 38 Pin (ESP-32S, USB-C) | 1 | wird nur gesteckt |
-| Buchsenleiste 2,54 mm, je 19 Pole | 2 | aus 40er-Leiste schneiden (Schritt 1) |
+| Buchsenleiste 2,54 mm, 8,5 mm hoch, je 19 Pole | 2 | aus zwei 20er- oder einer 40er-Leiste (Schritt 1) |
 | Lochraster 60 × 40 mm | 1 | 14 × 20 Löcher |
 | IR-LED TSAL6200 (5 mm) | 4 | langes Bein = Anode (A) |
 | IR-Empfänger TSOP4838 | 1 | Linse (Kuppel) nach vorn |
@@ -111,6 +131,8 @@ Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. 
 
 ### Buchsenleisten kürzen
 
+**Zwei 20er-Leisten** (wie in der Einkaufsliste): Bei jeder nur die **letzte Kammer** opfern, wie unten in Schritt 2 und 3 beschrieben. **Eine 40er-Leiste:** alle Schritte.
+
 1. Bei der 40er-Leiste die **20. Kammer** abzählen – sie wird geopfert. Danach hast du ein Stück mit 19 und eines mit 20 Polen.
 2. Den Kontakt der 20. Kammer mit der Flachzange unten am Bein herausziehen (klemmt er, von oben mit einer Nadel nachdrücken).
 3. Mitten durch die leere Kammer schneiden: Seitenschneider mit der flachen Seite zum Teil, das du behältst, oder mit dem Cutter von beiden Seiten einritzen und brechen.
@@ -123,7 +145,7 @@ Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. 
 2. Am Rand Reihe 1, 10 und 12 markieren. Dann verzählst du dich nicht.
 3. Erst auf einer Restplatte üben: fünf Widerstandsbeine, eine Brücke über drei Löcher, einen Draht. Eine halbe Stunde Übung spart später Nacharbeit.
 
-<p><img src="bilder/p00_oben_gesamt.png" width="97%"></p>
+<p><img src="bilder/p00_oben_gesamt.png" width="91%"></p>
 
 *Gesamtplan der Oberseite – zum Ausdrucken und Abhaken.*
 

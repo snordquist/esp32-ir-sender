@@ -7,6 +7,24 @@ Fernbedienungen und ein zweiteiliges 3D-Druck-Gehäuse. Gesteuert wird er über 
 ![Bestückte Platte](anleitung/bilder/00_uebersicht.png)
 
 **→ [Lötanleitung Schritt für Schritt](anleitung/ANLEITUNG.md)** · [als PDF zum Ausdrucken](anleitung/ir_sender_loetanleitung.pdf)
+· [Einkaufsliste mit Links](docs/EINKAUFSLISTE.md)
+
+> **Stand 14.12.2026:** Geplant und im CAD geprüft, die Teile sind bestellt. **Gebaut und getestet ist noch nichts.**
+> Druckpassung, Reichweite und die ESPHome-Anbindung an die HA-Integration „Infrared“ sind offen.
+
+## Inhaltsverzeichnis
+
+- [Überblick](#überblick)
+- [Dokumentation](#dokumentation)
+- [Inhalt des Repositorys](#inhalt-des-repositorys)
+- [Schaltung](#schaltung)
+- [Teile](#teile)
+- [ESPHome](#esphome)
+- [Anleitung neu bauen](#anleitung-neu-bauen)
+- [Stand und offene Punkte](#stand-und-offene-punkte)
+- [Lizenz](#lizenz)
+
+## Überblick
 
 | | |
 |---|---|
@@ -18,7 +36,16 @@ Fernbedienungen und ein zweiteiliges 3D-Druck-Gehäuse. Gesteuert wird er über 
 | Versorgung | über die USB-C-Buchse des ESP, Netzteil ≥ 1 A (Spitze ≈ 0,45 A) |
 | Gehäuse | Wanne + Haube, 65,8 × 45,8 × 26,5 mm, ohne Schrauben, ohne Stützmaterial druckbar |
 
-## Inhalt
+## Dokumentation
+
+| Dokument | Wofür |
+|---|---|
+| [Lötanleitung](anleitung/ANLEITUNG.md) ([PDF](anleitung/ir_sender_loetanleitung.pdf)) | Bau in 11 Schritten: Lochpläne, 3D-Ansichten, Drahtfarben und -längen, Prüftabelle, Fehlerbilder |
+| [Einkaufsliste](docs/EINKAUFSLISTE.md) | Alle Teile mit Shop-Links und den Maßen, auf die es ankommt |
+| [Architekturentscheidungen](docs/ARCHITEKTUR.md) | Warum der Sender so gebaut ist, mit Gründen und verworfenen Alternativen |
+| [Glossar](docs/GLOSSAR.md) | Begriffe von Anode bis Zinnbrücke |
+
+## Inhalt des Repositorys
 
 | Ordner | Was |
 |---|---|
@@ -44,17 +71,19 @@ GPIO12, SD2 und SD3 bleiben frei – GPIO12 ist ein Strapping-Pin, eine Lötbrü
 
 ## Teile
 
+Kurzfassung, die vollständige Liste mit Links steht in der **[Einkaufsliste](docs/EINKAUFSLISTE.md)**.
+
 | Teil | Anzahl |
 |---|---|
-| ESP32-DevKitC, 38 Pin (z. B. „ESP-32S“, USB-C, Stiftreihen 23 mm auseinander) | 1 |
-| Buchsenleiste 2,54 mm, 40-polig (ergibt 2 × 19) | 1 |
+| ESP32-DevKitC, 38 Pin, USB-C, höchstens 48,4 mm lang, Stiftreihen 22,86 mm auseinander | 1 |
+| Buchsenleiste 1 × 20, RM 2,54, 8,5 mm hoch | 2 |
 | Lochraster 60 × 40 mm, doppelseitig | 1 |
 | IR-LED TSAL6200 | 4 |
 | IR-Empfänger TSOP4838 | 1 |
 | Transistor BC337-40 | 1 |
 | LED 5 mm rot, gelb oder grün (Status) | 1 |
 | Widerstände 22 Ω (2), 220 Ω (1), 470 Ω (1) | 4 |
-| Elko 100–220 µF, ≥ 6,3 V, Ø ≤ 6,3 mm | 1 |
+| Elko 100 µF, 16 V, Ø ≤ 6,3 mm, RM 2,5 | 1 |
 | Silikonlitze 30 AWG in 6 Farben | ca. 50 cm |
 
 ## ESPHome
@@ -80,12 +109,16 @@ python3 -m venv .venv && .venv/bin/pip install -r werkzeuge/requirements.txt
 
 Der Text der Anleitung steht nur einmal, in `pdf_bauen.py`; `ANLEITUNG.md` wird daraus erzeugt und nicht von Hand geändert. Die 3D-Ansichten stammen aus den FreeCAD-Modellen. Die Schrift ist Arial (macOS) oder DejaVu Sans (Linux).
 
-## Stand
+## Stand und offene Punkte
 
 Entworfen und im Modell geprüft (Netzliste, Kollisionen, Einbau von Platte und Haube) – **noch nicht gebaut**.
 Die Maße des ESP-Boards sind nachgemessen, Gehäusetoleranzen sind auf FDM-Druck ausgelegt (0,15–0,25 mm Spiel).
 Rückmeldungen nach dem ersten Aufbau folgen.
 
+- **Testdruck:** Die Spiele (LED 0,25 mm, Falz 0,15 mm) stammen aus dem CAD-Modell. Am besten zuerst nur die Wanne drucken und die LEDs einlegen.
+- **Erster Aufbau:** Die Anleitung ist noch nicht an einem gebauten Exemplar erprobt. Korrekturen gern als Issue.
+- **HA-Integration „Infrared“:** Der ESPHome-Proxy-Block fehlt noch in `esphome/ir-sender.yaml`, weil seine Syntax ungeprüft ist.
+
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE).
+[MIT](LICENSE)

@@ -1,0 +1,208 @@
+# Architekturentscheidungen
+
+Hier steht, warum der IR-Sender so gebaut ist, wie er ist. Jede Entscheidung folgt demselben Schema:
+**Kontext → Entscheidung → Gründe → Folgen → verworfene Alternativen.** Wer etwas ändern will, sieht so,
+welche Annahme er damit aufgibt.
+
+Begriffe: [Glossar](GLOSSAR.md) · Bau: [Lötanleitung](../anleitung/ANLEITUNG.md) · Teile: [Einkaufsliste](EINKAUFSLISTE.md)
+
+## Übersicht
+
+| Nr. | Entscheidung | Stand |
+|---|---|---|
+| [E1](#e1-esp32-devkit-gesteckt-nicht-eingelötet) | ESP32-DevKit gesteckt, nicht eingelötet | gilt |
+| [E2](#e2-lochraster-statt-eigener-leiterplatte) | Lochraster statt eigener Leiterplatte | gilt |
+| [E3](#e3-vier-ir-leds-in-zwei-reihen-an-5-v-über-einen-transistor) | Vier IR-LEDs in zwei Reihen an 5 V über einen Transistor | gilt |
+| [E4](#e4-abstrahlrichtungen-geradeaus-20-nach-oben-zwei-ecken-45) | Abstrahlrichtungen: geradeaus, 20° nach oben, zwei Ecken 45° | gilt |
+| [E5](#e5-empfänger-tsop4838-an-33-v) | Empfänger TSOP4838 an 3,3 V | gilt |
+| [E6](#e6-pinwahl-gpio32--gpio14--gpio13) | Pinwahl GPIO32 / GPIO14 / GPIO13 | gilt |
+| [E7](#e7-elko-als-puffer-für-die-strompulse) | Elko als Puffer für die Strompulse | gilt |
+| [E8](#e8-gehäuse-aus-wanne-und-haube-ohne-schrauben) | Gehäuse aus Wanne und Haube, ohne Schrauben | gilt, Testdruck offen |
+| [E9](#e9-silikonlitze-30-awg-mit-farbcode-statt-dupont-adern) | Silikonlitze 30 AWG mit Farbcode statt Dupont-Adern | gilt |
+| [E10](#e10-esphome-mit-secretsyaml-öffentliches-repository) | ESPHome mit `secrets.yaml`, öffentliches Repository | gilt |
+| [E11](#e11-eine-quelle-für-pdf-und-markdown) | Eine Quelle für PDF und Markdown | gilt |
+| [E12](#e12-ein-prototyp-dann-vier-weitere) | Ein Prototyp, dann vier weitere | gilt |
+
+---
+
+## E1: ESP32-DevKit gesteckt, nicht eingelötet
+
+**Kontext:** Der ESP32 ist das teuerste und empfindlichste Teil. Ein ESP32 war schon vorhanden, weitere kommen
+erst, wenn der Prototyp funktioniert.
+
+**Entscheidung:** Ein fertiges ESP32-DevKitC (38 Pin, USB-C) steckt in zwei Buchsenleisten (2 × 19 Pole,
+8,5 mm hoch). Es wird nicht eingelötet.
+
+**Gründe:**
+- Tauschbar, wenn das Board defekt ist oder ein anderes Board passen soll.
+- Beim Löten der Platte ist keine Hitze am ESP.
+- USB, Spannungsregler und Programmierchip sind schon auf dem Board. Eigene Versorgung oder einen Programmieradapter braucht es nicht.
+
+**Folgen:**
+- Das Gehäuse ist um diese Bauhöhe herum konstruiert: zwischen ESP und Haube sind 1,4 mm Luft. Ein Board mit anderen
+  Maßen (Länge über 48,4 mm, Reihenabstand ungleich 22,86 mm) passt nicht ([Einkaufsliste](EINKAUFSLISTE.md)).
+- Die beiden GND-Stifte des ESP verbinden die GND-Gruppen der Platte erst, wenn der ESP steckt. Das sieht man bei der
+  Durchgangsprüfung ([Schritt 9](../anleitung/ANLEITUNG.md#schritt-9--prüfen-bevor-der-esp-draufkommt)).
+
+**Verworfen:**
+- Nacktes ESP32-Modul auf eigener Platine: Dann bräuchte es Regler, USB-Wandler und Programmierung selbst.
+- ESP direkt eingelötet: Er wäre nicht mehr tauschbar.
+
+## E2: Lochraster statt eigener Leiterplatte
+
+**Kontext:** Es sind wenige Teile und nur eine Handvoll Exemplare.
+
+**Entscheidung:** Eine doppelseitige Lochrasterplatte 60 × 40 mm (14 × 20 Löcher). Die Verbindungen sind Lötbrücken
+aus abgeschnittenen Bauteilbeinen und 13 kurze Drähte auf der Unterseite.
+
+**Gründe:** Ohne Leiterplattenbestellung, Wartezeit und Mindestmenge zu bauen. Jedes Loch hat eine Adresse (Spalte, Reihe),
+damit die Anleitung eindeutig bleibt.
+
+**Folgen:**
+- Der Lötaufwand ist höher, und die Unterseite muss flach bleiben: höchstens zwei Drähte übereinander, etwa 1 mm Luft zum Boden.
+- Lochplan, Netzliste und 3D-Lötplan werden von Skripten erzeugt. `werkzeuge/netzliste.py` prüft gegen, dass jedes Netz stimmt
+  und keine Brücke an einem verbotenen Pin liegt.
+
+**Verworfen:** Eine eigene Leiterplatte. Sie lohnt sich erst ab mehr Stück oder wenn sich das Design nicht mehr ändert.
+
+## E3: Vier IR-LEDs in zwei Reihen an 5 V über einen Transistor
+
+**Kontext:** Ein GPIO liefert nur etwa 20 mA, eine IR-LED braucht für gute Reichweite 50–100 mA.
+Die Fernbedienungsempfänger der Geräte stehen in verschiedenen Richtungen.
+
+**Entscheidung:**
+- Vier TSAL6200 in **zwei Reihen à 2 LEDs**, jede Reihe mit eigenem 22-Ω-Widerstand.
+- Die Reihen hängen an **5 V** (USB). Ein **BC337** gegen Masse schaltet sie, angesteuert über 470 Ω an der Basis.
+
+**Gründe:**
+- Zwei LEDs in Reihe brauchen etwa 2,7 V. An 3,3 V bliebe für den Widerstand zu wenig übrig, an 5 V passt es.
+- Pro Reihe gilt (≈ 4,8 V − 2 × 1,35 V − 0,15 V) / 22 Ω ≈ **80–90 mA**. Das liegt unter den 100 mA Dauerstrom der TSAL6200.
+  Weil IR-Signale nur pulsen, ist der Mittelwert viel kleiner.
+- Zwei Reihen statt vier Einzelzweigen sparen zwei Widerstände und halbieren den Gesamtstrom.
+- Der Basisstrom von etwa 5,5 mA sättigt den BC337 für 170 mA sicher.
+
+**Folgen:**
+- Ist eine LED verpolt oder defekt, bleibt ihre **ganze Reihe** dunkel (Fehlerbild in Schritt 10).
+- Der Spitzenstrom des Geräts liegt bei etwa 0,45 A (WLAN + LEDs), deshalb ein Netzteil mit mindestens 1 A.
+
+**Verworfen:**
+- LEDs direkt am GPIO: zu wenig Strom, und der Pin würde überlastet.
+- MOSFET statt BC337: Bei 3,3 V Gate-Spannung schalten viele Typen nicht sicher durch. Der BC337 ist billig und robust.
+
+## E4: Abstrahlrichtungen: geradeaus, 20° nach oben, zwei Ecken 45°
+
+**Kontext:** Der Sender soll von einem Platz aus mehrere Geräte erreichen, zum Beispiel Fernseher, Receiver und
+Klimagerät an der Wand.
+
+**Entscheidung:**
+- IR 1 schaut geradeaus.
+- IR 2 ist 20° nach oben geneigt.
+- Zwei Eck-LEDs schauen 45° nach rechts und links.
+- Die Halbwertswinkel von je ±17° ergeben zusammen etwa **125° waagerecht** plus einen Streifen Richtung Decke.
+
+**Gründe:** IR wird von Wänden und der Decke reflektiert. Mehrere Richtungen sind zuverlässiger als eine starke LED.
+
+**Folgen:** Die LEDs liegen waagerecht in Schlitzen der Wanne. Die **Wanne ist die Biegelehre** beim Einlöten
+([Schritt 5](../anleitung/ANLEITUNG.md#schritt-5--leds-ausgerichtet-in-der-wanne)). IR 2 hat dadurch das knappste Spiel
+(0,15 mm).
+
+## E5: Empfänger TSOP4838 an 3,3 V
+
+**Kontext:** Zum Anlernen sollen Codes vorhandener Fernbedienungen gelesen werden.
+
+**Entscheidung:** Ein TSOP4838 (38 kHz, demoduliert) an 3,3 V, der Ausgang direkt an einem GPIO. In ESPHome ist der Eingang
+invertiert und hat einen Pullup.
+
+**Gründe:** Der TSOP4838 ist ab 2,5 V spezifiziert. An 3,3 V braucht es keinen Pegelwandler zum ESP32, der keine 5 V verträgt.
+38 kHz ist die gängigste Trägerfrequenz.
+
+**Folgen:**
+- Codes mit 36 oder 40 kHz werden schwächer empfangen, meist aber trotzdem gelesen.
+- Die Kuppel sitzt hinter einem Fenster in der Haube.
+
+## E6: Pinwahl GPIO32 / GPIO14 / GPIO13
+
+**Kontext:**
+- Auf dem DevKit sind einige Pins belegt oder heikel.
+- GPIO6–11 (SD0–SD3, CLK, CMD) gehören zum Flash.
+- GPIO12 ist ein Strapping-Pin: Liegt er beim Start auf High, bootet der ESP nicht.
+
+**Entscheidung:**
+- **GPIO32** Sender (Basis BC337)
+- **GPIO14** Empfänger
+- **GPIO13** Status-LED
+- GPIO12, SD2 und SD3 bekommen **keine Brücke und kein Zinn in der Nähe**.
+
+**Gründe:** Die drei Pins liegen in der vorderen Leiste nahe an ihren Bauteilen, sind keine Strapping-Pins und können
+alle per RMT senden oder empfangen.
+
+**Folgen:** In den Lochplänen sind die verbotenen Spalten 3, 4 und 7 rot markiert.
+
+## E7: Elko als Puffer für die Strompulse
+
+**Entscheidung:** 100 µF zwischen 5 V und GND, flach liegend unter dem ESP.
+
+**Gründe:** Die LED-Pulse ziehen kurzzeitig 170 mA. Ein langes oder dünnes USB-Kabel lässt die Spannung dabei einbrechen.
+Der Elko liefert den Pulsstrom aus der Nähe.
+
+**Folgen:** Durchmesser höchstens 6,3 mm und Rastermaß 2,5 mm, sonst passt er nicht unter den ESP.
+
+## E8: Gehäuse aus Wanne und Haube, ohne Schrauben
+
+**Entscheidung:**
+- Zwei Druckteile: Die **Wanne** trägt die Platte auf einem umlaufenden Absatz und hat die LED-Schlitze.
+- Die **Haube** sitzt in einem Falz und drückt die Platte mit vier Niederhaltern fest.
+- USB-C ist an der Schmalseite, das Fenster für den TSOP vorn.
+
+**Gründe:** Ohne Schrauben, Einpressmuttern und Stützmaterial druckbar. Zum Öffnen wird nur die Haube abgezogen.
+
+**Folgen:**
+- Spiele aus dem CAD-Modell: LED 0,25 mm, Falz 0,15 mm, Niederhalter 0,1 mm, Drähte zum Boden etwa 1 mm.
+- Diese Werte hängen vom Drucker ab. **Ein Testdruck steht noch aus.** Deshalb rät die Anleitung, zuerst nur die Wanne zu drucken.
+- Die Elektronik ist im CAD-Modell (`cad/ir_sender.FCStd`) als Maßreferenz enthalten, und die Kollisionen wurden dort geprüft.
+
+## E9: Silikonlitze 30 AWG mit Farbcode statt Dupont-Adern
+
+**Entscheidung:**
+- Die Drähte auf der Unterseite sind aus 30-AWG-Silikonlitze.
+- Feste Farben: rot = 5 V, schwarz = GND, weiß = 3,3 V, blau = Signale, grün = Status, gelb = IR-Reihen.
+- Die Längen stehen je Draht in der Anleitung.
+
+**Gründe:**
+- Unter der Platte ist nur etwa 1 mm Platz. Zwei gekreuzte Dupont-Adern (je etwa 1,3 mm) wären schon zu hoch.
+- Silikon schmilzt nicht am Lötkolben.
+- Der Farbcode macht die Prüfung in Schritt 9 schneller.
+
+## E10: ESPHome mit `secrets.yaml`, öffentliches Repository
+
+**Entscheidung:** Die Firmware ist ESPHome (`esphome/ir-sender.yaml`). Alle Zugangsdaten stehen in `secrets.yaml`, die in
+`.gitignore` steht. Im Repository liegt nur `secrets.example.yaml` mit Platzhaltern.
+
+**Gründe:**
+- ESPHome bindet sich direkt in Home Assistant ein und kann senden und empfangen, ohne eigene Firmware.
+- Weil das Repository öffentlich ist, dürfen keine Zugangsdaten hinein.
+- Secret Scanning und Push Protection sind auf GitHub eingeschaltet.
+
+**Offen:** Der Proxy-Block für die Home-Assistant-Integration „Infrared“ ist nur als Kommentar vermerkt, weil seine Syntax
+noch nicht geprüft ist.
+
+## E11: Eine Quelle für PDF und Markdown
+
+**Entscheidung:**
+- Der Text der Anleitung steht nur in `werkzeuge/pdf_bauen.py`.
+- `md_bauen.py` führt denselben Abschnitt mit eigenen Hilfsfunktionen aus und schreibt daraus `anleitung/ANLEITUNG.md`.
+- Lochpläne und Drahtlängen erzeugt `plaene.py`.
+
+**Gründe:** Zwei Fassungen von Hand auseinanderlaufen zu lassen, war das größte Fehlerrisiko. So sind PDF (zum Ausdrucken
+an der Werkbank) und Markdown (auf GitHub lesbar) immer gleich.
+
+**Folgen:** `ANLEITUNG.md` nie von Hand ändern, sie wird überschrieben.
+
+## E12: Ein Prototyp, dann vier weitere
+
+**Entscheidung:** Erst ein Exemplar bauen und testen: Druckpassung, Reichweite, Anlernen. Erst danach die ESP32 für vier
+weitere kaufen.
+
+**Gründe:** Fehler in Gehäuse oder Lochplan kosten beim ersten Exemplar einen Druck, bei fünf gleich fünf.
+
+**Stand 14.12.2026:** Alles ist geplant und im CAD geprüft. Gebaut ist **noch nichts**, die Teile sind bestellt.

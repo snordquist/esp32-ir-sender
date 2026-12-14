@@ -1,0 +1,67 @@
+{
+ "01": {
+  "pfad": 45.7,
+  "schnitt": 60,
+  "farbe": "gelb"
+ },
+ "02": {
+  "pfad": 30.5,
+  "schnitt": 45,
+  "farbe": "blau"
+ },
+ "03": {
+  "pfad": 22.9,
+  "schnitt": 35,
+  "farbe": "grün"
+ },
+ "04": {
+  "pfad": 33.0,
+  "schnitt": 45,
+  "farbe": "weiß"
+ },
+ "05": {
+  "pfad": 7.6,
+  "schnitt": 20,
+  "farbe": "schwarz"
+ },
+ "06": {
+  "pfad": 33.0,
+  "schnitt": 45,
+  "farbe": "schwarz"
+ },
+ "13": {
+  "pfad": 10.2,
+  "schnitt": 25,
+  "farbe": "blau"
+ },
+ "07": {
+  "pfad": 7.6,
+  "schnitt": 20,
+  "farbe": "rot"
+ },
+ "08": {
+  "pfad": 27.9,
+  "schnitt": 40,
+  "farbe": "gelb"
+ },
+ "09": {
+  "pfad": 50.8,
+  "schnitt": 65,
+  "farbe": "gelb"
+ },
+ "10": {
+  "pfad": 17.8,
+  "schnitt": 30,
+  "farbe": "gelb"
+ },
+ "11": {
+  "pfad": 17.8,
+  "schnitt": 30,
+  "farbe": "rot"
+ },
+ "12": {
+  "pfad": 15.2,
+  "schnitt": 30,
+  "farbe": "schwarz"
+ }
+}

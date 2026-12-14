@@ -1,0 +1,18 @@
+# Zugangsdaten – niemals einchecken
+secrets.yaml
+*.env
+.env*
+
+# FreeCAD-Sicherungen und Zwischenstände
+*.FCBak
+*.FCStd1
+
+# Build-Reste
+anleitung/bilder/_zugeschnitten/
+__pycache__/
+.venv/
+venv/
+esphome/.esphome/
+
+# macOS
+.DS_Store

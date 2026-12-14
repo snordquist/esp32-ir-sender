@@ -29,7 +29,7 @@ Fernbedienungen und ein zweiteiliges 3D-Druck-Gehäuse. Gesteuert wird er über 
 | | |
 |---|---|
 | Platine | Lochraster 60 × 40 mm (14 × 20 Löcher), ESP32-DevKitC 38 Pin in Buchsenleisten |
-| Senden | 4× TSAL6200 in zwei Reihen à 2 LEDs, je ≈ 80 mA, geschaltet über BC337 an **GPIO32** |
+| Senden | 4× TSAL6200 in zwei Strängen à 2 LEDs, je ≈ 80 mA, geschaltet über BC337 an **GPIO32** |
 | Abdeckung | geradeaus, 20° nach oben, zwei Eck-LEDs 45° schräg – zusammen ≈ 125° waagerecht plus Decke |
 | Empfangen | TSOP4838 an 3,3 V, Ausgang an **GPIO14** |
 | Status | LED an **GPIO13** |

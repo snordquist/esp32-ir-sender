@@ -12,11 +12,12 @@ Als PDF zum Ausdrucken: [ir_sender_loetanleitung.pdf](ir_sender_loetanleitung.pd
 
 ### So liest du die Pläne
 
-- Jedes Loch hat eine Adresse **(Spalte, Reihe)**. **Spalte 1–20** zählt vom **USB-Ende** aus, **Reihe 1–14** von hinten nach vorn. Reihe 1 und 10 sind die Buchsenleisten, die LEDs sitzen vorn in Reihe 12–14.
+- Jedes Loch hat eine Adresse aus **Spalte und Reihe**, genau wie auf die Platte gedruckt: **M10** heißt Spalte M, Reihe 10. **Spalte A–T** beginnt am **USB-Ende**, **Reihe 1–14** zählt von hinten nach vorn. Reihe 1 und 10 sind die Buchsenleisten, die LEDs sitzen vorn in Reihe 12–14.
+- **Die bedruckte Seite ist die Oberseite.** Liegt die Buchstabenkante (Reihe 14) von dir weg, steht A rechts – dort ist das USB-Ende. Genau so liegen die Pläne der Oberseite.
 - **Oberseite** = Bauteilseite. **Unterseite** = Lötseite, hier liegen Brücken und Drähte.
 - Die Platte **immer über die lange Kante drehen**. Dann bleibt das USB-Ende rechts, nur vorn und hinten tauschen. Genau so sind die Pläne der Unterseite gezeichnet.
 - In jedem Schritt ist **Neues farbig**, schon Verbautes grau. **Rote Kreise** sind die Lötstellen dieses Schritts.
-- Am Rand der Pläne steht unter jeder Spalte, welcher ESP-Pin dort in Reihe 10 steckt. **SD2, SD3 und G12** (Spalte 3, 4, 7) sind tabu: keine Brücke, kein Zinn daneben.
+- Am Rand der Pläne steht unter jeder Spalte, welcher ESP-Pin dort in Reihe 10 steckt. **SD2, SD3 und G12** (Spalte D, C, G) sind tabu: keine Brücke, kein Zinn daneben.
 
 ---
 
@@ -51,7 +52,7 @@ Weitere Dokumente: [Einkaufsliste mit Links](../docs/EINKAUFSLISTE.md) · [Archi
 | IR-Empfänger TSOP4838 | 1 | Linse (Kuppel) nach vorn |
 | Transistor BC337-40 | 1 | flache Seite nach vorn |
 | LED 5 mm, rot, gelb oder grün | 1 | Status; blau/weiß leuchten an 3,3 V nur schwach |
-| Widerstand 22 Ω | 2 | je eine LED-Reihe |
+| Widerstand 22 Ω | 2 | je ein LED-Strang |
 | Widerstand 220 Ω | 1 | Status-LED |
 | Widerstand 470 Ω | 1 | Basis |
 | Elko 100–220 µF, ≥ 6,3 V, Ø ≤ 6,3 mm | 1 | Streifen = Minus |
@@ -93,7 +94,7 @@ Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. 
 
 ### Welcher Draht? Die 30-AWG-Silikonlitze, nicht die Dupont-Kabel
 
-- **Strom reicht:** Der stärkste Draht trägt rund 160 mA (eine LED-Reihe). 30 AWG verträgt auf wenigen Zentimetern deutlich mehr. Die 5V-Versorgung des ESP läuft über seinen eigenen Pin, nicht über die Drähte.
+- **Strom reicht:** Der stärkste Draht trägt rund 160 mA (ein LED-Strang). 30 AWG verträgt auf wenigen Zentimetern deutlich mehr. Die 5V-Versorgung des ESP läuft über seinen eigenen Pin, nicht über die Drähte.
 - **Platz:** Unter der Platte sind im Gehäuse 3,5 mm frei, an der engsten Stelle bleiben nach den Drähten nur rund 1 mm. Die Silikonlitze ist deutlich unter 1 mm dick (am besten kurz nachmessen), eine Dupont-Ader ca. 1,3 mm – zwei gekreuzte Dupont-Adern wären schon zu hoch.
 - **Hitze:** Silikon schmilzt nicht am Lötkolben, PVC (Dupont) schon. Das verzeiht Anfängerfehler.
 - Dupont-Kabel eignen sich gut zum **Üben** auf der Restplatte.
@@ -141,8 +142,8 @@ Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. 
 
 ### Platte vorbereiten
 
-1. Mit Bleistift **„USB“** an die rechte Kante schreiben und auf der Oberseite **„oben“**.
-2. Am Rand Reihe 1, 10 und 12 markieren. Dann verzählst du dich nicht.
+1. Mit Bleistift **„USB“** an die Schmalseite neben Spalte A schreiben.
+2. Spalten und Reihen sind aufgedruckt. Reihe 1, 10 und 12 zusätzlich mit Bleistift markieren, dann verzählst du dich nicht.
 3. Erst auf einer Restplatte üben: fünf Widerstandsbeine, eine Brücke über drei Löcher, einen Draht. Eine halbe Stunde Übung spart später Nacharbeit.
 
 <p><img src="bilder/p00_oben_gesamt.png" width="91%"></p>
@@ -159,19 +160,19 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 
 | Teil | Loch 1 | Loch 2 | □ |
 |---|---|---|---|
-| 22 Ω (Reihe A, für IR 1 + IR 2) | (1, 9) | (1, 5) | □ |
-| 22 Ω (Reihe B, für die Eck-LEDs) | (3, 8) | (3, 4) | □ |
-| 220 Ω (Status-LED) | (5, 9) | (5, 5) | □ |
-| 470 Ω (Basis) | (13, 9) | (13, 5) | □ |
-| Elko 100 µF, liegend, Körper nach hinten | + (9, 8) | − (10, 8) | □ |
+| 22 Ω (Strang 1, für IR 1 + IR 2) | A9 | A5 | □ |
+| 22 Ω (Strang 2, für die Eck-LEDs) | C8 | C4 | □ |
+| 220 Ω (Status-LED) | E9 | E5 | □ |
+| 470 Ω (Basis) | M9 | M5 | □ |
+| Elko 100 µF, liegend, Körper nach hinten | + I8 | − J8 | □ |
 
 <p><img src="bilder/d2_widerstand_leiste_seite.png" width="49%"> <img src="bilder/d3_elko_seite.png" width="49%"></p>
 
 *Links: Widerstand liegt flach unter dem späteren ESP (grau). Rechts: Elko liegend, Beine direkt am Körper abgewinkelt.*
 
-1. Widerstand: Beine **direkt am Körper** (1–2 mm) rechtwinklig biegen, sodass sie von Reihe 9 bis Reihe 5 passen (4 Raster, 10,2 mm; beim 22 Ω der Reihe B von Reihe 8 bis 4). Ganz durchstecken, der Körper **liegt auf**.
+1. Widerstand: Beine **direkt am Körper** (1–2 mm) rechtwinklig biegen, sodass sie von Reihe 9 bis Reihe 5 passen (4 Raster, 10,2 mm; beim 22 Ω von Strang 2 von Reihe 8 bis 4). Ganz durchstecken, der Körper **liegt auf**.
 2. Auf der Unterseite die Beine leicht **nach außen spreizen** (45°), dann fällt nichts heraus, wenn du die Platte drehst.
-3. Elko: Der **Streifen** auf dem Gehäuse markiert **Minus** → Spalte 10. Beide Beine ca. **1 mm hinter dem Gehäuse** um 90° biegen, durchstecken, bis der Körper flach nach hinten auf der Platte liegt.
+3. Elko: Der **Streifen** auf dem Elko markiert **Minus** → Spalte J. Beide Beine ca. **1 mm hinter dem Gehäuse** um 90° biegen, durchstecken, bis der Körper flach nach hinten auf der Platte liegt.
 4. Löten, Beine unten auf **1 mm** kürzen, **Reste aufheben** (gerade Stücke ≥ 8 mm sind Brücken für Schritt 6).
 
 ---
@@ -182,17 +183,17 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 
 | Leiste | Löcher | □ |
 |---|---|---|
-| vordere Leiste (5V/3V3-Seite des ESP) | Reihe 10, Spalte 1–19 | □ |
-| hintere Leiste | Reihe 1, Spalte 1–19 | □ |
+| vordere Leiste (5V/3V3-Seite des ESP) | Reihe 10, Spalte A–S | □ |
+| hintere Leiste | Reihe 1, Spalte A–S | □ |
 
-1. Spalte 20 bleibt bei beiden Leisten frei.
+1. Spalte T bleibt bei beiden Leisten frei.
 2. Die Leiste **bis zum Anschlag** einstecken: Der Kunststoff liegt plan auf der Platte, die Stifte ragen unten ca. 1,5 mm heraus. **Nicht kürzen.**
 3. Den ESP in **beide** Leisten stecken, USB-Buchse nach rechts, und das Ganze in die Platte setzen. Der ESP ist die Lehre für den Abstand der Leisten.
 4. Erst je **einen Stift an beiden Enden** jeder Leiste anlöten. Prüfen, ob beide Leisten gerade und plan aufliegen.
 5. Dann die übrigen 17 Stifte je Leiste löten.
 6. **ESP wieder abziehen.** Bis Schritt 10 bleibt er draußen.
 
-> ⚠️ Kritisch: Spalte 3, 4 und 7 in Reihe 10 (SD3, SD2, GPIO12). Dort darf kein Zinn zum Nachbarloch laufen – GPIO12 hat beim Start eine Sonderfunktion, eine Brücke dort verhindert das Booten.
+> ⚠️ Kritisch: C10, D10 und G10 (SD3, SD2, GPIO12). Dort darf kein Zinn zum Nachbarloch laufen – GPIO12 hat beim Start eine Sonderfunktion, eine Brücke dort verhindert das Booten.
 
 ---
 
@@ -202,8 +203,8 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 
 | Teil | Beine | Ausrichtung | □ |
 |---|---|---|---|
-| TSOP4838 | OUT (6, 12) · GND (7, 12) · VS (8, 12) | Kuppel (Linse) nach **vorn** | □ |
-| BC337 | C (17, 12) · B (18, 12) · E (19, 12) | flache Seite nach **vorn** | □ |
+| TSOP4838 | OUT F12 · GND G12 · VS H12 | Kuppel (Linse) nach **vorn** | □ |
+| BC337 | C → Q12 · B → R12 · E → S12 | flache Seite nach **vorn** | □ |
 
 <p><img src="bilder/d4_tsop_bc337_nah.png" width="62%"></p>
 
@@ -223,11 +224,11 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 
 | LED | Anode A (langes Bein) | Kathode K | Richtung | □ |
 |---|---|---|---|---|
-| IR 1 | (12, 12) | (13, 12) | geradeaus | □ |
-| IR 2 | (15, 12) | (16, 12) | 20° nach oben | □ |
-| IR Ecke rechts | (1, 13) | (1, 14) | 45° nach rechts vorn | □ |
-| IR Ecke links | (20, 13) | (20, 14) | 45° nach links vorn | □ |
-| Status | (4, 12) | (3, 12) | geradeaus | □ |
+| IR 1 | L12 | M12 | geradeaus | □ |
+| IR 2 | O12 | P12 | 20° nach oben | □ |
+| IR Ecke rechts | A13 | A14 | 45° nach rechts vorn | □ |
+| IR Ecke links | T13 | T14 | 45° nach links vorn | □ |
+| Status | D12 | C12 | geradeaus | □ |
 
 <p><img src="bilder/d1_led_schnitt.png" width="45%"></p>
 
@@ -252,12 +253,12 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 | Brücke | Löcher | verbindet | □ |
 |---|---|---|---|
-| 5V | (1, 10) – (1, 9) | 5V-Pin → 22 Ω Reihe A | □ |
-| GPIO13 | (5, 10) – (5, 9) | GPIO13 → 220 Ω | □ |
-| GPIO32 | (13, 10) – (13, 9) | GPIO32 → 470 Ω | □ |
-| GND Status | (2, 10) – (2, 11) – (2, 12) – (3, 12) | GND → Kathode Status-LED | □ |
-| IR 1 → IR 2 | (13, 12) – (14, 12) – (15, 12) | Kathode IR 1 → Anode IR 2 | □ |
-| IR 2 → C | (16, 12) – (17, 12) | Kathode IR 2 → Kollektor | □ |
+| 5V | A10 – A9 | 5V-Pin → 22 Ω Strang 1 | □ |
+| GPIO13 | E10 – E9 | GPIO13 → 220 Ω | □ |
+| GPIO32 | M10 – M9 | GPIO32 → 470 Ω | □ |
+| GND Status | B10 – B11 – B12 – C12 | GND → Kathode Status-LED | □ |
+| IR 1 → IR 2 | M12 – N12 – O12 | Kathode IR 1 → Anode IR 2 | □ |
+| IR 2 → C | P12 – Q12 | Kathode IR 2 → Kollektor | □ |
 
 1. Ein abgeschnittenes Widerstandsbein gerade ziehen, flach über die Lötaugen legen und an **jedem** Auge anlöten.
 2. Bei zwei benachbarten Löchern genügt es, die beiden Beinreste zueinander zu biegen und zu verlöten.
@@ -271,13 +272,13 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 | Nr. | von | nach | Zweck | Farbe | Länge | □ |
 |---|---|---|---|---|---|---|
-| 01 | (1, 5) | (12, 12) | 22 Ω Reihe A → Anode IR 1 | **gelb** | 60 mm | □ |
-| 02 | (13, 5) | (18, 12) | 470 Ω → Basis | **blau** | 45 mm | □ |
-| 03 | (5, 5) | (4, 12) | 220 Ω → Anode Status | **grün** | 35 mm | □ |
-| 04 | (19, 10) | (8, 12) | 3V3-Pin → TSOP VS | **weiß** | 45 mm | □ |
-| 05 | (6, 10) | (7, 12) | GND-Pin → TSOP GND | **schwarz** | 20 mm | □ |
-| 06 | (7, 12) | (19, 12) | TSOP GND → Emitter | **schwarz** | 45 mm | □ |
-| 13 | (8, 10) | (6, 12) | GPIO14 → TSOP OUT | **blau** | 25 mm | □ |
+| 01 | A5 | L12 | 22 Ω Strang 1 → Anode IR 1 | **gelb** | 60 mm | □ |
+| 02 | M5 | R12 | 470 Ω → Basis | **blau** | 45 mm | □ |
+| 03 | E5 | D12 | 220 Ω → Anode Status | **grün** | 35 mm | □ |
+| 04 | S10 | H12 | 3V3-Pin → TSOP VS | **weiß** | 45 mm | □ |
+| 05 | F10 | G12 | GND-Pin → TSOP GND | **schwarz** | 20 mm | □ |
+| 06 | G12 | S12 | TSOP GND → Emitter | **schwarz** | 45 mm | □ |
+| 13 | H10 | F12 | GPIO14 → TSOP OUT | **blau** | 25 mm | □ |
 
 1. Draht nach der Tabelle zuschneiden, an beiden Enden 2 mm abisolieren, vorverzinnen.
 2. Die Löcher an den Enden sind schon belegt. Das verzinnte Ende **flach an den Beinstumpf** bzw. Leistenstift legen, mit der Pinzette halten und die vorhandene Lötstelle kurz nachwärmen, bis das Zinn den Draht umschließt.
@@ -293,12 +294,12 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 | Nr. | von | nach | Zweck | Farbe | Länge | □ |
 |---|---|---|---|---|---|---|
-| 07 | (1, 9) | (3, 8) | 5V → 22 Ω Reihe B | **rot** | 20 mm | □ |
-| 08 | (3, 4) | (1, 13) | 22 Ω Reihe B → Anode Ecke rechts | **gelb** | 40 mm | □ |
-| 09 | (1, 14) | (20, 13) | Kathode Ecke rechts → Anode Ecke links | **gelb** | 65 mm | □ |
-| 10 | (20, 14) | (17, 12) | Kathode Ecke links → Kollektor | **gelb** | 30 mm | □ |
-| 11 | (3, 8) | (9, 8) | 5V → Elko + | **rot** | 30 mm | □ |
-| 12 | (10, 8) | (6, 10) | Elko − → GND-Pin | **schwarz** | 30 mm | □ |
+| 07 | A9 | C8 | 5V → 22 Ω Strang 2 | **rot** | 20 mm | □ |
+| 08 | C4 | A13 | 22 Ω Strang 2 → Anode Ecke rechts | **gelb** | 40 mm | □ |
+| 09 | A14 | T13 | Kathode Ecke rechts → Anode Ecke links | **gelb** | 65 mm | □ |
+| 10 | T14 | Q12 | Kathode Ecke links → Kollektor | **gelb** | 30 mm | □ |
+| 11 | C8 | I8 | 5V → Elko + | **rot** | 30 mm | □ |
+| 12 | J8 | F10 | Elko − → GND-Pin | **schwarz** | 30 mm | □ |
 
 > ⚠️ Draht 09 und 10 laufen an der Vorderkante entlang zu den Eck-LEDs. Alle Drähte müssen flach liegen: Unter der Platte ist an der engsten Stelle nur rund 1 mm Luft bis zum Boden.
 
@@ -311,34 +312,34 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 ### Sichtprüfung
 
 - Platte gegen das Licht halten, mit Lupe oder Handy-Zoom jede Lötstelle ansehen: glänzend, kegelförmig, kein Zinn zum Nachbarloch.
-- Besonders Reihe 10, Spalte 3, 4 und 7 (SD3, SD2, GPIO12).
+- Besonders C10, D10 und G10 (SD3, SD2, GPIO12).
 - Beinreste ≤ 1 mm, Drähte flach.
 
 ### Durchgangsprüfung mit dem Multimeter
 
 | Netz | Diese Löcher müssen untereinander Durchgang haben | □ |
 |---|---|---|
-| 5V | (1, 10) · (1, 9) · (3, 8) · Elko + (9, 8) | □ |
-| GND 1 | (2, 10) · Status K (3, 12) | □ |
-| GND 2 | (6, 10) · Elko − (10, 8) · TSOP GND (7, 12) · Emitter (19, 12) | □ |
-| 3V3 | (19, 10) · TSOP VS (8, 12) | □ |
-| GPIO14 | (8, 10) · TSOP OUT (6, 12) | □ |
-| GPIO32 | (13, 10) · (13, 9) | □ |
-| Basis | (13, 5) · B (18, 12) | □ |
-| GPIO13 | (5, 10) · (5, 9) | □ |
-| Status A | (5, 5) · (4, 12) | □ |
-| IR-Reihe A | (1, 5) · (12, 12) │ (13, 12) · (15, 12) │ (16, 12) · C (17, 12) | □ |
-| IR-Reihe B | (3, 4) · (1, 13) │ (1, 14) · (20, 13) │ (20, 14) · C (17, 12) | □ |
+| 5V | A10 · A9 · C8 · Elko + I8 | □ |
+| GND 1 | B10 · Status K C12 | □ |
+| GND 2 | F10 · Elko − J8 · TSOP GND G12 · Emitter S12 | □ |
+| 3V3 | S10 · TSOP VS H12 | □ |
+| GPIO14 | H10 · TSOP OUT F12 | □ |
+| GPIO32 | M10 · M9 | □ |
+| Basis | M5 · Basis R12 | □ |
+| GPIO13 | E10 · E9 | □ |
+| Status A | E5 · D12 | □ |
+| IR-Strang 1 | A5 · L12 │ M12 · O12 │ P12 · Kollektor Q12 | □ |
+| IR-Strang 2 | C4 · A13 │ A14 · T13 │ T14 · Kollektor Q12 | □ |
 
 | Darf KEINEN Durchgang haben | □ |
 |---|---|
-| 5V (1, 10) ↔ GND (2, 10) | □ |
-| 3V3 (19, 10) ↔ GND (2, 10) | □ |
-| 5V (1, 10) ↔ 3V3 (19, 10) | □ |
-| Kollektor (17, 12) ↔ Emitter (19, 12) | □ |
-| (3, 10), (4, 10), (7, 10) ↔ jedes Nachbarloch | □ |
+| 5V A10 ↔ GND B10 | □ |
+| 3V3 S10 ↔ GND B10 | □ |
+| 5V A10 ↔ 3V3 S10 | □ |
+| Kollektor Q12 ↔ Emitter S12 | □ |
+| C10, D10, G10 ↔ jedes Nachbarloch | □ |
 
-*„│“ trennt Abschnitte, die über eine LED laufen – zwischen ihnen piept der Prüfer nicht. **GND 1 und GND 2** sind getrennt, solange der ESP nicht steckt: Erst er verbindet seine beiden GND-Stifte (2, 10) und (6, 10). Zwischen den Gruppen piept es also noch nicht – das ist richtig.*
+*„│“ trennt Abschnitte, die über eine LED laufen – zwischen ihnen piept der Prüfer nicht. **GND 1 und GND 2** sind getrennt, solange der ESP nicht steckt: Erst er verbindet seine beiden GND-Stifte B10 und F10. Zwischen den Gruppen piept es also noch nicht – das ist richtig.*
 
 ---
 
@@ -349,15 +350,15 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 3. ESPHome per USB flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED GPIO13). Der erste Flash geht nur über USB, alle weiteren drahtlos.
 4. Erst danach an ein Netzteil mit mindestens 1 A umstecken.
 5. Status-LED in HA schalten – sie muss leuchten.
-6. **IR-LEDs prüfen:** Einen IR-Befehl senden und dabei mit der **Frontkamera** des Handys auf die LEDs schauen. Die Kamera zeigt IR als violettes Flackern. Alle vier müssen blinken – sie hängen in zwei Reihen, eine dunkle Reihe zeigt also auf deren Draht oder Brücke.
+6. **IR-LEDs prüfen:** Einen IR-Befehl senden und dabei mit der **Frontkamera** des Handys auf die LEDs schauen. Die Kamera zeigt IR als violettes Flackern. Alle vier müssen blinken – sie hängen in zwei Strängen, ein dunkler Strang zeigt also auf dessen Draht oder Brücke.
 7. Empfänger prüfen: Eine Fernbedienung auf den TSOP richten, im ESPHome-Log müssen Codes erscheinen.
 
 | Fehlerbild | Wahrscheinliche Ursache |
 |---|---|
-| ESP startet nicht / Bootschleife | Zinn an GPIO12 (Spalte 7) oder 5V–GND-Schluss |
+| ESP startet nicht / Bootschleife | Zinn an GPIO12 (G10) oder 5V–GND-Schluss |
 | Keine IR-LED leuchtet | BC337 verdreht, Draht 02 oder Brücke GPIO32 |
-| Nur IR 1 + IR 2 oder nur die Eck-LEDs | Drähte 07–10 bzw. 01 / Brücken der anderen Reihe |
-| Eine Reihe dunkel, obwohl ihre Drähte und Brücken Durchgang haben | eine LED dieser Reihe verpolt (langes Bein = Anode) |
+| Nur IR 1 + IR 2 oder nur die Eck-LEDs | Drähte 07–10 bzw. 01 / Brücken des anderen Strangs |
+| Ein Strang dunkel, obwohl seine Drähte und Brücken Durchgang haben | eine LED dieses Strangs verpolt (langes Bein = Anode) |
 | Empfänger liefert nichts | TSOP verdreht (Kuppel nach vorn, OUT links), Draht 13 oder 04 |
 
 ---

@@ -6,7 +6,7 @@ alphabetisch.
 | Begriff | Bedeutung |
 |---|---|
 | **Absatz** | Umlaufende Stufe innen in der Wanne, auf der die Lochrasterplatte liegt. |
-| **Adresse (Spalte, Reihe)** | So heißt jedes Loch der Platte. Spalte 1–20 zählt vom USB-Ende, Reihe 1–14 von hinten nach vorn. Beispiel: (13, 10). |
+| **Adresse** | So heißt jedes Loch der Platte, wie aufgedruckt: Spalte A–T (A am USB-Ende), Reihe 1–14 von hinten nach vorn. Beispiel: M10 = Spalte M, Reihe 10. |
 | **Anode (A)** | Pluspol einer LED, das **lange Bein**. Strom fließt von der Anode zur Kathode. |
 | **AWG** | American Wire Gauge, Maß für den Drahtquerschnitt. Je größer die Zahl, desto dünner: 30 AWG ≈ 0,05 mm². |
 | **Basis (B)** | Steuerbein des Transistors. Ein kleiner Strom hier schaltet einen großen Strom zwischen Kollektor und Emitter. |
@@ -31,7 +31,7 @@ alphabetisch.
 | **IR (Infrarot)** | Licht mit 940 nm Wellenlänge, für das Auge unsichtbar. Eine Handykamera zeigt es oft als violettes Leuchten. |
 | **Kalte Lötstelle** | Matte, körnige oder kugelige Lötstelle, bei der das Zinn nicht richtig geflossen ist. Sie leitet unzuverlässig, also nachlöten. |
 | **Kathode (K)** | Minuspol einer LED, das **kurze Bein**. Auf der Seite ist der Bund abgeflacht. |
-| **Kollektor (C)** | Bein des NPN-Transistors, über das der geschaltete Strom hereinkommt. Hier hängen die LED-Reihen daran. |
+| **Kollektor (C)** | Bein des NPN-Transistors, über das der geschaltete Strom hereinkommt. Hier hängen die LED-Stränge daran. |
 | **Lochraster** | Platte mit Löchern im Raster 2,54 mm, um die herum Lötaugen aus Kupfer liegen. Die Verbindungen lötet man selbst. |
 | **Lötauge** | Kupferring um ein Loch, an dem gelötet wird. |
 | **Meißelspitze** | Lötspitze mit flacher, abgeschrägter Kante. Sie überträgt mehr Wärme als eine Nadelspitze. |
@@ -41,14 +41,16 @@ alphabetisch.
 | **Oberseite / Unterseite** | Die Oberseite ist die Bauteilseite. Die Unterseite ist die Lötseite mit Brücken und Drähten. |
 | **Pullup** | Widerstand, der einen Eingang auf High zieht, solange nichts anderes ihn treibt. Hier ist er im ESP32 eingebaut und in ESPHome eingeschaltet. |
 | **Rastermaß (RM)** | Abstand der Löcher oder Beine. Bei Lochraster und Buchsenleisten 2,54 mm, beim Elko 2,5 mm. |
-| **Reihe (LED-Reihe)** | Zwei LEDs hintereinander geschaltet, mit einem gemeinsamen Vorwiderstand. Nicht zu verwechseln mit einer Lochreihe der Platte. |
+| **Reihe** | Lochreihe der Platte, 1–14, von hinten nach vorn. Die Nummern sind auf die Schmalseiten gedruckt. |
 | **RMT** | Remote Control Peripheral des ESP32. Diese Hardware erzeugt und liest IR-Signale zeitgenau. |
 | **Silikonlitze** | Feindrähtiger Draht mit Silikonisolierung. Er ist flexibel und schmilzt nicht am Lötkolben. |
-| **Strapping-Pin** | Pin, den der ESP32 beim Start einliest, um die Betriebsart zu wählen. Hier wichtig: **GPIO12**. Eine Brücke dort kann das Booten verhindern. |
+| **Spalte** | Lochspalte der Platte, A–T, auf eine Längsseite gedruckt. A liegt am USB-Ende. |
 | **Status-LED** | Sichtbare LED an GPIO13, aus Home Assistant schaltbar. Beim ersten Start zeigt sie, dass Firmware und Verdrahtung stimmen. |
+| **Strang (LED-Strang)** | Zwei LEDs hintereinander geschaltet, mit einem gemeinsamen Vorwiderstand. Strang 1: IR 1 + IR 2, Strang 2: die Eck-LEDs. |
+| **Strapping-Pin** | Pin, den der ESP32 beim Start einliest, um die Betriebsart zu wählen. Hier wichtig: **GPIO12**. Eine Brücke dort kann das Booten verhindern. |
+| **Träger (Trägerfrequenz)** | IR-Fernbedienungen schalten das Licht schnell ein und aus, meist mit 38 kHz, damit der Empfänger Sonnen- und Lampenlicht ausblenden kann. |
 | **TSAL6200** | IR-Sendediode von Vishay, 940 nm, 5 mm, 100 mA Dauerstrom. |
 | **TSOP4838** | IR-Empfängermodul von Vishay für 38-kHz-Träger. Es filtert und demoduliert und gibt ein sauberes Digitalsignal aus (aktiv low). |
-| **Träger (Trägerfrequenz)** | IR-Fernbedienungen schalten das Licht schnell ein und aus, meist mit 38 kHz, damit der Empfänger Sonnen- und Lampenlicht ausblenden kann. |
-| **Vorwiderstand** | Widerstand in Reihe zu einer LED, der den Strom begrenzt. Hier 22 Ω je IR-Reihe und 220 Ω für die Status-LED. |
+| **Vorwiderstand** | Widerstand in Reihe zu einer LED, der den Strom begrenzt. Hier 22 Ω je IR-Strang und 220 Ω für die Status-LED. |
 | **Wanne** | Unterer Gehäuseteil mit Absatz für die Platte und Schlitzen für die IR-LEDs. Beim Einlöten dient sie als Biegelehre. |
 | **Zinnbrücke** | **Ungewollte** Verbindung durch zu viel Zinn zwischen zwei Lötaugen. Mit Entlötlitze entfernen. |

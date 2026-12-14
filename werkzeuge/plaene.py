@@ -52,12 +52,12 @@ def setup(ax, bottom):
         for c in range(1, 15):
             ax.add_patch(Circle((X(h), fy(Y(c))), 0.45, fc="#e8e0c8", ec="#9a8f70", lw=0.4, zorder=1))
     for h in range(1, 21):
-        ax.text(X(h), -1.6, str(h), ha="center", va="top", fontsize=7, color="#333")
-        ax.text(X(h), 41.6, str(h), ha="center", va="bottom", fontsize=7, color="#333")
+        ax.text(X(h), -1.6, chr(64 + h), ha="center", va="top", fontsize=7, color="#333")
+        ax.text(X(h), 41.6, chr(64 + h), ha="center", va="bottom", fontsize=7, color="#333")
     for c in range(1, 15):
         ax.text(-1.4, fy(Y(c)), str(c), ha="right", va="center", fontsize=7, color="#333")
         ax.text(61.4, fy(Y(c)), str(c), ha="left", va="center", fontsize=7, color="#333")
-    ax.text(30, -11 if not bottom else 51, "Spalte (1 = USB-Ende)", ha="center", va="center", fontsize=7.5, color="#333")
+    ax.text(30, -11 if not bottom else 51, "Spalte (A = USB-Ende, wie auf der Platte gedruckt)", ha="center", va="center", fontsize=7.5, color="#333")
     ax.text(-5.2, 20, "Reihe", rotation=90, ha="center", va="center", fontsize=7.5, color="#333")
     ax.annotate("USB-Ende", xy=(60, 20), xytext=(66.5, 20), ha="left", va="center", fontsize=8, fontweight="bold",
                 rotation=90, color="#444")

@@ -21,7 +21,7 @@ wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
 
-# Sender: BC337 an GPIO32 schaltet zwei Reihen aus je 2× TSAL6200 (≈80 mA je Reihe)
+# Sender: BC337 an GPIO32 schaltet zwei Stränge aus je 2× TSAL6200 (≈80 mA je Strang)
 remote_transmitter:
   id: ir_tx
   pin: GPIO32

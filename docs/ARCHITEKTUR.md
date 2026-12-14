@@ -12,7 +12,7 @@ Begriffe: [Glossar](GLOSSAR.md) · Bau: [Lötanleitung](../anleitung/ANLEITUNG.m
 |---|---|---|
 | [E1](#e1-esp32-devkit-gesteckt-nicht-eingelötet) | ESP32-DevKit gesteckt, nicht eingelötet | gilt |
 | [E2](#e2-lochraster-statt-eigener-leiterplatte) | Lochraster statt eigener Leiterplatte | gilt |
-| [E3](#e3-vier-ir-leds-in-zwei-reihen-an-5-v-über-einen-transistor) | Vier IR-LEDs in zwei Reihen an 5 V über einen Transistor | gilt |
+| [E3](#e3-vier-ir-leds-in-zwei-strängen-an-5-v-über-einen-transistor) | Vier IR-LEDs in zwei Strängen an 5 V über einen Transistor | gilt |
 | [E4](#e4-abstrahlrichtungen-geradeaus-20-nach-oben-zwei-ecken-45) | Abstrahlrichtungen: geradeaus, 20° nach oben, zwei Ecken 45° | gilt |
 | [E5](#e5-empfänger-tsop4838-an-33-v) | Empfänger TSOP4838 an 3,3 V | gilt |
 | [E6](#e6-pinwahl-gpio32--gpio14--gpio13) | Pinwahl GPIO32 / GPIO14 / GPIO13 | gilt |
@@ -55,7 +55,7 @@ erst, wenn der Prototyp funktioniert.
 **Entscheidung:** Eine doppelseitige Lochrasterplatte 60 × 40 mm (14 × 20 Löcher). Die Verbindungen sind Lötbrücken
 aus abgeschnittenen Bauteilbeinen und 13 kurze Drähte auf der Unterseite.
 
-**Gründe:** Ohne Leiterplattenbestellung, Wartezeit und Mindestmenge zu bauen. Jedes Loch hat eine Adresse (Spalte, Reihe),
+**Gründe:** Ohne Leiterplattenbestellung, Wartezeit und Mindestmenge zu bauen. Jedes Loch hat eine Adresse aus Spalte und Reihe, so wie sie auf die Platte gedruckt ist (z. B. M10),
 damit die Anleitung eindeutig bleibt.
 
 **Folgen:**
@@ -65,24 +65,24 @@ damit die Anleitung eindeutig bleibt.
 
 **Verworfen:** Eine eigene Leiterplatte. Sie lohnt sich erst ab mehr Stück oder wenn sich das Design nicht mehr ändert.
 
-## E3: Vier IR-LEDs in zwei Reihen an 5 V über einen Transistor
+## E3: Vier IR-LEDs in zwei Strängen an 5 V über einen Transistor
 
 **Kontext:** Ein GPIO liefert nur etwa 20 mA, eine IR-LED braucht für gute Reichweite 50–100 mA.
 Die Fernbedienungsempfänger der Geräte stehen in verschiedenen Richtungen.
 
 **Entscheidung:**
-- Vier TSAL6200 in **zwei Reihen à 2 LEDs**, jede Reihe mit eigenem 22-Ω-Widerstand.
-- Die Reihen hängen an **5 V** (USB). Ein **BC337** gegen Masse schaltet sie, angesteuert über 470 Ω an der Basis.
+- Vier TSAL6200 in **zwei Strängen à 2 LEDs**, jeder Strang mit eigenem 22-Ω-Widerstand.
+- Die Stränge hängen an **5 V** (USB). Ein **BC337** gegen Masse schaltet sie, angesteuert über 470 Ω an der Basis.
 
 **Gründe:**
 - Zwei LEDs in Reihe brauchen etwa 2,7 V. An 3,3 V bliebe für den Widerstand zu wenig übrig, an 5 V passt es.
-- Pro Reihe gilt (≈ 4,8 V − 2 × 1,35 V − 0,15 V) / 22 Ω ≈ **80–90 mA**. Das liegt unter den 100 mA Dauerstrom der TSAL6200.
+- Pro Strang gilt (≈ 4,8 V − 2 × 1,35 V − 0,15 V) / 22 Ω ≈ **80–90 mA**. Das liegt unter den 100 mA Dauerstrom der TSAL6200.
   Weil IR-Signale nur pulsen, ist der Mittelwert viel kleiner.
-- Zwei Reihen statt vier Einzelzweigen sparen zwei Widerstände und halbieren den Gesamtstrom.
+- Zwei Stränge statt vier Einzelzweigen sparen zwei Widerstände und halbieren den Gesamtstrom.
 - Der Basisstrom von etwa 5,5 mA sättigt den BC337 für 170 mA sicher.
 
 **Folgen:**
-- Ist eine LED verpolt oder defekt, bleibt ihre **ganze Reihe** dunkel (Fehlerbild in Schritt 10).
+- Ist eine LED verpolt oder defekt, bleibt ihr **ganzer Strang** dunkel (Fehlerbild in Schritt 10).
 - Der Spitzenstrom des Geräts liegt bei etwa 0,45 A (WLAN + LEDs), deshalb ein Netzteil mit mindestens 1 A.
 
 **Verworfen:**
@@ -136,7 +136,7 @@ invertiert und hat einen Pullup.
 **Gründe:** Die drei Pins liegen in der vorderen Leiste nahe an ihren Bauteilen, sind keine Strapping-Pins und können
 alle per RMT senden oder empfangen.
 
-**Folgen:** In den Lochplänen sind die verbotenen Spalten 3, 4 und 7 rot markiert.
+**Folgen:** In den Lochplänen sind die verbotenen Löcher C10, D10 und G10 rot markiert.
 
 ## E7: Elko als Puffer für die Strompulse
 
@@ -165,7 +165,7 @@ Der Elko liefert den Pulsstrom aus der Nähe.
 
 **Entscheidung:**
 - Die Drähte auf der Unterseite sind aus 30-AWG-Silikonlitze.
-- Feste Farben: rot = 5 V, schwarz = GND, weiß = 3,3 V, blau = Signale, grün = Status, gelb = IR-Reihen.
+- Feste Farben: rot = 5 V, schwarz = GND, weiß = 3,3 V, blau = Signale, grün = Status, gelb = IR-Stränge.
 - Die Längen stehen je Draht in der Anleitung.
 
 **Gründe:**

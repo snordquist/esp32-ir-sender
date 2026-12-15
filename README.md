@@ -81,7 +81,7 @@ Kurzfassung, die vollständige Liste mit Links steht in der **[Einkaufsliste](do
 | IR-LED TSAL6200 | 4 |
 | IR-Empfänger TSOP4838 | 1 |
 | Transistor BC337-40 | 1 |
-| LED 5 mm rot, gelb oder grün (Status) | 1 |
+| LED 5 mm rot, gelb oder grün (Status), oder RGB-LED mit gemeinsamer Kathode | 1 |
 | Widerstände 22 Ω (2), 220 Ω (1), 470 Ω (1) | 4 |
 | Elko 100 µF, 16 V, Ø ≤ 6,3 mm, RM 2,5 | 1 |
 | Silikonlitze 30 AWG in 6 Farben | ca. 50 cm |

@@ -19,7 +19,7 @@ Zurück zur [Lötanleitung](../anleitung/ANLEITUNG.md) · [README](../README.md)
 | Widerstand 220 Ω, 0207 | 1 | METALL 220 | [Reichelt 11627](https://www.reichelt.de/de/de/shop/produkt/widerstand_metallschicht_220_ohm_0207_0_6_w_1_-11627) | Status-LED |
 | Widerstand 470 Ω, 0207 | 1 | METALL 470 | [Reichelt 11826](https://www.reichelt.de/de/de/shop/produkt/widerstand_metallschicht_470_ohm_0207_0_6_w_1_-11826) | Basis des Transistors |
 | Elko 100 µF, 16 V, Ø 5 mm, RM 2,5 | 1 | RAD FR 100/16 | [Reichelt 121252](https://www.reichelt.de/de/de/shop/produkt/elko_radial_100_f_16_v_105_low_esr_5x11_mm_rm_2_5_ammo-121252) | Höchstens Ø 6,3 mm, Rastermaß 2,5 mm (liegt flach unter dem ESP) |
-| LED 5 mm rot | 1 | 5003R1C-DHE-A | [Reichelt 361926](https://www.reichelt.de/de/de/shop/produkt/led_5mm_bedrahtet_rot_800_mcd_50_-361926) | Gelb oder grün geht auch. Blau oder weiß leuchtet an 3,3 V nur schwach. |
+| LED 5 mm rot | 1 | 5003R1C-DHE-A | [Reichelt 361926](https://www.reichelt.de/de/de/shop/produkt/led_5mm_bedrahtet_rot_800_mcd_50_-361926) | Gelb oder grün geht auch. Blau oder weiß leuchtet an 3,3 V nur schwach. Eine RGB-LED mit **gemeinsamer Kathode** aus der Bastelkiste geht ebenfalls, genutzt wird nur Rot ([Anleitung, Schritt 5](../anleitung/ANLEITUNG.md)). |
 | Silikonlitze 30 AWG (0,05 mm²), 6 Farben | ca. 50 cm | z. B. TUOFENG 30 AWG | [Suche bei Amazon](https://www.amazon.de/s?k=TUOFENG+30+AWG+Silikon+Litze) | Farben rot, schwarz, weiß, blau, grün, gelb ([Farbcode](../anleitung/ANLEITUNG.md#draht-farben-und-höhen)). Dupont-Adern sind zu dick. |
 
 ## Versorgung

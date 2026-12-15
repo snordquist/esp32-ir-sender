@@ -51,7 +51,7 @@ Weitere Dokumente: [Einkaufsliste mit Links](../docs/EINKAUFSLISTE.md) · [Archi
 | IR-LED TSAL6200 (5 mm) | 4 | langes Bein = Anode (A) |
 | IR-Empfänger TSOP4838 | 1 | Linse (Kuppel) nach vorn |
 | Transistor BC337-40 | 1 | flache Seite nach vorn |
-| LED 5 mm, rot, gelb oder grün | 1 | Status; blau/weiß leuchten an 3,3 V nur schwach |
+| LED 5 mm, rot, gelb oder grün | 1 | Status; oder RGB-LED mit gemeinsamer Kathode, nur Rot genutzt (Schritt 5) |
 | Widerstand 22 Ω | 2 | je ein LED-Strang |
 | Widerstand 220 Ω | 1 | Status-LED |
 | Widerstand 470 Ω | 1 | Basis |
@@ -220,7 +220,7 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 
 ## Schritt 5 – LEDs, ausgerichtet in der Wanne
 
-<p><img src="bilder/05_leds.png" width="32%"> <img src="bilder/p05_leds.png" width="53%"></p>
+<p><img src="bilder/05_leds.png" width="32%"> <img src="bilder/p05_leds.png" width="48%"></p>
 
 | LED | Anode A (langes Bein) | Kathode K | Richtung | □ |
 |---|---|---|---|---|
@@ -228,7 +228,7 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 | IR 2 | O12 | P12 | 20° nach oben | □ |
 | IR Ecke rechts | A13 | A14 | 45° nach rechts vorn | □ |
 | IR Ecke links | T13 | T14 | 45° nach links vorn | □ |
-| Status | D12 | C12 | geradeaus | □ |
+| Status (RGB: s. u.) | D12 | C12 | geradeaus | □ |
 
 <p><img src="bilder/d1_led_schnitt.png" width="45%"></p>
 
@@ -244,6 +244,8 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 4. Alle fünf LEDs so einsetzen. Jede LED von **oben** mit einem Punkt Zinn am Lötauge anheften (die Platte ist beidseitig).
 5. Platte herausnehmen, auf der Unterseite fertig löten, Beine kürzen.
 6. Probe: Platte wieder einlegen – alle LEDs müssen ohne Druck in ihren Schlitzen liegen.
+
+> ⚠️ **Status als RGB-LED** (so ist der Prototyp gebaut) geht nur mit **gemeinsamer Kathode**. Diodentest: Schwarz an das lange Bein, Rot an ein kurzes – die Farbe glimmt. Hier ist das **lange Bein die Kathode → C12**, das **rote Bein → D12**. Die anderen zwei Beine am Gehäuse abknipsen, das lange vorher markieren.
 
 ---
 

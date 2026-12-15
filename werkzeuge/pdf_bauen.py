@@ -140,7 +140,7 @@ story += [P("Teile und Werkzeug", "h1"),
                  ["IR-LED TSAL6200 (5 mm)", "4", "langes Bein = Anode (A)"],
                  ["IR-Empfänger TSOP4838", "1", "Linse (Kuppel) nach vorn"],
                  ["Transistor BC337-40", "1", "flache Seite nach vorn"],
-                 ["LED 5 mm, rot, gelb oder grün", "1", "Status; blau/weiß leuchten an 3,3 V nur schwach"],
+                 ["LED 5 mm, rot, gelb oder grün", "1", "Status; oder RGB-LED mit gemeinsamer Kathode, nur Rot genutzt (Schritt 5)"],
                  ["Widerstand 22 Ω", "2", "je ein LED-Strang"],
                  ["Widerstand 220 Ω", "1", "Status-LED"],
                  ["Widerstand 470 Ω", "1", "Basis"],
@@ -295,16 +295,16 @@ story += [P("Schritt 4 – IR-Empfänger und Transistor", "h1"),
 
 # ---------- Schritt 5 ----------
 story += [P("Schritt 5 – LEDs, ausgerichtet in der Wanne", "h1"),
-          two_img("05_leds", "p05_leds", k=0.8),
+          two_img("05_leds", "p05_leds", k=0.72),
           table([["LED", "Anode A (langes Bein)", "Kathode K", "Richtung", BOX],
                  ["IR 1", "L12", "M12", "geradeaus", BOX],
                  ["IR 2", "O12", "P12", "20° nach oben", BOX],
                  ["IR Ecke rechts", "A13", "A14", "45° nach rechts vorn", BOX],
                  ["IR Ecke links", "T13", "T14", "45° nach links vorn", BOX],
-                 ["Status", "D12", "C12", "geradeaus", BOX]],
+                 ["Status (RGB: s. u.)", "D12", "C12", "geradeaus", BOX]],
                 [32 * mm, 40 * mm, 28 * mm, 48 * mm, 12 * mm]),
           Spacer(1, 2 * mm),
-          Table([[img("d1_led_schnitt", width=50 * mm),
+          Table([[img("d1_led_schnitt", width=42 * mm),
                    [P("Schnitt durch IR 1 in Wanne und Haube: Die LED liegt waagerecht im Schlitz, ihre Beine knicken direkt "
                       "hinter dem Bund nach unten durch die Platte. Der Bund schwebt 0,1 mm über der Platte.", "s"),
                     P("<b>Vor dem Biegen die Anode markieren</b> (z. B. Edding-Punkt auf dem langen Bein). Nach dem Biegen und "
@@ -323,6 +323,9 @@ story += [P("Schritt 5 – LEDs, ausgerichtet in der Wanne", "h1"),
                  "(die Platte ist beidseitig).",
                  "Platte herausnehmen, auf der Unterseite fertig löten, Beine kürzen.",
                  "Probe: Platte wieder einlegen – alle LEDs müssen ohne Druck in ihren Schlitzen liegen."]),
+          P("<b>Status als RGB-LED</b> (so ist der Prototyp gebaut) geht nur mit <b>gemeinsamer Kathode</b>. Diodentest: Schwarz an "
+            "das lange Bein, Rot an ein kurzes – die Farbe glimmt. Hier ist das <b>lange Bein die Kathode → C12</b>, das <b>rote "
+            "Bein → D12</b>. Die anderen zwei Beine am Gehäuse abknipsen, das lange vorher markieren.", "warn"),
           PageBreak()]
 
 # ---------- Schritt 6 ----------

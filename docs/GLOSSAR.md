@@ -24,6 +24,7 @@ alphabetisch.
 | **ESPHome** | Firmware-Baukasten für ESP32 und ESP8266. Die Geräte beschreibt man in YAML, Home Assistant bindet sie direkt ein. |
 | **Falz** | Stufe am Rand von Haube und Wanne, in die die beiden Teile ineinandergreifen. Sie zentriert die Haube. |
 | **Flussmittel** | Reinigt die Lötstelle beim Löten, damit das Zinn fließt. Es steckt im Lötzinn und zusätzlich im Flussmittelstift. |
+| **Gemeinsame Kathode** | Bauart einer mehrfarbigen LED: Alle Farben teilen sich den Minuspol, das lange Bein. Gegenstück ist die gemeinsame Anode, bei der das lange Bein der Pluspol ist. |
 | **GND** | Masse, der gemeinsame Minuspol der Schaltung. |
 | **GPIO** | General Purpose Input/Output, ein frei programmierbarer Pin des ESP32. |
 | **Halbwertswinkel** | Winkel, bei dem eine LED nur noch halb so hell strahlt wie geradeaus. Beim TSAL6200 sind es ±17°. |
@@ -42,10 +43,11 @@ alphabetisch.
 | **Pullup** | Widerstand, der einen Eingang auf High zieht, solange nichts anderes ihn treibt. Hier ist er im ESP32 eingebaut und in ESPHome eingeschaltet. |
 | **Rastermaß (RM)** | Abstand der Löcher oder Beine. Bei Lochraster und Buchsenleisten 2,54 mm, beim Elko 2,5 mm. |
 | **Reihe** | Lochreihe der Platte, 1–14, von hinten nach vorn. Die Nummern sind auf die Schmalseiten gedruckt. |
+| **RGB-LED** | LED mit Rot, Grün und Blau in einem Gehäuse und vier Beinen. Als Status-LED geht nur die Bauart mit gemeinsamer Kathode, angeschlossen wird nur Rot. |
 | **RMT** | Remote Control Peripheral des ESP32. Diese Hardware erzeugt und liest IR-Signale zeitgenau. |
 | **Silikonlitze** | Feindrähtiger Draht mit Silikonisolierung. Er ist flexibel und schmilzt nicht am Lötkolben. |
 | **Spalte** | Lochspalte der Platte, A–T, auf eine Längsseite gedruckt. A liegt am USB-Ende. |
-| **Status-LED** | Sichtbare LED an GPIO13, aus Home Assistant schaltbar. Beim ersten Start zeigt sie, dass Firmware und Verdrahtung stimmen. |
+| **Status-LED** | Sichtbare LED an GPIO13, aus Home Assistant schaltbar. Beim ersten Start zeigt sie, dass Firmware und Verdrahtung stimmen. Statt einer einfarbigen LED geht eine RGB-LED mit gemeinsamer Kathode, von der nur Rot angeschlossen wird. |
 | **Strang (LED-Strang)** | Zwei LEDs hintereinander geschaltet, mit einem gemeinsamen Vorwiderstand. Strang 1: IR 1 + IR 2, Strang 2: die Eck-LEDs. |
 | **Strapping-Pin** | Pin, den der ESP32 beim Start einliest, um die Betriebsart zu wählen. Hier wichtig: **GPIO12**. Eine Brücke dort kann das Booten verhindern. |
 | **Träger (Trägerfrequenz)** | IR-Fernbedienungen schalten das Licht schnell ein und aus, meist mit 38 kHz, damit der Empfänger Sonnen- und Lampenlicht ausblenden kann. |

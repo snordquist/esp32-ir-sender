@@ -146,7 +146,8 @@ story += [P("Teile und Werkzeug", "h1"),
                  ["Widerstand 470 Ω", "1", "Basis"],
                  ["Elko 100–220 µF, ≥ 6,3 V, Ø ≤ 6,3 mm", "1", "Streifen = Minus"],
                  ["Silikonlitze 30 AWG (0,05 mm²), 6 Farben", "ca. 50 cm", "Farben und Längen: Abschnitt „Draht, Farben und Höhen“"],
-                 ["Gehäuse: Wanne + Haube", "1", "druck/ir_sender_wanne.stl, …_haube.stl"]],
+                 ["Gehäuse: Wanne + Haube", "1", "druck/ir_sender_wanne.stl, …_haube.stl"],
+                 ["Innensechskantschraube M3×20 + Mutter M3", "2", "halten Haube und Wanne zusammen"]],
                 [80 * mm, 22 * mm, 68 * mm]),
           Spacer(1, 4 * mm),
           table([["Werkzeug", "Warum"],
@@ -457,7 +458,9 @@ story += [P("Schritt 11 – Gehäuse", "h1"),
                  "Bestückte Platte mit gestecktem ESP <b>senkrecht von oben</b> in die Wanne setzen. "
                  "Die LEDs gleiten in ihre Schlitze, die Platte liegt auf dem umlaufenden Absatz.",
                  "USB-Kabel noch nicht einstecken.",
-                 "Haube senkrecht aufsetzen. Ihre vier Niederhalter drücken die Platte auf den Absatz, der Falz zentriert.",
+                 "Haube senkrecht aufsetzen. Ihre vier Niederhalter drücken die Platte auf den Absatz, der Falz zentriert nur – er hält nicht.",
+                 "Von unten je eine <b>Mutter M3</b> in die Sechskanttaschen drücken, von oben zwei Schrauben <b>M3×20</b> einsetzen. "
+                 "Beim ersten Mal drückt die Schraube durch je eine 0,2 mm dünne Druckhaut. Handfest anziehen, nicht mehr.",
                  "USB-Kabel durch die Öffnung an der Schmalseite einstecken."]),
           Spacer(1, 3 * mm),
           table([["Stelle", "Spiel"],
@@ -470,7 +473,7 @@ story += [P("Schritt 11 – Gehäuse", "h1"),
                  ["USB-Stecker in der Öffnung (13,6 × 8,6 mm)", "0,28 mm"]],
                 [90 * mm, 80 * mm]),
           Spacer(1, 3 * mm),
-          P("Außenmaß 65,8 × 45,8 × 26,5 mm. Dateien: druck/ir_sender_wanne.stl, druck/ir_sender_haube.stl.", "s")]
+          P("Außenmaß 82,4 × 45,8 × 26,5 mm, ohne Schraubdome 65,8 mm breit. Dateien: druck/ir_sender_wanne.stl, druck/ir_sender_haube.stl.", "s")]
 
 
 def deko(c, d):

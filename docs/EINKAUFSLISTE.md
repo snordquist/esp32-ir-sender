@@ -34,7 +34,7 @@ Zurück zur [Lötanleitung](../anleitung/ANLEITUNG.md) · [README](../README.md)
 |---|---:|---|
 | Wanne + Haube aus dem 3D-Drucker | 1 | [`druck/ir_sender_wanne.stl`](../druck/ir_sender_wanne.stl), [`druck/ir_sender_haube.stl`](../druck/ir_sender_haube.stl). Beide liegen schon in Drucklage und brauchen keine Stützen. PLA oder PETG |
 
-Schrauben und Kleber sind nicht nötig. Die Haube sitzt im Falz der Wanne und drückt die Platte mit vier Niederhaltern auf den Absatz.
+Dazu kommen **2 Innensechskantschrauben M3×20 und 2 Muttern M3** ([Suche bei Reichelt](https://www.reichelt.de/de/de/shop/suche/M3x20%20innensechskant)), zum Beispiel aus einem M3-Sortiment. Kleber ist nicht nötig.
 
 ## Werkzeug und Verbrauchsmaterial
 

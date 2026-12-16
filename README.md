@@ -34,7 +34,7 @@ Fernbedienungen und ein zweiteiliges 3D-Druck-Gehäuse. Gesteuert wird er über 
 | Empfangen | TSOP4838 an 3,3 V, Ausgang an **GPIO14** |
 | Status | LED an **GPIO13** |
 | Versorgung | über die USB-C-Buchse des ESP, Netzteil ≥ 1 A (Spitze ≈ 0,45 A) |
-| Gehäuse | Wanne + Haube, 65,8 × 45,8 × 26,5 mm, ohne Schrauben, ohne Stützmaterial druckbar |
+| Gehäuse | Wanne + Haube, 82,4 × 45,8 × 26,5 mm, mit 2 × M3×20 verschraubt, ohne Stützmaterial druckbar |
 
 ## Dokumentation
 
@@ -118,7 +118,7 @@ Entworfen und im Modell geprüft (Netzliste, Kollisionen, Einbau von Platte und 
 Die Maße des ESP-Boards sind nachgemessen, Gehäusetoleranzen sind auf FDM-Druck ausgelegt (0,15–0,25 mm Spiel).
 Rückmeldungen nach dem ersten Aufbau folgen.
 
-- **Testdruck:** Die Spiele (LED 0,25 mm, Falz 0,15 mm) stammen aus dem CAD-Modell. Am besten zuerst nur die Wanne drucken und die LEDs einlegen.
+- **Testdruck:** Die erste, nur gesteckte Fassung hielt nicht zusammen, deshalb ist das Gehäuse jetzt verschraubt. Diese Fassung und die LED-Passung (0,25 mm Spiel) sind noch nicht erprobt. Am besten zuerst nur die Wanne drucken und die LEDs einlegen.
 - **Erster Aufbau:** Die Anleitung ist noch nicht an einem gebauten Exemplar erprobt. Korrekturen gern als Issue.
 - **HA-Integration „Infrared“:** Der ESPHome-Proxy-Block fehlt noch in `esphome/ir-sender.yaml`, weil seine Syntax ungeprüft ist.
 

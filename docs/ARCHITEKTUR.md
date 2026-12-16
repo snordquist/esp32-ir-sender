@@ -149,18 +149,24 @@ Der Elko liefert den Pulsstrom aus der Nähe.
 
 **Folgen:** Durchmesser höchstens 6,3 mm und Rastermaß 2,5 mm, sonst passt er nicht unter den ESP.
 
-## E8: Gehäuse aus Wanne und Haube, ohne Schrauben
+## E8: Gehäuse aus Wanne und Haube, mit zwei M3-Schrauben
 
 **Entscheidung:**
 - Zwei Druckteile: Die **Wanne** trägt die Platte auf einem umlaufenden Absatz und hat die LED-Schlitze.
 - Die **Haube** sitzt in einem Falz und drückt die Platte mit vier Niederhaltern fest.
 - USB-C ist an der Schmalseite, das Fenster für den TSOP vorn.
+- Zwei Schrauben M3×20 in Domen außen an den Schmalseiten halten beide Teile zusammen. Die Muttern sitzen unten in Sechskanttaschen.
 
-**Gründe:** Ohne Schrauben, Einpressmuttern und Stützmaterial druckbar. Zum Öffnen wird nur die Haube abgezogen.
+**Gründe:**
+- Die erste Fassung war nur gesteckt. Im Testdruck (16.12.2026) saß die Haube, fiel aber ab, sobald man nur ein Teil festhielt.
+- Die Dome liegen außen, damit kein Metall an die Lötstellen kommt. Sie stehen hinter den Eck-LEDs und neben dem USB-Stecker.
+- Normale Muttern statt Einpressmuttern, weiterhin ohne Stützmaterial druckbar.
+
+**Verworfen:** Rastnasen. Die Zunge der Wanne ist nur 1,2 mm dick und federt bei dieser Höhe kaum.
 
 **Folgen:**
 - Spiele aus dem CAD-Modell: LED 0,25 mm, Falz 0,15 mm, Niederhalter 0,1 mm, Drähte zum Boden etwa 1 mm.
-- Diese Werte hängen vom Drucker ab. **Ein Testdruck steht noch aus.** Deshalb rät die Anleitung, zuerst nur die Wanne zu drucken.
+- Diese Werte hängen vom Drucker ab. Die verschraubte Fassung ist noch nicht gedruckt. Deshalb rät die Anleitung, zuerst nur die Wanne zu drucken.
 - Die Elektronik ist im CAD-Modell (`cad/ir_sender.FCStd`) als Maßreferenz enthalten, und die Kollisionen wurden dort geprüft.
 
 ## E9: Silikonlitze 30 AWG mit Farbcode statt Dupont-Adern

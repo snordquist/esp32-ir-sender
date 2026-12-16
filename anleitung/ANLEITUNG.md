@@ -32,7 +32,7 @@ Als PDF zum Ausdrucken: [ir_sender_loetanleitung.pdf](ir_sender_loetanleitung.pd
 - [Schritt 5 – LEDs, ausgerichtet in der Wanne](#schritt-5--leds-ausgerichtet-in-der-wanne)
 - [Schritt 6 – Lötbrücken auf der Unterseite](#schritt-6--lötbrücken-auf-der-unterseite)
 - [Schritt 7 – Drähte: Signale und Masse](#schritt-7--drähte-signale-und-masse)
-- [Schritt 8 – Drähte: 5V, Elko und Eck-LEDs](#schritt-8--drähte-5v-elko-und-eck-leds)
+- [Schritt 8 – Drähte: 5V, Elko, Eck-LEDs und Masse](#schritt-8--drähte-5v-elko-eck-leds-und-masse)
 - [Schritt 9 – Prüfen, bevor der ESP draufkommt](#schritt-9--prüfen-bevor-der-esp-draufkommt)
 - [Schritt 10 – Erster Start](#schritt-10--erster-start)
 - [Schritt 11 – Gehäuse](#schritt-11--gehäuse)
@@ -67,6 +67,7 @@ Weitere Dokumente: [Einkaufsliste mit Links](../docs/EINKAUFSLISTE.md) · [Archi
 | Entlötlitze oder Entlötpumpe | zum Korrigieren |
 | Seitenschneider (bündig), Flachzange, Pinzette | Beine kürzen, biegen, halten |
 | Dritte Hand | Platte halten |
+| Kaptonband (hitzefest), schmal | Isolierung über Reihe 12 vor den Drähten 06 und 14 (Schritt 8) |
 | Multimeter mit Durchgangsprüfer | Prüfen vor dem ersten Einschalten |
 | Schutzbrille | abgeschnittene Beine fliegen |
 
@@ -89,7 +90,7 @@ Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. 
 ### Womit wird verbunden?
 
 - **Bauteilbeine** stecken in den Löchern und werden direkt gelötet.
-- **Blanke Brücken** (abgeschnittene Widerstandsbeine) verbinden Löcher, die direkt nebeneinander oder in einer Linie liegen – 6 Stück, Schritt 6.
+- **Blanke Brücken** (abgeschnittene Widerstandsbeine) verbinden Löcher, die direkt nebeneinander oder über Eck liegen – 5 Stück, Schritt 6.
 - **Isolierte Drähte** nur dort, wo ein Weg andere Lötstellen kreuzt oder länger ist – 14 Stück, Schritt 7 und 8.
 
 ### Welcher Draht? Die 30-AWG-Silikonlitze, nicht die Dupont-Kabel
@@ -103,7 +104,7 @@ Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. 
 
 - Nur **2 mm** abisolieren. Die Isolierung ist weich: mit dem Daumennagel gegen den Zeigefinger kneifen und abziehen, oder Abisolierzange in der kleinsten Kerbe (0,25 mm).
 - Die feinen Adern sofort verdrillen und **vorverzinnen** – dann spleißt nichts auf.
-- Länge nach der Tabelle in Schritt 7/8 zuschneiden. Sie enthält je Ende 1,5 mm für den Weg zum Lötauge und 4 mm Zugabe.
+- Länge nach der Tabelle in Schritt 7/8 zuschneiden. Sie enthält je Ende 1,5 mm für den Weg zum Lötauge und 4 mm Zugabe. Nach dem ersten Lötpunkt am Ziel passend kürzen.
 
 ### Farbcode
 
@@ -274,37 +275,42 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 | Nr. | von | nach | Zweck | Farbe | Länge | □ |
 |---|---|---|---|---|---|---|
-| 01 | A5 | L12 | 22 Ω Strang 1 → Anode IR 1 | **gelb** | 60 mm | □ |
-| 02 | N5 | R12 | 470 Ω → Basis | **blau** | 40 mm | □ |
-| 03 | E5 | D12 | 220 Ω → Anode Status | **grün** | 35 mm | □ |
-| 04 | S10 | H12 | 3V3-Pin → TSOP VS | **weiß** | 45 mm | □ |
+| 01 | A5 | L12 | 22 Ω Strang 1 → Anode IR 1 | **gelb** | 45 mm | □ |
+| 02 | N5 | R12 | 470 Ω → Basis | **blau** | 35 mm | □ |
+| 03 | E5 | D12 | 220 Ω → Anode Status | **grün** | 30 mm | □ |
+| 04 | S10 | H12 | 3V3-Pin → TSOP VS | **weiß** | 40 mm | □ |
 | 05 | F10 | G12 | GND-Pin → TSOP GND | **schwarz** | 20 mm | □ |
-| 06 | G12 | S12 | TSOP GND → Emitter | **schwarz** | 45 mm | □ |
-| 13 | H10 | F12 | GPIO14 → TSOP OUT | **blau** | 25 mm | □ |
-| 14 | C12 | G12 | Kathode Status → TSOP GND | **schwarz** | 25 mm | □ |
+| 13 | H10 | F12 | GPIO14 → TSOP OUT | **blau** | 20 mm | □ |
 
 1. Draht nach der Tabelle zuschneiden, an beiden Enden 2 mm abisolieren, vorverzinnen.
 2. Die Löcher an den Enden sind schon belegt. Das verzinnte Ende **flach an den Beinstumpf** bzw. Leistenstift legen, mit der Pinzette halten und die vorhandene Lötstelle kurz nachwärmen, bis das Zinn den Draht umschließt.
-3. Erst das eine Ende löten, Draht entlang des Plans an die Platte legen, an den Ecken mit dem Fingernagel scharf knicken, dann das andere Ende kürzen und löten.
-4. Draht flach an der Platte führen. Kreuzungen sind erlaubt, die Drähte sind isoliert.
-5. Nach jedem Draht im Plan abhaken.
+3. Ein Ende löten, den Draht **gerade** zum Ziel legen, dort kürzen und das zweite Ende löten. Er soll straff anliegen, aber **nicht ziehen** – dauernder Zug löst das Lötauge.
+4. In Reihe 10 stehen die Leistenstifte heraus. Dort **zwischen zwei Stiften** durchführen: 01 zwischen I und J, 02 zwischen P und Q, 03 zwischen D und E. 04 läuft an R10 vorn vorbei. Die Stifte halten den Draht in der Spur.
+5. Kreuzungen sind erlaubt, die Drähte sind isoliert. Höchstens zwei übereinander.
+6. Nach jedem Draht im Plan abhaken.
 
 ---
 
-## Schritt 8 – Drähte: 5V, Elko und Eck-LEDs
+## Schritt 8 – Drähte: 5V, Elko, Eck-LEDs und Masse
 
 <p><img src="bilder/p08_draehte_b.png" width="88%"></p>
 
 | Nr. | von | nach | Zweck | Farbe | Länge | □ |
 |---|---|---|---|---|---|---|
 | 07 | A9 | C8 | 5V → 22 Ω Strang 2 | **rot** | 20 mm | □ |
-| 08 | C4 | A13 | 22 Ω Strang 2 → Anode Ecke rechts | **gelb** | 40 mm | □ |
-| 09 | A14 | T13 | Kathode Ecke rechts → Anode Ecke links | **gelb** | 65 mm | □ |
-| 10 | T14 | Q12 | Kathode Ecke links → Kollektor | **gelb** | 30 mm | □ |
-| 11 | C8 | J8 | 5V → Elko + | **rot** | 35 mm | □ |
-| 12 | K8 | F10 | Elko − → GND-Pin | **schwarz** | 30 mm | □ |
+| 08 | C4 | A13 | 22 Ω Strang 2 → Anode Ecke rechts | **gelb** | 35 mm | □ |
+| 09 | A14 | T13 | Kathode Ecke rechts → Anode Ecke links | **gelb** | 60 mm | □ |
+| 10 | T14 | Q12 | Kathode Ecke links → Kollektor | **gelb** | 25 mm | □ |
+| 11 | C8 | J8 | 5V → Elko + | **rot** | 30 mm | □ |
+| 12 | K8 | F10 | Elko − → GND-Pin | **schwarz** | 25 mm | □ |
+| 06 | G12 | S12 | TSOP GND → Emitter, über das Band | **schwarz** | 45 mm | □ |
+| 14 | C12 | G12 | Kathode Status → TSOP GND, über das Band | **schwarz** | 25 mm | □ |
 
-> ⚠️ Draht 09 und 10 laufen an der Vorderkante entlang zu den Eck-LEDs. Alle Drähte müssen flach liegen: Unter der Platte ist an der engsten Stelle nur rund 1 mm Luft bis zum Boden.
+1. Drähte **07–12** wie in Schritt 7 löten. **08** in Reihe 10 zwischen den Stiften A und B durchführen.
+2. Alle Beine in Reihe 12 auf 1 mm kürzen. Jetzt einen schmalen Streifen **Kaptonband** über die Lötstellen D12–F12 und einen über H12–R12 kleben. **C12, G12 und S12 bleiben frei.**
+3. **Zuletzt 06 und 14** gerade über das Band legen und löten. Das Band verhindert, dass sich ein Beinstumpf durch die weiche Isolierung drückt.
+
+> ⚠️ Alle Drähte müssen flach liegen: Unter der Platte ist an der engsten Stelle nur rund 1 mm Luft bis zum Boden. Den Rand der Platte frei lassen, dort liegt sie in der Wanne auf.
 
 ---
 

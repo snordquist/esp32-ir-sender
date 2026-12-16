@@ -156,6 +156,7 @@ story += [P("Teile und Werkzeug", "h1"),
                  ["Entlötlitze oder Entlötpumpe", "zum Korrigieren"],
                  ["Seitenschneider (bündig), Flachzange, Pinzette", "Beine kürzen, biegen, halten"],
                  ["Dritte Hand", "Platte halten"],
+                 ["Kaptonband (hitzefest), schmal", "Isolierung über Reihe 12 vor den Drähten 06 und 14 (Schritt 8)"],
                  ["Multimeter mit Durchgangsprüfer", "Prüfen vor dem ersten Einschalten"],
                  ["Schutzbrille", "abgeschnittene Beine fliegen"]],
                 [80 * mm, 90 * mm]),
@@ -184,7 +185,7 @@ story += [P("Draht, Farben und Höhen", "h1"),
           P("Womit wird verbunden?", "h2"),
           bullets(["<b>Bauteilbeine</b> stecken in den Löchern und werden direkt gelötet.",
                    "<b>Blanke Brücken</b> (abgeschnittene Widerstandsbeine) verbinden Löcher, die direkt nebeneinander "
-                   "oder in einer Linie liegen – 6 Stück, Schritt 6.",
+                   "oder über Eck liegen – 5 Stück, Schritt 6.",
                    "<b>Isolierte Drähte</b> nur dort, wo ein Weg andere Lötstellen kreuzt oder länger ist – 14 Stück, Schritt 7 und 8."]),
           P("Welcher Draht? Die 30-AWG-Silikonlitze, nicht die Dupont-Kabel", "h2"),
           bullets(["<b>Strom reicht:</b> Der stärkste Draht trägt rund 160 mA (ein LED-Strang). 30 AWG verträgt auf wenigen Zentimetern "
@@ -198,7 +199,8 @@ story += [P("Draht, Farben und Höhen", "h1"),
           bullets(["Nur <b>2 mm</b> abisolieren. Die Isolierung ist weich: mit dem Daumennagel gegen den Zeigefinger kneifen und abziehen, "
                    "oder Abisolierzange in der kleinsten Kerbe (0,25 mm).",
                    "Die feinen Adern sofort verdrillen und <b>vorverzinnen</b> – dann spleißt nichts auf.",
-                   "Länge nach der Tabelle in Schritt 7/8 zuschneiden. Sie enthält je Ende 1,5 mm für den Weg zum Lötauge und 4 mm Zugabe."]),
+                   "Länge nach der Tabelle in Schritt 7/8 zuschneiden. Sie enthält je Ende 1,5 mm für den Weg zum Lötauge und 4 mm Zugabe. "
+                   "Nach dem ersten Lötpunkt am Ziel passend kürzen."]),
           P("Farbcode", "h2"),
           table(FARBEN, [42 * mm, 88 * mm, 40 * mm]),
           P("Höhenregel für die Unterseite", "h2"),
@@ -352,15 +354,15 @@ WA = [["01", "A5", "L12", "22 Ω Strang 1 → Anode IR 1"],
       ["03", "E5", "D12", "220 Ω → Anode Status"],
       ["04", "S10", "H12", "3V3-Pin → TSOP VS"],
       ["05", "F10", "G12", "GND-Pin → TSOP GND"],
-      ["06", "G12", "S12", "TSOP GND → Emitter"],
-      ["13", "H10", "F12", "GPIO14 → TSOP OUT"],
-      ["14", "C12", "G12", "Kathode Status → TSOP GND"]]
+      ["13", "H10", "F12", "GPIO14 → TSOP OUT"]]
 WB = [["07", "A9", "C8", "5V → 22 Ω Strang 2"],
       ["08", "C4", "A13", "22 Ω Strang 2 → Anode Ecke rechts"],
       ["09", "A14", "T13", "Kathode Ecke rechts → Anode Ecke links"],
       ["10", "T14", "Q12", "Kathode Ecke links → Kollektor"],
       ["11", "C8", "J8", "5V → Elko +"],
-      ["12", "K8", "F10", "Elko − → GND-Pin"]]
+      ["12", "K8", "F10", "Elko − → GND-Pin"],
+      ["06", "G12", "S12", "TSOP GND → Emitter, über das Band"],
+      ["14", "C12", "G12", "Kathode Status → TSOP GND, über das Band"]]
 hdr = ["Nr.", "von", "nach", "Zweck", "Farbe", "Länge", BOX]
 FHEX = {"gelb": "#c09a00", "blau": "#1f5fe0", "grün": "#14a032", "weiß": "#777777", "schwarz": "#000000", "rot": "#e01818"}
 def wrows(rows):
@@ -377,17 +379,24 @@ story += [P("Schritt 7 – Drähte: Signale und Masse", "h1"),
           steps(["Draht nach der Tabelle zuschneiden, an beiden Enden 2 mm abisolieren, vorverzinnen.",
                  "Die Löcher an den Enden sind schon belegt. Das verzinnte Ende <b>flach an den Beinstumpf</b> bzw. Leistenstift legen, "
                  "mit der Pinzette halten und die vorhandene Lötstelle kurz nachwärmen, bis das Zinn den Draht umschließt.",
-                 "Erst das eine Ende löten, Draht entlang des Plans an die Platte legen, an den Ecken mit dem Fingernagel scharf knicken, "
-                 "dann das andere Ende kürzen und löten.",
-                 "Draht flach an der Platte führen. Kreuzungen sind erlaubt, die Drähte sind isoliert.",
+                 "Ein Ende löten, den Draht <b>gerade</b> zum Ziel legen, dort kürzen und das zweite Ende löten. Er soll straff "
+                 "anliegen, aber <b>nicht ziehen</b> – dauernder Zug löst das Lötauge.",
+                 "In Reihe 10 stehen die Leistenstifte heraus. Dort <b>zwischen zwei Stiften</b> durchführen: 01 zwischen I und J, "
+                 "02 zwischen P und Q, 03 zwischen D und E. 04 läuft an R10 vorn vorbei. Die Stifte halten den Draht in der Spur.",
+                 "Kreuzungen sind erlaubt, die Drähte sind isoliert. Höchstens zwei übereinander.",
                  "Nach jedem Draht im Plan abhaken."]),
           PageBreak(),
-          P("Schritt 8 – Drähte: 5V, Elko und Eck-LEDs", "h1"),
+          P("Schritt 8 – Drähte: 5V, Elko, Eck-LEDs und Masse", "h1"),
           img("p08_draehte_b", width=150 * mm),
           table([hdr] + wrows(WB), WW),
           Spacer(1, 2 * mm),
-          P("Draht 09 und 10 laufen an der Vorderkante entlang zu den Eck-LEDs. Alle Drähte müssen flach liegen: "
-            "Unter der Platte ist an der engsten Stelle nur rund 1 mm Luft bis zum Boden.", "warn"),
+          steps(["Drähte <b>07–12</b> wie in Schritt 7 löten. <b>08</b> in Reihe 10 zwischen den Stiften A und B durchführen.",
+                 "Alle Beine in Reihe 12 auf 1 mm kürzen. Jetzt einen schmalen Streifen <b>Kaptonband</b> über die Lötstellen D12–F12 und "
+                 "einen über H12–R12 kleben. <b>C12, G12 und S12 bleiben frei.</b>",
+                 "<b>Zuletzt 06 und 14</b> gerade über das Band legen und löten. Das Band verhindert, dass sich ein Beinstumpf durch die "
+                 "weiche Isolierung drückt."]),
+          P("Alle Drähte müssen flach liegen: Unter der Platte ist an der engsten Stelle nur rund 1 mm Luft bis zum Boden. "
+            "Den Rand der Platte frei lassen, dort liegt sie in der Wanne auf.", "warn"),
           PageBreak()]
 
 # ---------- Schritt 9 ----------

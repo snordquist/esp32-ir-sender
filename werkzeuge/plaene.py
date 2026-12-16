@@ -1,5 +1,5 @@
 """Zeichnet die 2D-Lochpläne (anleitung/bilder/p*.png) und schreibt die Drahtlängen nach laengen.json."""
-import os, sys
+import json, math, os, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -10,8 +10,6 @@ OUT = os.path.join(HIER, "..", "anleitung", "bilder")
 P = 2.54
 X = lambda h: 54.13 - (h - 1) * P
 Y = lambda c: 3.49 + (c - 1) * P
-cx = lambda h: X(h) - 1.27
-cy = lambda c: Y(c) + 1.27
 
 ESP_A = {1: '5V', 2: 'CMD', 3: 'SD3', 4: 'SD2', 5: 'G13', 6: 'GND', 7: 'G12', 8: 'G14', 9: 'G27', 10: 'G26',
          11: 'G25', 12: 'G33', 13: 'G32', 14: 'G35', 15: 'G34', 16: 'SVN', 17: 'SVP', 18: 'EN', 19: '3V3'}
@@ -25,22 +23,25 @@ LEDS = {"IR1": ((12, 12), (13, 12), (0, 1), "IR 1"), "IR2": ((15, 12), (16, 12),
         "Status": ((4, 12), (3, 12), (0, 1), "Status (RGB: Rot an A, langes Bein an K)")}
 BR = {"B_5V": [(1, 10), (1, 9)], "B_G13": [(5, 10), (5, 9)], "B_G32": [(13, 10), (13, 9), (14, 9)],
       "B_IR12": [(13, 12), (14, 12), (15, 12)], "B_IR2C": [(16, 12), (17, 12)]}
-W = {
-    "01": ([(X(1), Y(5)), (X(1), cy(5)), (cx(11), cy(5)), (cx(11), Y(12)), (X(12), Y(12))], "22 Ω → IR 1 Anode"),
-    "02": ([(X(14), Y(5)), (X(14), cy(5)), (cx(17), cy(5)), (cx(17), Y(12)), (X(18), Y(12))], "470 Ω → Basis"),
-    "03": ([(X(5), Y(5)), (X(5), cy(4)), (cx(4), cy(4)), (cx(4), Y(12)), (X(4), Y(12))], "220 Ω → Status-Anode"),
-    "04": ([(X(19), Y(10)), (X(19), cy(10)), (cx(8), cy(10)), (cx(8), Y(12)), (X(8), Y(12))], "3V3 → TSOP VS"),
-    "05": ([(X(6), Y(10)), (cx(6), Y(10)), (cx(6), Y(12)), (X(7), Y(12))], "GND → TSOP GND"),
-    "06": ([(X(7), Y(12)), (X(7), cy(12)), (X(19), cy(12)), (X(19), Y(12))], "TSOP GND → Emitter"),
-    "13": ([(X(8), Y(10)), (X(8), cy(11)), (X(6), cy(11)), (X(6), Y(12))], "GPIO14 → TSOP OUT"),
-    "14": ([(X(3), Y(12)), (X(3), cy(12)), (X(7), cy(12)), (X(7), Y(12))], "Status-Kathode → GND"),
-    "07": ([(X(1), Y(9)), (X(1), cy(8)), (X(3), cy(8)), (X(3), Y(8))], "5V → zweiter 22 Ω"),
-    "08": ([(X(3), Y(4)), (X(3), cy(4)), (cx(1), cy(4)), (cx(1), Y(13)), (X(1), Y(13))], "22 Ω → Ecke rechts Anode"),
-    "09": ([(X(1), Y(14)), (X(1), cy(13)), (X(20), cy(13)), (X(20), Y(13))], "Ecke rechts K → Ecke links A"),
-    "10": ([(X(20), Y(14)), (X(20), Y(14) + 1.27), (cx(16), Y(14) + 1.27), (cx(16), Y(12)), (X(17), Y(12))], "Ecke links K → Kollektor"),
-    "11": ([(X(3), Y(8)), (X(3), cy(7)), (X(ELKO_PLUS), cy(7)), (X(ELKO_PLUS), Y(8))], "5V → Elko +"),
-    "12": ([(X(ELKO_MINUS), Y(8)), (X(ELKO_MINUS), cy(8)), (X(6), cy(8)), (X(6), Y(10))], "Elko − → GND"),
+# Gerade Drähte als (Spalte, Reihe). Zwischenpunkte führen zwischen den Stiften der Buchsenleiste (Reihe 10) hindurch.
+WEGE = {
+    "01": ([(1, 5), (9.5, 10), (12, 12)], "22 Ω → IR 1 Anode"),
+    "02": ([(14, 5), (16.5, 10), (18, 12)], "470 Ω → Basis"),
+    "03": ([(5, 5), (4.5, 10), (4, 12)], "220 Ω → Status-Anode"),
+    "04": ([(19, 10), (18, 10.5), (8, 12)], "3V3 → TSOP VS"),
+    "05": ([(6, 10), (7, 12)], "GND → TSOP GND"),
+    "13": ([(8, 10), (6, 12)], "GPIO14 → TSOP OUT"),
+    "07": ([(1, 9), (3, 8)], "5V → zweiter 22 Ω"),
+    "08": ([(3, 4), (1.5, 10), (1, 13)], "22 Ω → Ecke rechts Anode"),
+    "09": ([(1, 14), (20, 13)], "Ecke re. K → Ecke li. A"),
+    "10": ([(20, 14), (17, 12)], "Ecke links K → Kollektor"),
+    "11": ([(3, 8), (ELKO_PLUS, 8)], "5V → Elko +"),
+    "12": ([(ELKO_MINUS, 8), (6, 10)], "Elko − → GND"),
+    # zuletzt, über Klebeband auf den Lötstellen in Reihe 12
+    "06": ([(7, 12), (19, 12)], "TSOP GND → Emitter"),
+    "14": ([(3, 12), (7, 12)], "Status-Kathode → GND"),
 }
+W = {k: ([(X(h), Y(c)) for h, c in pts], lab) for k, (pts, lab) in WEGE.items()}
 GREY = "#b8b8b8"
 FARBE = {"01": "gelb", "02": "blau", "03": "grün", "04": "weiß", "05": "schwarz", "06": "schwarz", "07": "rot",
          "08": "gelb", "09": "gelb", "10": "gelb", "11": "rot", "12": "schwarz", "13": "blau", "14": "schwarz"}
@@ -79,8 +80,11 @@ def pad(ax, fy, h, c, col, z=6):
     ax.add_patch(Circle((X(h), fy(Y(c))), 0.85, fc="none", ec=col, lw=1.6, zorder=z))
 
 
-def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True):
-    fig, ax = plt.subplots(figsize=(7.2, 6.0), dpi=200)
+def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True, ax=None, rgb=False):
+    """Zeichnet einen Plan als PNG, oder in ein vorhandenes ax (fname None). rgb: Status-LED bunt, Transistor ohne Blickrichtung."""
+    fig = None
+    if ax is None:
+        fig, ax = plt.subplots(figsize=(7.2, 6.0), dpi=200)
     fy = setup(ax, bottom)
     show = set(new) | set(old)
     col = lambda k, kind: (NEWC[kind] if k in new else GREY)
@@ -148,8 +152,11 @@ def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True):
         xm = X(18); y = fy(Y(12))
         sgn = 1 if not bottom else -1
         # runde Seite nach hinten, flache Seite nach vorn
-        ax.add_patch(Wedge((xm, y + sgn * 0.9), 2.6, 180 if sgn > 0 else 0, 360 if sgn > 0 else 180, fc=col(k, "bc"), ec="#000",
-                           lw=0.5, zorder=4, alpha=al(k) * 0.9))
+        if rgb:  # Steckplan: gilt für BC337 und 2N2222A, deshalb rund
+            ax.add_patch(Circle((xm, y + sgn * 0.4), 2.6, fc=col(k, "bc"), ec="#000", lw=0.5, zorder=4, alpha=al(k) * 0.9))
+        else:
+            ax.add_patch(Wedge((xm, y + sgn * 0.9), 2.6, 180 if sgn > 0 else 0, 360 if sgn > 0 else 180, fc=col(k, "bc"), ec="#000",
+                               lw=0.5, zorder=4, alpha=al(k) * 0.9))
         if k in new:
             for h, n in ((17, "C"), (18, "B"), (19, "E")):
                 ax.text(X(h), y - sgn * 2.3, n, ha="center", va="center", fontsize=7, color="white", fontweight="bold", zorder=9,
@@ -163,7 +170,11 @@ def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True):
         xm, ym = (xa + xk) / 2, (ya + yk) / 2
         dx, dy = d[0], d[1] * (1 if not bottom else -1)
         ax.add_patch(FancyArrow(xm, ym, dx * 5.5, dy * 5.5, width=2.6, head_width=4.2, head_length=2.2, length_includes_head=True,
-                                fc=col(k, kind), ec="#222", lw=0.5, zorder=4, alpha=al(k)))
+                                fc="#f4f4f4" if rgb and kind == "status" and k in new else col(k, kind), ec="#222", lw=0.5,
+                                zorder=4, alpha=al(k)))
+        if rgb and kind == "status" and k in new:
+            for i, f in enumerate(("#e01818", "#14a032", "#1f5fe0")):
+                ax.add_patch(Circle((xm + (i - 1) * 0.85, ym + dy * 2.6), 0.42, fc=f, ec="none", zorder=5))
         if k in new:
             for (x, y, n) in ((xa, ya, "A"), (xk, yk, "K")):
                 ax.text(x + (0 if k.startswith("Ecke") else 0), y - dy * 1.9 if not k.startswith("Ecke") else y,
@@ -190,19 +201,23 @@ def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True):
         if kk in new:
             for x, y in (pts[0], pts[-1]):
                 ax.add_patch(Circle((x, fy(y)), 0.85, fc="none", ec="#e00000", lw=1.6, zorder=8))
-            # Nummer am Anfang
-            x0, y0 = pts[1]
+            # Nummer bei 30 % des längsten Stücks, so überdecken sich die Schilder an Kreuzungen nicht
+            a0, b0 = max(zip(pts, pts[1:]), key=lambda s: math.dist(*s))
+            t = .5 if k == "14" else .3  # 14: sonst läge das Schild auf D12
+            x0, y0 = a0[0] + t * (b0[0] - a0[0]), a0[1] + t * (b0[1] - a0[1])
             ax.text(x0, fy(y0), k, fontsize=6.5, ha="center", va="center", color="black", fontweight="bold", zorder=10,
                     bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="#000", lw=0.8))
     if title:
         ax.set_title(title, fontsize=10, fontweight="bold")
+    if fig is None:
+        return
     fig.tight_layout()
     fig.savefig(f"{OUT}/{fname}.png", facecolor="white")
     plt.close(fig)
 
 
 R = list(RES); B = list(BR)
-WA = ["W01", "W02", "W03", "W04", "W05", "W06", "W13", "W14"]; WB = ["W07", "W08", "W09", "W10", "W11", "W12"]
+WA = ["W01", "W02", "W03", "W04", "W05", "W13"]; WB = ["W07", "W08", "W09", "W10", "W11", "W12", "W06", "W14"]
 HDR = ["HDR_A", "HDR_B"]; LED = list(LEDS)
 TOP_ALL = R + ["ELKO"] + HDR + ["TSOP", "BC"] + LED
 draw("p00_oben_gesamt", False, TOP_ALL, [], "Oberseite – Bestückung (ESP abgenommen)", esp_labels=True, pads=False)
@@ -211,15 +226,82 @@ draw("p03_leisten", False, HDR, R + ["ELKO"], "Schritt 3: Buchsenleisten (Oberse
 draw("p04_tsop_bc", False, ["TSOP", "BC"], R + ["ELKO"] + HDR, "Schritt 4: TSOP4838 und BC337 (Oberseite)")
 draw("p05_leds", False, LED, R + ["ELKO"] + HDR + ["TSOP", "BC"], "Schritt 5: LEDs (Oberseite)")
 draw("p06_bruecken", True, B, TOP_ALL, "Schritt 6: Lötbrücken (Unterseite)", esp_labels=True)
-draw("p07_draehte_a", True, WA, TOP_ALL + B, "Schritt 7: Drähte 01–06, 13 und 14 (Unterseite)", esp_labels=True)
-draw("p08_draehte_b", True, WB, TOP_ALL + B + WA, "Schritt 8: Drähte 07–12 (Unterseite)", esp_labels=True)
+draw("p07_draehte_a", True, WA, TOP_ALL + B, "Schritt 7: Drähte 01–05 und 13 (Unterseite)", esp_labels=True)
+draw("p08_draehte_b", True, WB, TOP_ALL + B + WA, "Schritt 8: Drähte 07–12, zuletzt 06 und 14 (Unterseite)", esp_labels=True)
 draw("p09_unten_gesamt", True, B + WA + WB, TOP_ALL, "Unterseite – fertig", esp_labels=True, pads=False)
 print("ok")
 
-import json, math
 lens = {}
 for k, (pts, lab) in W.items():
     l = sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))
     lens[k] = {"pfad": round(l, 1), "schnitt": int(math.ceil((l + 2 * 1.5 + 2 * 4) / 5) * 5), "farbe": FARBE[k]}
 json.dump(lens, open(os.path.join(HIER, "laengen.json"), "w"), ensure_ascii=False, indent=1)
 print(lens)
+
+
+# ---------- Steck- und Kabelplan auf einem A4-Blatt, mit RGB-LED ----------
+def loch(p):
+    return f"{chr(64 + p[0])}{p[1]}"
+
+
+def led_detail(ax):
+    ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis("off")
+    ax.set_title("Bunte LED (gemeinsame Kathode)", fontsize=9, fontweight="bold", loc="left")
+    ax.add_patch(Wedge((3.6, 8.3), 1.35, 0, 180, fc="#f4f4f4", ec="#222", lw=1))
+    ax.add_patch(Rectangle((2.25, 7.1), 2.7, 1.2, fc="#f4f4f4", ec="#222", lw=1))
+    ax.add_patch(Rectangle((2.0, 6.8), 3.2, 0.35, fc="#dddddd", ec="#222", lw=1))
+    beine = ((2.4, "#1f5fe0", 5.6), (3.2, "#14a032", 5.6), (4.0, "#111111", 2.6), (4.8, "#e01818", 3.4))
+    for x, f, unten in beine:
+        ax.plot([x, x], [6.8, unten], color=f, lw=3, solid_capstyle="butt")
+    for x in (2.4, 3.2):
+        ax.text(x, 5.45, "✂", fontsize=9, ha="center", va="top", family="DejaVu Sans")
+    ax.text(2.0, 5.2, "blau, grün:\nkurz abschneiden", fontsize=6.5, ha="right", va="center")
+    ax.annotate("rot → D12 (A)\nDraht 03, grün", xy=(4.8, 4.6), xytext=(5.9, 5.0), fontsize=7, va="center", color="#b00000",
+                fontweight="bold", arrowprops=dict(arrowstyle="-", color="#b00000", lw=0.8))
+    ax.annotate("langes Bein → C12 (K)\nDraht 14, schwarz", xy=(4.0, 2.9), xytext=(5.0, 2.3), fontsize=7, va="center",
+                fontweight="bold", arrowprops=dict(arrowstyle="-", color="#111", lw=0.8))
+    ax.text(0, 0.1, "Achtung: Draht 03 ist grün, gehört aber ans rote Bein.", fontsize=6.5, color="#b00000")
+
+
+def tabelle(ax, titel, kopf, zeilen, breiten):
+    ax.set_xlim(0, sum(breiten)); ax.set_ylim(9.2, -0.2); ax.axis("off")
+    ax.set_title(titel, fontsize=9, fontweight="bold", loc="left")
+    xs = [sum(breiten[:i]) for i in range(len(breiten))]
+    for x, t in zip(xs, kopf):
+        ax.text(x, 0.5, t, fontsize=6.5, va="center", color="#555")
+    for i, z in enumerate(zeilen):
+        y = 1.5 + i
+        ax.plot([0, sum(breiten)], [y - 0.5] * 2, color="#ddd", lw=0.6)
+        for x, t in zip(xs, z):
+            if t in HEX or t == "blank":
+                ax.plot([x + .1, x + .9], [y, y], color="#000", lw=4.2, solid_capstyle="round")
+                ax.plot([x + .1, x + .9], [y, y], color=HEX.get(t, NEWC["br"]), lw=3, solid_capstyle="round")
+                ax.text(x + 1.3, y, t, fontsize=7, va="center")
+            else:
+                ax.text(x, y, t, fontsize=7, va="center", fontweight="bold" if x == 0 else None)
+
+
+def steckplan():
+    fig = plt.figure(figsize=(11.69, 8.27), dpi=200)
+    fig.text(0.5, 0.972, "IR-Sender – Steck- und Kabelplan mit bunter LED", ha="center", va="center", fontsize=13, fontweight="bold")
+    a = fig.add_axes([0.01, 0.335, 0.49, 0.585]); b = fig.add_axes([0.5, 0.335, 0.49, 0.585])
+    draw(None, False, TOP_ALL, [], "1. Stecken: Oberseite (ESP abgenommen)", esp_labels=True, pads=False, ax=a, rgb=True)
+    draw(None, True, B + WA + WB, TOP_ALL, "2. Verkabeln: Unterseite (Platte umgedreht)", esp_labels=True, pads=False, ax=b, rgb=True)
+    led_detail(fig.add_axes([0.03, 0.04, 0.24, 0.255]))
+    reihe = [k[1:] for k in WA + WB]
+    zeile = lambda k: [k, f"{loch(WEGE[k][0][0])} → {loch(WEGE[k][0][-1])}", FARBE[k], f"{lens[k]['schnitt']} mm", WEGE[k][1]]
+    br = {"B_5V": "5V", "B_G13": "GPIO13", "B_G32": "GPIO32", "B_IR12": "IR 1 → IR 2", "B_IR2C": "IR 2 → Kollektor"}
+    for x, w, t, ks in ((0.275, 0.262, "Drähte, in Lötreihenfolge", reihe[:7]), (0.55, 0.262, "", reihe[7:])):
+        tabelle(fig.add_axes([x, 0.04, w, 0.255]), t, ["Nr.", "von → nach", "Farbe", "Länge", "Zweck"], [zeile(k) for k in ks],
+                [1.2, 3.1, 3.7, 2.2, 7.2])
+    tabelle(fig.add_axes([0.83, 0.04, 0.16, 0.255]), "Blanke Brücken", ["Löcher", "verbindet"],
+            [[" – ".join(loch(q) for q in BR[k]), br[k]] for k in BR], [5.4, 5.0])
+    fig.text(0.03, 0.018, "B10 (CMD), C10, D10 und G10 bleiben frei.  Vor Draht 06 und 14: Kaptonband über D12–F12 und H12–R12.  "
+             "Transistor: E S12, B R12, C Q12 – BC337 mit der flachen Seite nach vorn, 2N2222A (E-B-C) nach hinten.",
+             fontsize=7, color="#222")
+    fig.savefig(os.path.join(OUT, "p10_steckplan.png"), facecolor="white")
+    fig.savefig(os.path.join(OUT, "..", "steck_und_kabelplan.pdf"), facecolor="white")
+    plt.close(fig)
+
+
+steckplan()

@@ -49,7 +49,7 @@ Fernbedienungen und ein zweiteiliges 3D-Druck-Gehäuse. Gesteuert wird er über 
 
 | Ordner | Was |
 |---|---|
-| [`anleitung/`](anleitung/) | **[Lötanleitung](anleitung/ANLEITUNG.md)** und dieselbe als [PDF](anleitung/ir_sender_loetanleitung.pdf) (14 Seiten, Schritt für Schritt mit 3D-Ansichten, Lochplänen, Drahtfarben und -längen, Prüftabelle) und alle Bilder |
+| [`anleitung/`](anleitung/) | **[Lötanleitung](anleitung/ANLEITUNG.md)** und dieselbe als [PDF](anleitung/ir_sender_loetanleitung.pdf) (15 Seiten, Schritt für Schritt mit 3D-Ansichten, Lochplänen, Drahtfarben und -längen, Prüftabelle) und alle Bilder |
 | [`druck/`](druck/) | STL und STEP für Wanne und Haube, bereits in Drucklage |
 | [`cad/`](cad/) | FreeCAD-Modelle: `ir_sender.FCStd` (Gehäuse mit Elektronik als Maßreferenz), `ir_sender_loetplan.FCStd` (jedes Bauteil, jede Brücke, jeder Draht einzeln) |
 | [`esphome/`](esphome/) | ESPHome-Konfiguration und Vorlage für `secrets.yaml` |
@@ -97,6 +97,8 @@ esphome run ir-sender.yaml
 
 Für die Home-Assistant-Integration „Infrared“ (ab HA 2026.4) fehlt noch der ESPHome-Proxy-Block; er ist
 in der YAML als Hinweis vermerkt, weil die Komponente noch experimentell ist.
+
+**Alles auf einem Blatt:** [Steck- und Kabelplan mit RGB-LED (A4, PDF)](anleitung/steck_und_kabelplan.pdf)
 
 ## Anleitung neu bauen
 

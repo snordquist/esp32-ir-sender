@@ -169,6 +169,8 @@ Der Elko liefert den Pulsstrom aus der Nähe.
 - Die Drähte auf der Unterseite sind aus 30-AWG-Silikonlitze.
 - Feste Farben: rot = 5 V, schwarz = GND, weiß = 3,3 V, blau = Signale, grün = Status, gelb = IR-Stränge.
 - Die Längen stehen je Draht in der Anleitung.
+- Die Drähte laufen **gerade** von Loch zu Loch. Litze hält keinen Knick, ein straff anliegender Draht bleibt liegen.
+  Die Stifte der Buchsenleiste führen ihn. Wo er über Lötstellen läuft (06 und 14), liegt Kaptonband darunter.
 
 **Gründe:**
 - Unter der Platte ist nur etwa 1 mm Platz. Zwei gekreuzte Dupont-Adern (je etwa 1,3 mm) wären schon zu hoch.

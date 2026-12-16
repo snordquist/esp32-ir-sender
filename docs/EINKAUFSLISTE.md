@@ -45,6 +45,7 @@ Das meiste ist in einer Lötwerkstatt schon vorhanden. Die Links führen zu eine
 | Lötkolben mit Temperaturregelung, Meißelspitze | [Suche](https://www.reichelt.de/de/de/shop/suche/l%C3%B6tstation) | 330–350 °C, die Meißelspitze gibt die Wärme besser ab |
 | Lötzinn 0,5–0,8 mm mit Flussmittelkern | [Suche](https://www.reichelt.de/de/de/shop/suche/l%C3%B6tzinn%200%2C5%20mm) | Bleihaltig (Sn60Pb40) fließt leichter, bleifrei geht auch |
 | Flussmittelstift | [Suche](https://www.reichelt.de/de/de/shop/suche/flussmittelstift) | Für Brücken und Drähte |
+| Kaptonband (Polyimid), schmal | [Suche](https://www.reichelt.de/de/de/shop/suche/kaptonband) | Isolierung unter den Drähten 06 und 14 |
 | Entlötlitze | [Suche](https://www.reichelt.de/de/de/shop/suche/entl%C3%B6tlitze) | Zum Korrigieren |
 | Seitenschneider (bündig schneidend) | [Suche](https://www.reichelt.de/de/de/shop/suche/seitenschneider%20b%C3%BCndig) | Beine kürzen |
 | Pinzette, Flachzange, dritte Hand | [Suche](https://www.reichelt.de/de/de/shop/suche/dritte%20hand) | Biegen und Halten |

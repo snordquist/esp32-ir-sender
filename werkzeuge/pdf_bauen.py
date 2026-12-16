@@ -147,7 +147,7 @@ story += [P("Teile und Werkzeug", "h1"),
                  ["Elko 100–220 µF, ≥ 6,3 V, Ø ≤ 6,3 mm", "1", "Streifen = Minus"],
                  ["Silikonlitze 30 AWG (0,05 mm²), 6 Farben", "ca. 50 cm", "Farben und Längen: Abschnitt „Draht, Farben und Höhen“"],
                  ["Gehäuse: Wanne + Haube", "1", "druck/ir_sender_wanne.stl, …_haube.stl"],
-                 ["Innensechskantschraube M3×20 + Mutter M3", "2", "halten Haube und Wanne zusammen"]],
+                 ["Innensechskantschraube M3×16 + Mutter M3", "1", "hält Haube und Wanne zusammen"]],
                 [80 * mm, 22 * mm, 68 * mm]),
           Spacer(1, 4 * mm),
           table([["Werkzeug", "Warum"],
@@ -457,10 +457,11 @@ story += [P("Schritt 11 – Gehäuse", "h1"),
                  "Am besten zuerst nur die Wanne drucken und die LED-Passung testen.",
                  "Bestückte Platte mit gestecktem ESP <b>senkrecht von oben</b> in die Wanne setzen. "
                  "Die LEDs gleiten in ihre Schlitze, die Platte liegt auf dem umlaufenden Absatz.",
+                 "<b>Mutter M3</b> in die Haube stecken: innen in der Mitte der Rückwand ist ein Schlitz, bis zum Anschlag hineinschieben.",
                  "USB-Kabel noch nicht einstecken.",
                  "Haube senkrecht aufsetzen. Ihre vier Niederhalter drücken die Platte auf den Absatz, der Falz zentriert nur – er hält nicht.",
-                 "Von unten je eine <b>Mutter M3</b> in die Sechskanttaschen drücken, von oben zwei Schrauben <b>M3×20</b> einsetzen. "
-                 "Beim ersten Mal drückt die Schraube durch je eine 0,2 mm dünne Druckhaut. Handfest anziehen, nicht mehr.",
+                 "Alles zusammenhalten, umdrehen und die Schraube <b>M3×16</b> von unten einsetzen. Beim ersten Mal drückt sie durch "
+                 "eine 0,2 mm dünne Druckhaut. Handfest anziehen, nicht mehr.",
                  "USB-Kabel durch die Öffnung an der Schmalseite einstecken."]),
           Spacer(1, 3 * mm),
           table([["Stelle", "Spiel"],
@@ -473,7 +474,9 @@ story += [P("Schritt 11 – Gehäuse", "h1"),
                  ["USB-Stecker in der Öffnung (13,6 × 8,6 mm)", "0,28 mm"]],
                 [90 * mm, 80 * mm]),
           Spacer(1, 3 * mm),
-          P("Außenmaß 82,4 × 45,8 × 26,5 mm, ohne Schraubdome 65,8 mm breit. Dateien: druck/ir_sender_wanne.stl, druck/ir_sender_haube.stl.", "s")]
+          img("12_gehaeuse_unten", width=85 * mm, height=50 * mm),
+          P("Unterseite: Die Schraube sitzt versenkt hinten in der Mitte.", "s"),
+          P("Außenmaß 65,8 × 51 × 26,5 mm. Dateien: druck/ir_sender_wanne.stl, druck/ir_sender_haube.stl.", "s")]
 
 
 def deko(c, d):

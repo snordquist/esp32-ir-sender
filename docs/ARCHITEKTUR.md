@@ -149,20 +149,22 @@ Der Elko liefert den Pulsstrom aus der Nähe.
 
 **Folgen:** Durchmesser höchstens 6,3 mm und Rastermaß 2,5 mm, sonst passt er nicht unter den ESP.
 
-## E8: Gehäuse aus Wanne und Haube, mit zwei M3-Schrauben
+## E8: Gehäuse aus Wanne und Haube, mit einer M3-Schraube
 
 **Entscheidung:**
 - Zwei Druckteile: Die **Wanne** trägt die Platte auf einem umlaufenden Absatz und hat die LED-Schlitze.
 - Die **Haube** sitzt in einem Falz und drückt die Platte mit vier Niederhaltern fest.
 - USB-C ist an der Schmalseite, das Fenster für den TSOP vorn.
-- Zwei Schrauben M3×20 in Domen außen an den Schmalseiten halten beide Teile zusammen. Die Muttern sitzen unten in Sechskanttaschen.
+- Eine Schraube M3×16 hinten in der Mitte hält beide Teile zusammen. Sie kommt von unten, ihr Kopf ist versenkt. Die Mutter steckt in einem Schlitz,
+  der nur von innen zugänglich ist. Die Rückwand ist dafür 5,2 mm dicker.
 
 **Gründe:**
 - Die erste Fassung war nur gesteckt. Im Testdruck (16.12.2026) saß die Haube, fiel aber ab, sobald man nur ein Teil festhielt.
-- Die Dome liegen außen, damit kein Metall an die Lötstellen kommt. Sie stehen hinter den Eck-LEDs und neben dem USB-Stecker.
+- Die Schraube sitzt hinter der Platine in der Wand, so kommt kein Metall an die Lötstellen. Von oben und von vorn ist sie nicht zu sehen.
+- Eine genügt, weil der Falz das Verdrehen verhindert. Am wenigsten hält sie die Vorderkante. Reicht das nicht, passen zwei Schrauben in die hinteren Ecken.
 - Normale Muttern statt Einpressmuttern, weiterhin ohne Stützmaterial druckbar.
 
-**Verworfen:** Rastnasen. Die Zunge der Wanne ist nur 1,2 mm dick und federt bei dieser Höhe kaum.
+**Verworfen:** Schraubdome außen an den Schmalseiten (unschön, 82 mm breit). Schrauben durch die Ecklöcher der Platte (nur etwa 2 mm, M3 bräuchte eine Bohrung). Rastnasen. Die Zunge der Wanne ist nur 1,2 mm dick und federt bei dieser Höhe kaum.
 
 **Folgen:**
 - Spiele aus dem CAD-Modell: LED 0,25 mm, Falz 0,15 mm, Niederhalter 0,1 mm, Drähte zum Boden etwa 1 mm.

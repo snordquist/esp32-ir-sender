@@ -34,7 +34,7 @@ Fernbedienungen und ein zweiteiliges 3D-Druck-Gehäuse. Gesteuert wird er über 
 | Empfangen | TSOP4838 an 3,3 V, Ausgang an **GPIO14** |
 | Status | LED an **GPIO13** |
 | Versorgung | über die USB-C-Buchse des ESP, Netzteil ≥ 1 A (Spitze ≈ 0,45 A) |
-| Gehäuse | Wanne + Haube, 82,4 × 45,8 × 26,5 mm, mit 2 × M3×20 verschraubt, ohne Stützmaterial druckbar |
+| Gehäuse | Wanne + Haube, 65,8 × 51 × 26,5 mm, mit einer Schraube M3×16 von unten verschraubt, ohne Stützmaterial druckbar |
 
 ## Dokumentation
 

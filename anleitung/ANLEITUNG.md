@@ -58,7 +58,7 @@ Weitere Dokumente: [Einkaufsliste mit Links](../docs/EINKAUFSLISTE.md) · [Archi
 | Elko 100–220 µF, ≥ 6,3 V, Ø ≤ 6,3 mm | 1 | Streifen = Minus |
 | Silikonlitze 30 AWG (0,05 mm²), 6 Farben | ca. 50 cm | Farben und Längen: Abschnitt „Draht, Farben und Höhen“ |
 | Gehäuse: Wanne + Haube | 1 | druck/ir_sender_wanne.stl, …_haube.stl |
-| Innensechskantschraube M3×20 + Mutter M3 | 2 | halten Haube und Wanne zusammen |
+| Innensechskantschraube M3×16 + Mutter M3 | 1 | hält Haube und Wanne zusammen |
 
 | Werkzeug | Warum |
 |---|---|
@@ -378,10 +378,11 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 1. Wanne und Haube drucken (keine Stützen nötig; Haube mit der Decke nach unten). Am besten zuerst nur die Wanne drucken und die LED-Passung testen.
 2. Bestückte Platte mit gestecktem ESP **senkrecht von oben** in die Wanne setzen. Die LEDs gleiten in ihre Schlitze, die Platte liegt auf dem umlaufenden Absatz.
-3. USB-Kabel noch nicht einstecken.
-4. Haube senkrecht aufsetzen. Ihre vier Niederhalter drücken die Platte auf den Absatz, der Falz zentriert nur – er hält nicht.
-5. Von unten je eine **Mutter M3** in die Sechskanttaschen drücken, von oben zwei Schrauben **M3×20** einsetzen. Beim ersten Mal drückt die Schraube durch je eine 0,2 mm dünne Druckhaut. Handfest anziehen, nicht mehr.
-6. USB-Kabel durch die Öffnung an der Schmalseite einstecken.
+3. **Mutter M3** in die Haube stecken: innen in der Mitte der Rückwand ist ein Schlitz, bis zum Anschlag hineinschieben.
+4. USB-Kabel noch nicht einstecken.
+5. Haube senkrecht aufsetzen. Ihre vier Niederhalter drücken die Platte auf den Absatz, der Falz zentriert nur – er hält nicht.
+6. Alles zusammenhalten, umdrehen und die Schraube **M3×16** von unten einsetzen. Beim ersten Mal drückt sie durch eine 0,2 mm dünne Druckhaut. Handfest anziehen, nicht mehr.
+7. USB-Kabel durch die Öffnung an der Schmalseite einstecken.
 
 | Stelle | Spiel |
 |---|---|
@@ -393,4 +394,8 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 | Unterseite (Drähte) zum Boden | ca. 1 mm an der engsten Stelle |
 | USB-Stecker in der Öffnung (13,6 × 8,6 mm) | 0,28 mm |
 
-*Außenmaß 82,4 × 45,8 × 26,5 mm, ohne Schraubdome 65,8 mm breit. Dateien: druck/ir_sender_wanne.stl, druck/ir_sender_haube.stl.*
+<p><img src="bilder/12_gehaeuse_unten.png" width="50%"></p>
+
+*Unterseite: Die Schraube sitzt versenkt hinten in der Mitte.*
+
+*Außenmaß 65,8 × 51 × 26,5 mm. Dateien: druck/ir_sender_wanne.stl, druck/ir_sender_haube.stl.*

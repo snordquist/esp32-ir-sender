@@ -17,7 +17,7 @@ Als PDF zum Ausdrucken: [ir_sender_loetanleitung.pdf](ir_sender_loetanleitung.pd
 - **Oberseite** = Bauteilseite. **Unterseite** = Lötseite, hier liegen Brücken und Drähte.
 - Die Platte **immer über die lange Kante drehen**. Dann bleibt das USB-Ende rechts, nur vorn und hinten tauschen. Genau so sind die Pläne der Unterseite gezeichnet.
 - In jedem Schritt ist **Neues farbig**, schon Verbautes grau. **Rote Kreise** sind die Lötstellen dieses Schritts.
-- Am Rand der Pläne steht unter jeder Spalte, welcher ESP-Pin dort in Reihe 10 steckt. **SD2, SD3 und G12** (Spalte D, C, G) sind tabu: keine Brücke, kein Zinn daneben.
+- Am Rand der Pläne steht unter jeder Spalte, welcher ESP-Pin dort in Reihe 10 steckt. **CMD, SD3, SD2 und G12** (Spalte B, C, D, G) sind tabu: keine Brücke, kein Draht, kein Zinn daneben.
 
 ---
 
@@ -90,7 +90,7 @@ Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. 
 
 - **Bauteilbeine** stecken in den Löchern und werden direkt gelötet.
 - **Blanke Brücken** (abgeschnittene Widerstandsbeine) verbinden Löcher, die direkt nebeneinander oder in einer Linie liegen – 6 Stück, Schritt 6.
-- **Isolierte Drähte** nur dort, wo ein Weg andere Lötstellen kreuzt oder länger ist – 13 Stück, Schritt 7 und 8.
+- **Isolierte Drähte** nur dort, wo ein Weg andere Lötstellen kreuzt oder länger ist – 14 Stück, Schritt 7 und 8.
 
 ### Welcher Draht? Die 30-AWG-Silikonlitze, nicht die Dupont-Kabel
 
@@ -110,12 +110,12 @@ Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. 
 | Farbe | Bedeutung | Drähte |
 |---|---|---|
 | **rot** | 5 V | 07, 11 |
-| **schwarz** | Masse (GND) | 05, 06, 12 |
+| **schwarz** | Masse (GND) | 05, 06, 12, 14 |
 | **weiß** | 3,3 V | 04 |
 | **blau** | Signale vom/zum ESP (GPIO32-Basis, GPIO14) | 02, 13 |
 | **grün** | Status-LED | 03 |
 | **gelb** | Strom durch die IR-LEDs | 01, 08, 09, 10 |
-| blank (Beinreste) | kurze Brücken über benachbarte Löcher | 6 Brücken |
+| blank (Beinreste) | kurze Brücken über benachbarte Löcher | 5 Brücken |
 
 ### Höhenregel für die Unterseite
 
@@ -193,7 +193,7 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 5. Dann die übrigen 17 Stifte je Leiste löten.
 6. **ESP wieder abziehen.** Bis Schritt 10 bleibt er draußen.
 
-> ⚠️ Kritisch: C10, D10 und G10 (SD3, SD2, GPIO12). Dort darf kein Zinn zum Nachbarloch laufen – GPIO12 hat beim Start eine Sonderfunktion, eine Brücke dort verhindert das Booten.
+> ⚠️ Kritisch: B10, C10, D10 und G10 (CMD, SD3, SD2, GPIO12). Dort darf kein Zinn zum Nachbarloch laufen, sonst startet der ESP nicht. **B10 neben 5V ist keine Masse**, auch wenn auf manchen Boards dort „GND“ oder „CND“ steht: Es ist CMD, eine Leitung zum Flash. Masse ist F10.
 
 ---
 
@@ -258,7 +258,6 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 | 5V | A10 – A9 | 5V-Pin → 22 Ω Strang 1 | □ |
 | GPIO13 | E10 – E9 | GPIO13 → 220 Ω | □ |
 | GPIO32 | M10 – M9 – N9 | GPIO32 → 470 Ω | □ |
-| GND Status | B10 – B11 – B12 – C12 | GND → Kathode Status-LED | □ |
 | IR 1 → IR 2 | M12 – N12 – O12 | Kathode IR 1 → Anode IR 2 | □ |
 | IR 2 → C | P12 – Q12 | Kathode IR 2 → Kollektor | □ |
 
@@ -282,6 +281,7 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 | 05 | F10 | G12 | GND-Pin → TSOP GND | **schwarz** | 20 mm | □ |
 | 06 | G12 | S12 | TSOP GND → Emitter | **schwarz** | 45 mm | □ |
 | 13 | H10 | F12 | GPIO14 → TSOP OUT | **blau** | 25 mm | □ |
+| 14 | C12 | G12 | Kathode Status → TSOP GND | **schwarz** | 25 mm | □ |
 
 1. Draht nach der Tabelle zuschneiden, an beiden Enden 2 mm abisolieren, vorverzinnen.
 2. Die Löcher an den Enden sind schon belegt. Das verzinnte Ende **flach an den Beinstumpf** bzw. Leistenstift legen, mit der Pinzette halten und die vorhandene Lötstelle kurz nachwärmen, bis das Zinn den Draht umschließt.
@@ -315,7 +315,7 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 ### Sichtprüfung
 
 - Platte gegen das Licht halten, mit Lupe oder Handy-Zoom jede Lötstelle ansehen: glänzend, kegelförmig, kein Zinn zum Nachbarloch.
-- Besonders C10, D10 und G10 (SD3, SD2, GPIO12).
+- Besonders B10, C10, D10 und G10 (CMD, SD3, SD2, GPIO12).
 - Beinreste ≤ 1 mm, Drähte flach.
 
 ### Durchgangsprüfung mit dem Multimeter
@@ -323,8 +323,7 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 | Netz | Diese Löcher müssen untereinander Durchgang haben | □ |
 |---|---|---|
 | 5V | A10 · A9 · C8 · Elko + J8 | □ |
-| GND 1 | B10 · Status K C12 | □ |
-| GND 2 | F10 · Elko − K8 · TSOP GND G12 · Emitter S12 | □ |
+| GND | F10 · Elko − K8 · TSOP GND G12 · Emitter S12 · Status K C12 | □ |
 | 3V3 | S10 · TSOP VS H12 | □ |
 | GPIO14 | H10 · TSOP OUT F12 | □ |
 | GPIO32 | M10 · M9 · N9 | □ |
@@ -336,13 +335,13 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 | Darf KEINEN Durchgang haben | □ |
 |---|---|
-| 5V A10 ↔ GND B10 | □ |
-| 3V3 S10 ↔ GND B10 | □ |
+| 5V A10 ↔ GND F10 | □ |
+| 3V3 S10 ↔ GND F10 | □ |
 | 5V A10 ↔ 3V3 S10 | □ |
 | Kollektor Q12 ↔ Emitter S12 | □ |
-| C10, D10, G10 ↔ jedes Nachbarloch | □ |
+| B10, C10, D10, G10 ↔ jedes Nachbarloch und GND F10 | □ |
 
-*„│“ trennt Abschnitte, die über eine LED laufen – zwischen ihnen piept der Prüfer nicht. **GND 1 und GND 2** sind getrennt, solange der ESP nicht steckt: Erst er verbindet seine beiden GND-Stifte B10 und F10. Zwischen den Gruppen piept es also noch nicht – das ist richtig.*
+*„│“ trennt Abschnitte, die über eine LED laufen – zwischen ihnen piept der Prüfer nicht.*
 
 ---
 
@@ -358,7 +357,7 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 | Fehlerbild | Wahrscheinliche Ursache |
 |---|---|
-| ESP startet nicht / Bootschleife | Zinn an GPIO12 (G10) oder 5V–GND-Schluss |
+| ESP startet nicht / Bootschleife | Zinn an B10, C10, D10 oder G10 (Flash, GPIO12) oder 5V–GND-Schluss |
 | Keine IR-LED leuchtet | BC337 verdreht, Draht 02 oder Brücke GPIO32 |
 | Nur IR 1 + IR 2 oder nur die Eck-LEDs | Drähte 07–10 bzw. 01 / Brücken des anderen Strangs |
 | Ein Strang dunkel, obwohl seine Drähte und Brücken Durchgang haben | eine LED dieses Strangs verpolt (langes Bein = Anode) |

@@ -13,7 +13,7 @@ Y = lambda c: 3.49 + (c - 1) * P
 cx = lambda h: X(h) - 1.27
 cy = lambda c: Y(c) + 1.27
 
-ESP_A = {1: '5V', 2: 'GND', 3: 'SD3', 4: 'SD2', 5: 'G13', 6: 'GND', 7: 'G12', 8: 'G14', 9: 'G27', 10: 'G26',
+ESP_A = {1: '5V', 2: 'CMD', 3: 'SD3', 4: 'SD2', 5: 'G13', 6: 'GND', 7: 'G12', 8: 'G14', 9: 'G27', 10: 'G26',
          11: 'G25', 12: 'G33', 13: 'G32', 14: 'G35', 15: 'G34', 16: 'SVN', 17: 'SVP', 18: 'EN', 19: '3V3'}
 
 # Elko-Beine in Reihe 8: + an J (10), − an K (11) – so ist der Prototyp gelötet.
@@ -24,7 +24,7 @@ LEDS = {"IR1": ((12, 12), (13, 12), (0, 1), "IR 1"), "IR2": ((15, 12), (16, 12),
         "EckeR": ((1, 13), (1, 14), (0.7, 0.7), "Ecke rechts"), "EckeL": ((20, 13), (20, 14), (-0.7, 0.7), "Ecke links"),
         "Status": ((4, 12), (3, 12), (0, 1), "Status (RGB: Rot an A, langes Bein an K)")}
 BR = {"B_5V": [(1, 10), (1, 9)], "B_G13": [(5, 10), (5, 9)], "B_G32": [(13, 10), (13, 9), (14, 9)],
-      "B_GND": [(2, 10), (2, 11), (2, 12), (3, 12)], "B_IR12": [(13, 12), (14, 12), (15, 12)], "B_IR2C": [(16, 12), (17, 12)]}
+      "B_IR12": [(13, 12), (14, 12), (15, 12)], "B_IR2C": [(16, 12), (17, 12)]}
 W = {
     "01": ([(X(1), Y(5)), (X(1), cy(5)), (cx(11), cy(5)), (cx(11), Y(12)), (X(12), Y(12))], "22 Ω → IR 1 Anode"),
     "02": ([(X(14), Y(5)), (X(14), cy(5)), (cx(17), cy(5)), (cx(17), Y(12)), (X(18), Y(12))], "470 Ω → Basis"),
@@ -33,6 +33,7 @@ W = {
     "05": ([(X(6), Y(10)), (cx(6), Y(10)), (cx(6), Y(12)), (X(7), Y(12))], "GND → TSOP GND"),
     "06": ([(X(7), Y(12)), (X(7), cy(12)), (X(19), cy(12)), (X(19), Y(12))], "TSOP GND → Emitter"),
     "13": ([(X(8), Y(10)), (X(8), cy(11)), (X(6), cy(11)), (X(6), Y(12))], "GPIO14 → TSOP OUT"),
+    "14": ([(X(3), Y(12)), (X(3), cy(12)), (X(7), cy(12)), (X(7), Y(12))], "Status-Kathode → GND"),
     "07": ([(X(1), Y(9)), (X(1), cy(8)), (X(3), cy(8)), (X(3), Y(8))], "5V → zweiter 22 Ω"),
     "08": ([(X(3), Y(4)), (X(3), cy(4)), (cx(1), cy(4)), (cx(1), Y(13)), (X(1), Y(13))], "22 Ω → Ecke rechts Anode"),
     "09": ([(X(1), Y(14)), (X(1), cy(13)), (X(20), cy(13)), (X(20), Y(13))], "Ecke rechts K → Ecke links A"),
@@ -42,7 +43,7 @@ W = {
 }
 GREY = "#b8b8b8"
 FARBE = {"01": "gelb", "02": "blau", "03": "grün", "04": "weiß", "05": "schwarz", "06": "schwarz", "07": "rot",
-         "08": "gelb", "09": "gelb", "10": "gelb", "11": "rot", "12": "schwarz", "13": "blau"}
+         "08": "gelb", "09": "gelb", "10": "gelb", "11": "rot", "12": "schwarz", "13": "blau", "14": "schwarz"}
 HEX = {"gelb": "#f2c200", "blau": "#1f5fe0", "grün": "#14a032", "weiß": "#ffffff", "schwarz": "#111111", "rot": "#e01818"}
 NEWC = {"res": "#c8962e", "elko": "#2b4fa8", "hdr": "#222222", "led": "#e0522a", "status": "#d9b400", "tsop": "#3a3a5a",
         "bc": "#111111", "br": "#e69500", "w": "#6c5ce7"}
@@ -99,7 +100,7 @@ def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True):
     if esp_labels:
         yb = -4.0 if not bottom else 44.0
         for h, n in ESP_A.items():
-            bad = n in ("SD3", "SD2", "G12")
+            bad = n in ("CMD", "SD3", "SD2", "G12")
             ax.text(X(h), yb, n, rotation=90, ha="center", va="top" if not bottom else "bottom", fontsize=6,
                     color="#d00000" if bad else "#222", fontweight="bold", zorder=9)
         ax.text(X(19) - 2.6, yb, "ESP-Pin\n(Reihe 10)", ha="right", va="top" if not bottom else "bottom", fontsize=6, color="#444")
@@ -201,7 +202,7 @@ def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True):
 
 
 R = list(RES); B = list(BR)
-WA = ["W01", "W02", "W03", "W04", "W05", "W06", "W13"]; WB = ["W07", "W08", "W09", "W10", "W11", "W12"]
+WA = ["W01", "W02", "W03", "W04", "W05", "W06", "W13", "W14"]; WB = ["W07", "W08", "W09", "W10", "W11", "W12"]
 HDR = ["HDR_A", "HDR_B"]; LED = list(LEDS)
 TOP_ALL = R + ["ELKO"] + HDR + ["TSOP", "BC"] + LED
 draw("p00_oben_gesamt", False, TOP_ALL, [], "Oberseite – Bestückung (ESP abgenommen)", esp_labels=True, pads=False)
@@ -210,7 +211,7 @@ draw("p03_leisten", False, HDR, R + ["ELKO"], "Schritt 3: Buchsenleisten (Oberse
 draw("p04_tsop_bc", False, ["TSOP", "BC"], R + ["ELKO"] + HDR, "Schritt 4: TSOP4838 und BC337 (Oberseite)")
 draw("p05_leds", False, LED, R + ["ELKO"] + HDR + ["TSOP", "BC"], "Schritt 5: LEDs (Oberseite)")
 draw("p06_bruecken", True, B, TOP_ALL, "Schritt 6: Lötbrücken (Unterseite)", esp_labels=True)
-draw("p07_draehte_a", True, WA, TOP_ALL + B, "Schritt 7: Drähte 01–06 und 13 (Unterseite)", esp_labels=True)
+draw("p07_draehte_a", True, WA, TOP_ALL + B, "Schritt 7: Drähte 01–06, 13 und 14 (Unterseite)", esp_labels=True)
 draw("p08_draehte_b", True, WB, TOP_ALL + B + WA, "Schritt 8: Drähte 07–12 (Unterseite)", esp_labels=True)
 draw("p09_unten_gesamt", True, B + WA + WB, TOP_ALL, "Unterseite – fertig", esp_labels=True, pads=False)
 print("ok")

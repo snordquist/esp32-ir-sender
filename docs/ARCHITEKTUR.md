@@ -41,8 +41,7 @@ erst, wenn der Prototyp funktioniert.
 **Folgen:**
 - Das Gehäuse ist um diese Bauhöhe herum konstruiert: zwischen ESP und Haube sind 1,4 mm Luft. Ein Board mit anderen
   Maßen (Länge über 48,4 mm, Reihenabstand ungleich 22,86 mm) passt nicht ([Einkaufsliste](EINKAUFSLISTE.md)).
-- Die beiden GND-Stifte des ESP verbinden die GND-Gruppen der Platte erst, wenn der ESP steckt. Das sieht man bei der
-  Durchgangsprüfung ([Schritt 9](../anleitung/ANLEITUNG.md#schritt-9--prüfen-bevor-der-esp-draufkommt)).
+- Die ganze Masse der Platte hängt an einem einzigen ESP-Stift, F10. Das reicht: Es fließen höchstens etwa 200 mA.
 
 **Verworfen:**
 - Nacktes ESP32-Modul auf eigener Platine: Dann bräuchte es Regler, USB-Wandler und Programmierung selbst.
@@ -53,7 +52,7 @@ erst, wenn der Prototyp funktioniert.
 **Kontext:** Es sind wenige Teile und nur eine Handvoll Exemplare.
 
 **Entscheidung:** Eine doppelseitige Lochrasterplatte 60 × 40 mm (14 × 20 Löcher). Die Verbindungen sind Lötbrücken
-aus abgeschnittenen Bauteilbeinen und 13 kurze Drähte auf der Unterseite.
+aus abgeschnittenen Bauteilbeinen und 14 kurze Drähte auf der Unterseite.
 
 **Gründe:** Ohne Leiterplattenbestellung, Wartezeit und Mindestmenge zu bauen. Jedes Loch hat eine Adresse aus Spalte und Reihe, so wie sie auf die Platte gedruckt ist (z. B. M10),
 damit die Anleitung eindeutig bleibt.
@@ -125,18 +124,21 @@ invertiert und hat einen Pullup.
 **Kontext:**
 - Auf dem DevKit sind einige Pins belegt oder heikel.
 - GPIO6–11 (SD0–SD3, CLK, CMD) gehören zum Flash.
+- **CMD liegt direkt neben 5V.** Manche Boards drucken dort fälschlich „GND“ oder „CND“ auf. Ein früherer Stand dieses
+  Plans hat B10 deshalb als Masse benutzt.
 - GPIO12 ist ein Strapping-Pin: Liegt er beim Start auf High, bootet der ESP nicht.
 
 **Entscheidung:**
 - **GPIO32** Sender (Basis BC337)
 - **GPIO14** Empfänger
 - **GPIO13** Status-LED
-- GPIO12, SD2 und SD3 bekommen **keine Brücke und kein Zinn in der Nähe**.
+- GPIO12, SD2, SD3 und CMD bekommen **keine Brücke, keinen Draht und kein Zinn in der Nähe**.
+- Masse kommt nur von **F10**, dem GND-Stift zwischen GPIO13 und GPIO12.
 
 **Gründe:** Die drei Pins liegen in der vorderen Leiste nahe an ihren Bauteilen, sind keine Strapping-Pins und können
 alle per RMT senden oder empfangen.
 
-**Folgen:** In den Lochplänen sind die verbotenen Löcher C10, D10 und G10 rot markiert.
+**Folgen:** In den Lochplänen sind die verbotenen Löcher B10, C10, D10 und G10 rot markiert.
 
 ## E7: Elko als Puffer für die Strompulse
 

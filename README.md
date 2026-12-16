@@ -67,7 +67,8 @@ GPIO32 ── 470 Ω ─────────── B  BC337
 GPIO13 ── 220 Ω ── Status-LED ── GND
 ```
 
-GPIO12, SD2 und SD3 bleiben frei – GPIO12 ist ein Strapping-Pin, eine Lötbrücke dort verhindert das Booten.
+GPIO12, SD2, SD3 und CMD bleiben frei – GPIO12 ist ein Strapping-Pin, die anderen gehören zum Flash. Eine Lötbrücke dort
+verhindert das Booten. **Achtung:** CMD liegt direkt neben 5V, und manche Boards drucken dort „GND“ oder „CND“ auf.
 
 ## Teile
 

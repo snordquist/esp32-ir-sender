@@ -14,6 +14,7 @@ alphabetisch.
 | **Brücke (Lötbrücke)** | Gewollte Verbindung zweier benachbarter Lötaugen auf der Unterseite, aus einem abgeschnittenen Bauteilbein. |
 | **Buchsenleiste** | Reihe aus Steckkontakten im Raster 2,54 mm. In sie wird der ESP gesteckt. |
 | **Bund** | Der breitere Ring unten am Körper einer 5-mm-LED. Bis zu ihm sitzt die LED im Gehäuseschlitz. |
+| **CMD** | Leitung des ESP32 zum internen Flash-Speicher (GPIO11). Auf dem 38-Pin-Board liegt sie neben 5V und ist manchmal falsch mit „GND“ oder „CND“ beschriftet. Sie bleibt frei. |
 | **Dauerstrom / Pulsstrom** | Dauerstrom ist der Strom, den ein Bauteil ständig verträgt. Ein Pulsstrom darf für kurze Pulse höher sein. IR-Signale bestehen nur aus Pulsen. |
 | **DevKitC** | Entwicklungsboard mit ESP32-Modul, USB-Anschluss, Spannungsregler und Programmierchip. Hier die Ausführung mit 38 Pins. |
 | **Doppelseitig (durchkontaktiert)** | Lochrasterplatte mit Lötaugen auf beiden Seiten, die durch das Loch verbunden sind. Deshalb kann eine LED von oben angeheftet werden. |

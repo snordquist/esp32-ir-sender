@@ -12,6 +12,16 @@ logger:
 api:
   encryption:
     key: !secret ir_sender_api_key
+  # Verbunden: kurz grün. Getrennt bei stehendem WLAN: gelb.
+  on_client_connected:
+    - light.turn_on: { id: status_led, red: 0%, green: 100%, blue: 0%, brightness: 60%, effect: none }
+    - delay: 2s
+    - light.turn_off: status_led
+  on_client_disconnected:
+    - if:
+        condition: wifi.connected
+        then:
+          - light.turn_on: { id: status_led, red: 100%, green: 60%, blue: 0%, brightness: 60%, effect: none }
 
 ota:
   - platform: esphome
@@ -20,12 +30,24 @@ ota:
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
+  # Sucht WLAN: blau pulsierend.
+  on_disconnect:
+    - light.turn_on: { id: status_led, red: 0%, green: 0%, blue: 100%, brightness: 60%, effect: Pulsieren }
+  on_connect:
+    - light.turn_off: status_led
 
 # Sender: BC337 an GPIO32 schaltet zwei Stränge aus je 2× TSAL6200 (≈80 mA je Strang)
 remote_transmitter:
   id: ir_tx
   pin: GPIO32
   carrier_duty_percent: 50%
+  non_blocking: true
+  # Sendet: kurz rot.
+  on_transmit:
+    - light.turn_on: { id: status_led, red: 100%, green: 0%, blue: 0%, brightness: 60%, effect: none }
+  on_complete:
+    - delay: 150ms
+    - light.turn_off: status_led
 
 # Empfänger: TSOP4838, Ausgang aktiv-low
 remote_receiver:
@@ -38,16 +60,34 @@ remote_receiver:
       pullup: true
   dump: all
 
-# Status-LED über 220 Ω
+# Status-LED: RGB mit gemeinsamer Kathode. Rot über 220 Ω an GPIO13,
+# Grün über 68 Ω an GPIO25, Blau über 68 Ω an GPIO27.
+# WLAN, Verbindung und Senden zeigt das Gerät selbst an (bei api, wifi, remote_transmitter).
+# Weitere Farben, z. B. lila für den Anlernmodus, setzt Home Assistant (light.turn_on mit rgb_color).
 output:
-  - platform: gpio
-    id: status_led_out
+  - platform: ledc
+    id: status_rot
     pin: GPIO13
+  - platform: ledc
+    id: status_gruen
+    pin: GPIO25
+  - platform: ledc
+    id: status_blau
+    pin: GPIO27
 
 light:
-  - platform: binary
+  - platform: rgb
+    id: status_led
     name: Status-LED
-    output: status_led_out
+    red: status_rot
+    green: status_gruen
+    blue: status_blau
+    restore_mode: ALWAYS_OFF
+    effects:
+      - pulse:
+          name: Pulsieren
+      - strobe:
+          name: Blinken
 
 # Für die Home-Assistant-Integration „Infrared“ (ab HA 2026.4) kommt hier der
 # ESPHome-Proxy für ir_tx/ir_rx dazu. Die Komponente ist noch experimentell und

@@ -17,7 +17,7 @@ Begriffe: [Glossar](GLOSSAR.md) · Bau: [Lötanleitung](../anleitung/ANLEITUNG.m
 | [E5](#e5-empfänger-tsop4838-an-33-v) | Empfänger TSOP4838 an 3,3 V | gilt |
 | [E6](#e6-pinwahl-gpio32--gpio14--gpio13) | Pinwahl GPIO32 / GPIO14 / GPIO13 | gilt |
 | [E7](#e7-elko-als-puffer-für-die-strompulse) | Elko als Puffer für die Strompulse | gilt |
-| [E8](#e8-gehäuse-aus-wanne-und-haube-ohne-schrauben) | Gehäuse aus Wanne und Haube, ohne Schrauben | gilt, Testdruck offen |
+| [E8](#e8-gehäuse-aus-wanne-und-haube-mit-einer-m3-schraube) | Gehäuse aus Wanne und Haube, mit einer M3-Schraube | gilt, Testdruck sitzt gut |
 | [E9](#e9-silikonlitze-30-awg-mit-farbcode-statt-dupont-adern) | Silikonlitze 30 AWG mit Farbcode statt Dupont-Adern | gilt |
 | [E10](#e10-esphome-mit-secretsyaml-öffentliches-repository) | ESPHome mit `secrets.yaml`, öffentliches Repository | gilt |
 | [E11](#e11-eine-quelle-für-pdf-und-markdown) | Eine Quelle für PDF und Markdown | gilt |
@@ -131,12 +131,17 @@ invertiert und hat einen Pullup.
 **Entscheidung:**
 - **GPIO32** Sender (Basis BC337)
 - **GPIO14** Empfänger
-- **GPIO13** Status-LED
+- **GPIO13, GPIO25, GPIO27** Status-LED rot, grün, blau (RGB, gemeinsame Kathode, seit 19.12.2026)
 - GPIO12, SD2, SD3 und CMD bekommen **keine Brücke, keinen Draht und kein Zinn in der Nähe**.
 - Masse kommt nur von **F10**, dem GND-Stift zwischen GPIO13 und GPIO12.
 
-**Gründe:** Die drei Pins liegen in der vorderen Leiste nahe an ihren Bauteilen, sind keine Strapping-Pins und können
+**Gründe:** Die Pins liegen in der vorderen Leiste nahe an ihren Bauteilen, sind keine Strapping-Pins und können
 alle per RMT senden oder empfangen.
+GPIO25 und GPIO27 sind die freien Ausgänge, die der Status-LED am nächsten liegen; GPIO26 bleibt für den LED-Ring frei.
+Grün und Blau brauchen an 3,3 V rund 3 V, deshalb nur 68 Ω: Bei 3,0 V fließen etwa 4 mA, selbst bei 2,6 V höchstens 10 mA.
+Die zwei 68 Ω liegen in F9–F5 und G9–G5, weil dort nach dem Einlöten von Leisten, Elko und Transistor noch Platz war.
+Die Drähte 01 und 12 bleiben dafür unverändert; geprüft sind Netzliste, Abstand zu fremden Lötaugen (≥ 1,2 mm) und dass
+sich nirgends drei Drähte übereinander stapeln.
 
 **Folgen:** In den Lochplänen sind die verbotenen Löcher B10, C10, D10 und G10 rot markiert.
 
@@ -161,7 +166,7 @@ Der Elko liefert den Pulsstrom aus der Nähe.
 **Gründe:**
 - Die erste Fassung war nur gesteckt. Im Testdruck (16.12.2026) saß die Haube, fiel aber ab, sobald man nur ein Teil festhielt.
 - Die Schraube sitzt hinter der Platine in der Wand, so kommt kein Metall an die Lötstellen. Von oben und von vorn ist sie nicht zu sehen.
-- Eine genügt, weil der Falz das Verdrehen verhindert. Am wenigsten hält sie die Vorderkante. Reicht das nicht, passen zwei Schrauben in die hinteren Ecken.
+- Eine genügt, weil der Falz das Verdrehen verhindert. Im Testdruck vom 16.12.2026 sitzt das verschraubte Gehäuse gut.
 - Normale Muttern statt Einpressmuttern, weiterhin ohne Stützmaterial druckbar.
 
 **Verworfen:** Schraubdome außen an den Schmalseiten (unschön, 82 mm breit). Schrauben durch die Ecklöcher der Platte (nur etwa 2 mm, M3 bräuchte eine Bohrung). Rastnasen. Die Zunge der Wanne ist nur 1,2 mm dick und federt bei dieser Höhe kaum.
@@ -175,7 +180,7 @@ Der Elko liefert den Pulsstrom aus der Nähe.
 
 **Entscheidung:**
 - Die Drähte auf der Unterseite sind aus 30-AWG-Silikonlitze.
-- Feste Farben: rot = 5 V, schwarz = GND, weiß = 3,3 V, blau = Signale, grün = Status, gelb = IR-Stränge.
+- Feste Farben: rot = 5 V, schwarz = GND, weiß = 3,3 V, blau = Signale, grün = Status (vom Widerstand zum LED-Bein), gelb = IR-Stränge.
 - Die Längen stehen je Draht in der Anleitung.
 - Die Drähte laufen **gerade** von Loch zu Loch. Litze hält keinen Knick, ein straff anliegender Draht bleibt liegen.
   Die Stifte der Buchsenleiste führen ihn. Wo er über Lötstellen läuft (06 und 14), liegt Kaptonband darunter.

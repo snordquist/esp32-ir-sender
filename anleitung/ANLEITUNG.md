@@ -51,9 +51,10 @@ Weitere Dokumente: [Einkaufsliste mit Links](../docs/EINKAUFSLISTE.md) · [Archi
 | IR-LED TSAL6200 (5 mm) | 4 | langes Bein = Anode (A) |
 | IR-Empfänger TSOP4838 | 1 | Linse (Kuppel) nach vorn |
 | Transistor BC337-40 | 1 | flache Seite nach vorn |
-| LED 5 mm, rot, gelb oder grün | 1 | Status; oder RGB-LED mit gemeinsamer Kathode, nur Rot genutzt (Schritt 5) |
+| RGB-LED 5 mm, gemeinsame Kathode | 1 | Status, alle drei Farben genutzt (Schritt 5) |
 | Widerstand 22 Ω | 2 | je ein LED-Strang |
-| Widerstand 220 Ω | 1 | Status-LED |
+| Widerstand 220 Ω | 1 | Status-LED rot |
+| Widerstand 68 Ω | 2 | Status-LED grün und blau |
 | Widerstand 470 Ω | 1 | Basis |
 | Elko 100–220 µF, ≥ 6,3 V, Ø ≤ 6,3 mm | 1 | Streifen = Minus |
 | Silikonlitze 30 AWG (0,05 mm²), 6 Farben | ca. 50 cm | Farben und Längen: Abschnitt „Draht, Farben und Höhen“ |
@@ -92,7 +93,7 @@ Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. 
 
 - **Bauteilbeine** stecken in den Löchern und werden direkt gelötet.
 - **Blanke Brücken** (abgeschnittene Widerstandsbeine) verbinden Löcher, die direkt nebeneinander oder über Eck liegen – 5 Stück, Schritt 6.
-- **Isolierte Drähte** nur dort, wo ein Weg andere Lötstellen kreuzt oder länger ist – 14 Stück, Schritt 7 und 8.
+- **Isolierte Drähte** nur dort, wo ein Weg andere Lötstellen kreuzt oder länger ist – 18 Stück, Schritt 7 und 8.
 
 ### Welcher Draht? Die 30-AWG-Silikonlitze, nicht die Dupont-Kabel
 
@@ -114,8 +115,8 @@ Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. 
 | **rot** | 5 V | 07, 11 |
 | **schwarz** | Masse (GND) | 05, 06, 12, 14 |
 | **weiß** | 3,3 V | 04 |
-| **blau** | Signale vom/zum ESP (GPIO32-Basis, GPIO14) | 02, 13 |
-| **grün** | Status-LED | 03 |
+| **blau** | Signale vom/zum ESP (GPIO32-Basis, GPIO14, GPIO25, GPIO27) | 02, 13, 15, 16 |
+| **grün** | Status-LED (Widerstand → Bein) | 03, 17, 18 |
 | **gelb** | Strom durch die IR-LEDs | 01, 08, 09, 10 |
 | blank (Beinreste) | kurze Brücken über benachbarte Löcher | 5 Brücken |
 
@@ -166,6 +167,8 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 | 22 Ω (Strang 2, für die Eck-LEDs) | C8 | C4 | □ |
 | 220 Ω (Status-LED) | E9 | E5 | □ |
 | 470 Ω (Basis) | N9 | N5 | □ |
+| 68 Ω (Status grün) | F9 | F5 | □ |
+| 68 Ω (Status blau) | G9 | G5 | □ |
 | Elko 100 µF, liegend, Körper nach hinten | + J8 | − K8 | □ |
 
 <p><img src="bilder/d2_widerstand_leiste_seite.png" width="49%"> <img src="bilder/d3_elko_seite.png" width="49%"></p>
@@ -176,6 +179,8 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 2. Auf der Unterseite die Beine leicht **nach außen spreizen** (45°), dann fällt nichts heraus, wenn du die Platte drehst.
 3. Elko: Der **Streifen** auf dem Elko markiert **Minus** → Spalte K. Beide Beine ca. **1 mm hinter dem Gehäuse** um 90° biegen, durchstecken, bis der Körper flach nach hinten auf der Platte liegt.
 4. Löten, Beine unten auf **1 mm** kürzen, **Reste aufheben** (gerade Stücke ≥ 8 mm sind Brücken für Schritt 6).
+
+> ⚠️ **Die zwei 68 Ω kamen mit der bunten Status-LED dazu.** Sind die Buchsenleisten schon eingelötet, lassen sie sich nachträglich setzen, F9–F5 und G9–G5 sind frei. Unten liegt G9 direkt neben dem Leistenstift G10 (GPIO12): wenig Zinn, kein Kontakt zum Stift.
 
 ---
 
@@ -230,7 +235,7 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 | IR 2 | O12 | P12 | 20° nach oben | □ |
 | IR Ecke rechts | A13 | A14 | 45° nach rechts vorn | □ |
 | IR Ecke links | T13 | T14 | 45° nach links vorn | □ |
-| Status (RGB: s. u.) | D12 | C12 | geradeaus | □ |
+| Status RGB (s. u.) | rot B12 · grün D12 · blau E12 | C12 (langes Bein) | geradeaus | □ |
 
 <p><img src="bilder/d1_led_schnitt.png" width="45%"></p>
 
@@ -247,7 +252,7 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 5. Platte herausnehmen, auf der Unterseite fertig löten, Beine kürzen.
 6. Probe: Platte wieder einlegen – alle LEDs müssen ohne Druck in ihren Schlitzen liegen.
 
-> ⚠️ **Status als RGB-LED** (so ist der Prototyp gebaut) geht nur mit **gemeinsamer Kathode**. Diodentest: Schwarz an das lange Bein, Rot an ein kurzes – die Farbe glimmt. Hier ist das **lange Bein die Kathode → C12**, das **rote Bein → D12**. Die anderen zwei Beine am Gehäuse abknipsen, das lange vorher markieren.
+> ⚠️ **Status-LED: RGB mit gemeinsamer Kathode, alle vier Beine bleiben dran.** Diodentest: Schwarz an das lange Bein, Rot an ein kurzes – die Farbe glimmt. Üblich ist die Reihenfolge rot – lang – grün – blau. Die LED so in den Schlitz legen, dass das **rote Bein nach B12**, das **lange nach C12**, **grün nach D12** und **blau nach E12** geht. Die vier Beine liegen enger als das Raster: die äußeren beiden nach dem Knick leicht auseinanderbiegen. Das lange Bein vor dem Biegen markieren.
 
 ---
 
@@ -278,15 +283,19 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 |---|---|---|---|---|---|---|
 | 01 | A5 | L12 | 22 Ω Strang 1 → Anode IR 1 | **gelb** | 45 mm | □ |
 | 02 | N5 | R12 | 470 Ω → Basis | **blau** | 35 mm | □ |
-| 03 | E5 | D12 | 220 Ω → Anode Status | **grün** | 30 mm | □ |
+| 03 | E5 | B12 | 220 Ω → Status rot | **grün** | 35 mm | □ |
 | 04 | S10 | H12 | 3V3-Pin → TSOP VS | **weiß** | 40 mm | □ |
 | 05 | F10 | G12 | GND-Pin → TSOP GND | **schwarz** | 20 mm | □ |
 | 13 | H10 | F12 | GPIO14 → TSOP OUT | **blau** | 20 mm | □ |
+| 15 | I10 | G5 | GPIO27 → 68 Ω blau | **blau** | 25 mm | □ |
+| 16 | K10 | F5 | GPIO25 → 68 Ω grün | **blau** | 30 mm | □ |
+| 17 | G9 | E12 | 68 Ω → Status blau | **grün** | 25 mm | □ |
+| 18 | F9 | D12 | 68 Ω → Status grün | **grün** | 25 mm | □ |
 
 1. Draht nach der Tabelle zuschneiden, an beiden Enden 2 mm abisolieren, vorverzinnen.
 2. Die Löcher an den Enden sind schon belegt. Das verzinnte Ende **flach an den Beinstumpf** bzw. Leistenstift legen, mit der Pinzette halten und die vorhandene Lötstelle kurz nachwärmen, bis das Zinn den Draht umschließt.
 3. Ein Ende löten, den Draht **gerade** zum Ziel legen, dort kürzen und das zweite Ende löten. Er soll straff anliegen, aber **nicht ziehen** – dauernder Zug löst das Lötauge.
-4. In Reihe 10 stehen die Leistenstifte heraus. Dort **zwischen zwei Stiften** durchführen: 01 zwischen I und J, 02 zwischen P und Q, 03 zwischen D und E. 04 läuft an R10 vorn vorbei. Die Stifte halten den Draht in der Spur.
+4. In Reihe 10 stehen die Leistenstifte heraus. Dort **zwischen zwei Stiften** durchführen: 01 zwischen I und J, 02 zwischen P und Q, 03 zwischen C und D, 17 zwischen F und G, 18 zwischen E und F. 04 läuft an R10 vorn vorbei. Die Stifte halten den Draht in der Spur.
 5. Kreuzungen sind erlaubt, die Drähte sind isoliert. Höchstens zwei übereinander.
 6. Nach jedem Draht im Plan abhaken.
 
@@ -336,7 +345,9 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 | GPIO32 | M10 · M9 · N9 | □ |
 | Basis | N5 · Basis R12 | □ |
 | GPIO13 | E10 · E9 | □ |
-| Status A | E5 · D12 | □ |
+| Status rot | E5 · B12 | □ |
+| GPIO25 / grün | K10 · F5 │ F9 · D12 | □ |
+| GPIO27 / blau | I10 · G5 │ G9 · E12 | □ |
 | IR-Strang 1 | A5 · L12 │ M12 · O12 │ P12 · Kollektor Q12 | □ |
 | IR-Strang 2 | C4 · A13 │ A14 · T13 │ T14 · Kollektor Q12 | □ |
 
@@ -356,11 +367,25 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 1. ESP in die Buchsenleisten stecken, **USB-Buchse rechts** am USB-Ende der Platte.
 2. USB-Kabel an den **Rechner**. Nach 10 s mit dem Finger fühlen: Wird ein Bauteil warm, sofort abziehen.
-3. ESPHome per USB flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED GPIO13). Der erste Flash geht nur über USB, alle weiteren drahtlos.
+3. ESPHome per USB flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED rot GPIO13, grün GPIO25, blau GPIO27). Der erste Flash geht nur über USB, alle weiteren drahtlos.
 4. Erst danach an ein Netzteil mit mindestens 1 A umstecken.
-5. Status-LED in HA schalten – sie muss leuchten.
+5. Status-LED in HA nacheinander rot, grün und blau schalten – jede Farbe muss leuchten. Leuchtet eine falsche Farbe, in der ESPHome-Konfiguration die Pins tauschen statt umzulöten.
 6. **IR-LEDs prüfen:** Einen IR-Befehl senden und dabei mit der **Frontkamera** des Handys auf die LEDs schauen. Die Kamera zeigt IR als violettes Flackern. Alle vier müssen blinken – sie hängen in zwei Strängen, ein dunkler Strang zeigt also auf dessen Draht oder Brücke.
 7. Empfänger prüfen: Eine Fernbedienung auf den TSOP richten, im ESPHome-Log müssen Codes erscheinen.
+
+### Farben der Status-LED
+
+Die ersten vier Zustände zeigt der Sender selbst an, sie stehen in der ESPHome-Konfiguration. Weitere Farben setzt eine Automation in Home Assistant (*light.turn_on* mit *rgb_color*).
+
+| Farbe | Bedeutung | kommt von |
+|---|---|---|
+| blau, pulsierend | sucht WLAN | ESPHome |
+| grün, 2 s | mit Home Assistant verbunden | ESPHome |
+| gelb, bleibt an | WLAN da, aber keine Verbindung zu Home Assistant | ESPHome |
+| rot, kurz | sendet gerade IR | ESPHome |
+| lila (Vorschlag) | Anlernmodus, wartet auf die Fernbedienung | Home Assistant |
+
+*Grün und Blau leuchten an 3,3 V schwächer als Rot. Mischfarben wie Gelb und Lila stimmen deshalb nur ungefähr; die Helligkeit je Farbe lässt sich in HA über *rgb_color* ausgleichen.*
 
 | Fehlerbild | Wahrscheinliche Ursache |
 |---|---|
@@ -369,6 +394,9 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 | Nur IR 1 + IR 2 oder nur die Eck-LEDs | Drähte 07–10 bzw. 01 / Brücken des anderen Strangs |
 | Ein Strang dunkel, obwohl seine Drähte und Brücken Durchgang haben | eine LED dieses Strangs verpolt (langes Bein = Anode) |
 | Empfänger liefert nichts | TSOP verdreht (Kuppel nach vorn, OUT links), Draht 13 oder 04 |
+| Status-LED: eine Farbe fehlt | Draht 03 / 17 / 18, Draht 15 / 16 oder ein 68 Ω; rot und Kathode C12 prüfen |
+| Status-LED: Farben vertauscht | Beinreihenfolge anders als rot – lang – grün – blau: Pins in der YAML tauschen |
+| Status-LED leuchtet gar nicht | LED mit gemeinsamer Anode statt Kathode, oder Draht 14 |
 
 ---
 
@@ -378,11 +406,17 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 1. Wanne und Haube drucken (keine Stützen nötig; Haube mit der Decke nach unten). Am besten zuerst nur die Wanne drucken und die LED-Passung testen.
 2. Bestückte Platte mit gestecktem ESP **senkrecht von oben** in die Wanne setzen. Die LEDs gleiten in ihre Schlitze, die Platte liegt auf dem umlaufenden Absatz.
-3. **Mutter M3** in die Haube stecken: innen in der Mitte der Rückwand ist ein Schlitz, bis zum Anschlag hineinschieben.
+3. **Mutter M3** in die Haube stecken: Haube mit der offenen Seite nach oben hinlegen. Innen in der Mitte der Rückwand, etwa auf halber Höhe, ist ein flacher Schlitz (5,8 × 2,7 mm). Die Mutter liegend und **mit einer Ecke voran** hineinschieben, bis sie anstößt – die Spitze am Ende des Schlitzes zentriert sie über dem Schraubenloch. Mit der Schraube von oben durchs Loch prüfen, ob es frei ist.
 4. USB-Kabel noch nicht einstecken.
-5. Haube senkrecht aufsetzen. Ihre vier Niederhalter drücken die Platte auf den Absatz, der Falz zentriert nur – er hält nicht.
-6. Alles zusammenhalten, umdrehen und die Schraube **M3×16** von unten einsetzen. Beim ersten Mal drückt sie durch eine 0,2 mm dünne Druckhaut. Handfest anziehen, nicht mehr.
+5. Haube senkrecht aufsetzen, dabei nicht kippen, damit die Mutter im Schlitz bleibt. Ihre vier Niederhalter drücken die Platte auf den Absatz, der Falz zentriert nur – er hält nicht.
+6. Alles zusammenhalten, umdrehen und die Schraube **M3×16** von unten einsetzen. Das Loch sieht beim ersten Mal geschlossen aus, das ist Absicht: Die Schraube drückt durch eine 0,2 mm dünne Druckhaut. Handfest anziehen, nicht mehr.
 7. USB-Kabel durch die Öffnung an der Schmalseite einstecken.
+
+<p><img src="bilder/d6_mutter_schnitt.png" width="88%"></p>
+
+*Die Mutter sitzt in einer Tasche, die nur von innen offen ist. Beim Anziehen zieht die Schraube sie nach unten gegen die Rückwand der Haube und presst so Haube und Wanne zusammen. Eine Tasche von außen wäre sichtbar, eine von unten offene würde die Mutter herausziehen, statt die Haube zu halten.*
+
+> ⚠️ Rutscht die Mutter beim Aufsetzen aus dem Schlitz: ein Streifen Klebeband innen über die Öffnung kleben.
 
 | Stelle | Spiel |
 |---|---|

@@ -1,3 +1,7 @@
 matplotlib
 reportlab
 pillow
+trimesh
+scipy
+networkx
+shapely

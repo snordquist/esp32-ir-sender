@@ -10,8 +10,8 @@
   "farbe": "blau"
  },
  "03": {
-  "pfad": 18.0,
-  "schnitt": 30,
+  "pfad": 19.6,
+  "schnitt": 35,
   "farbe": "grün"
  },
  "04": {
@@ -28,6 +28,26 @@
   "pfad": 7.2,
   "schnitt": 20,
   "farbe": "blau"
+ },
+ "15": {
+  "pfad": 13.7,
+  "schnitt": 25,
+  "farbe": "blau"
+ },
+ "16": {
+  "pfad": 18.0,
+  "schnitt": 30,
+  "farbe": "blau"
+ },
+ "17": {
+  "pfad": 9.2,
+  "schnitt": 25,
+  "farbe": "grün"
+ },
+ "18": {
+  "pfad": 9.2,
+  "schnitt": 25,
+  "farbe": "grün"
  },
  "07": {
   "pfad": 5.7,

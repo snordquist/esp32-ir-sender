@@ -17,9 +17,10 @@ Zurück zur [Lötanleitung](../anleitung/ANLEITUNG.md) · [README](../README.md)
 | Transistor NPN | 1 | BC 337-40 | [Reichelt 4987](https://www.reichelt.de/de/de/shop/produkt/bipolartransistor_npn_45v_0_8a_0_625w_to-92-4987) | TO-92, 800 mA. Ein BC337-25 tut es auch. |
 | Widerstand 22 Ω, 0207 | 2 | METALL 22,0 | [Reichelt 11621](https://www.reichelt.de/de/de/shop/produkt/widerstand_metallschicht_22_0_ohm_0207_0_6_w_1_-11621) | 0,6 W reicht, die Pulse sind kurz |
 | Widerstand 220 Ω, 0207 | 1 | METALL 220 | [Reichelt 11627](https://www.reichelt.de/de/de/shop/produkt/widerstand_metallschicht_220_ohm_0207_0_6_w_1_-11627) | Status-LED |
+| Widerstand 68 Ω, 0207 | 2 | MF0207FTE52-68R (YAGEO) | [Reichelt-Suche „Metallschicht 68 Ohm 0207“](https://www.reichelt.de/de/de/shop/suche/metallschicht%2068%20ohm%200207) | Status grün und blau. Steckt meist im Widerstandssortiment. |
 | Widerstand 470 Ω, 0207 | 1 | METALL 470 | [Reichelt 11826](https://www.reichelt.de/de/de/shop/produkt/widerstand_metallschicht_470_ohm_0207_0_6_w_1_-11826) | Basis des Transistors |
 | Elko 100 µF, 16 V, Ø 5 mm, RM 2,5 | 1 | RAD FR 100/16 | [Reichelt 121252](https://www.reichelt.de/de/de/shop/produkt/elko_radial_100_f_16_v_105_low_esr_5x11_mm_rm_2_5_ammo-121252) | Höchstens Ø 6,3 mm, Rastermaß 2,5 mm (liegt flach unter dem ESP) |
-| LED 5 mm rot | 1 | 5003R1C-DHE-A | [Reichelt 361926](https://www.reichelt.de/de/de/shop/produkt/led_5mm_bedrahtet_rot_800_mcd_50_-361926) | Gelb oder grün geht auch. Blau oder weiß leuchtet an 3,3 V nur schwach. Eine RGB-LED mit **gemeinsamer Kathode** aus der Bastelkiste geht ebenfalls, genutzt wird nur Rot ([Anleitung, Schritt 5](../anleitung/ANLEITUNG.md)). |
+| RGB-LED 5 mm, gemeinsame Kathode | 1 | – | noch kein geprüfter Link | Status in drei Farben (rot GPIO13, grün GPIO25, blau GPIO27, [Anleitung, Schritt 5](../anleitung/ANLEITUNG.md)). Beim Kauf auf **gemeinsame Kathode** achten, nicht Anode. Notlösung: einfarbige LED, dann entfallen die zwei 68 Ω und die Drähte 15–18. |
 | Silikonlitze 30 AWG (0,05 mm²), 6 Farben | ca. 50 cm | z. B. TUOFENG 30 AWG | [Suche bei Amazon](https://www.amazon.de/s?k=TUOFENG+30+AWG+Silikon+Litze) | Farben rot, schwarz, weiß, blau, grün, gelb ([Farbcode](../anleitung/ANLEITUNG.md#draht-farben-und-höhen)). Dupont-Adern sind zu dick. |
 
 ## Versorgung

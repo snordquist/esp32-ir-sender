@@ -17,20 +17,27 @@ ESP_A = {1: '5V', 2: 'CMD', 3: 'SD3', 4: 'SD2', 5: 'G13', 6: 'GND', 7: 'G12', 8:
 # Elko-Beine in Reihe 8: + an J (10), − an K (11) – so ist der Prototyp gelötet.
 ELKO_PLUS, ELKO_MINUS = 10, 11
 
-RES = {"R_22a": ("22 Ω", 1, 9, 5), "R_22b": ("22 Ω", 3, 8, 4), "R_220": ("220 Ω", 5, 9, 5), "R_470": ("470 Ω", 14, 9, 5)}
+RES = {"R_22a": ("22 Ω", 1, 9, 5), "R_22b": ("22 Ω", 3, 8, 4), "R_220": ("220 Ω", 5, 9, 5), "R_470": ("470 Ω", 14, 9, 5),
+       "R_gr": ("68 Ω", 6, 9, 5), "R_bl": ("68 Ω", 7, 9, 5)}
+# RGB-Status-LED (gemeinsame Kathode), alle vier Beine in Reihe 12. Der Körper liegt mittig zwischen C und D.
+STATUS_BEINE = {(2, 12): ("rt", "#e01818"), (3, 12): ("K", "#111111"), (4, 12): ("gr", "#14a032"), (5, 12): ("bl", "#1f5fe0")}
 LEDS = {"IR1": ((12, 12), (13, 12), (0, 1), "IR 1"), "IR2": ((15, 12), (16, 12), (0, 1), "IR 2 (20° hoch)"),
         "EckeR": ((1, 13), (1, 14), (0.7, 0.7), "Ecke rechts"), "EckeL": ((20, 13), (20, 14), (-0.7, 0.7), "Ecke links"),
-        "Status": ((4, 12), (3, 12), (0, 1), "Status (RGB: Rot an A, langes Bein an K)")}
+        "Status": ((4, 12), (3, 12), (0, 1), "Status (RGB)")}
 BR = {"B_5V": [(1, 10), (1, 9)], "B_G13": [(5, 10), (5, 9)], "B_G32": [(13, 10), (13, 9), (14, 9)],
       "B_IR12": [(13, 12), (14, 12), (15, 12)], "B_IR2C": [(16, 12), (17, 12)]}
 # Gerade Drähte als (Spalte, Reihe). Zwischenpunkte führen zwischen den Stiften der Buchsenleiste (Reihe 10) hindurch.
 WEGE = {
     "01": ([(1, 5), (9.5, 10), (12, 12)], "22 Ω → IR 1 Anode"),
     "02": ([(14, 5), (16.5, 10), (18, 12)], "470 Ω → Basis"),
-    "03": ([(5, 5), (4.5, 10), (4, 12)], "220 Ω → Status-Anode"),
+    "03": ([(5, 5), (3.5, 10), (2, 12)], "220 Ω → Status rot"),
     "04": ([(19, 10), (18, 10.5), (8, 12)], "3V3 → TSOP VS"),
     "05": ([(6, 10), (7, 12)], "GND → TSOP GND"),
     "13": ([(8, 10), (6, 12)], "GPIO14 → TSOP OUT"),
+    "15": ([(9, 10), (7, 5)], "GPIO27 → 68 Ω blau"),
+    "16": ([(11, 10), (6, 5)], "GPIO25 → 68 Ω grün"),
+    "17": ([(7, 9), (6.5, 10), (5, 12)], "68 Ω → Status blau"),
+    "18": ([(6, 9), (5.5, 10), (4, 12)], "68 Ω → Status grün"),
     "07": ([(1, 9), (3, 8)], "5V → zweiter 22 Ω"),
     "08": ([(3, 4), (1.5, 10), (1, 13)], "22 Ω → Ecke rechts Anode"),
     "09": ([(1, 14), (20, 13)], "Ecke re. K → Ecke li. A"),
@@ -44,7 +51,8 @@ WEGE = {
 W = {k: ([(X(h), Y(c)) for h, c in pts], lab) for k, (pts, lab) in WEGE.items()}
 GREY = "#b8b8b8"
 FARBE = {"01": "gelb", "02": "blau", "03": "grün", "04": "weiß", "05": "schwarz", "06": "schwarz", "07": "rot",
-         "08": "gelb", "09": "gelb", "10": "gelb", "11": "rot", "12": "schwarz", "13": "blau", "14": "schwarz"}
+         "08": "gelb", "09": "gelb", "10": "gelb", "11": "rot", "12": "schwarz", "13": "blau", "14": "schwarz",
+         "15": "blau", "16": "blau", "17": "grün", "18": "grün"}
 HEX = {"gelb": "#f2c200", "blau": "#1f5fe0", "grün": "#14a032", "weiß": "#ffffff", "schwarz": "#111111", "rot": "#e01818"}
 NEWC = {"res": "#c8962e", "elko": "#2b4fa8", "hdr": "#222222", "led": "#e0522a", "status": "#d9b400", "tsop": "#3a3a5a",
         "bc": "#111111", "br": "#e69500", "w": "#6c5ce7"}
@@ -170,12 +178,17 @@ def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True, ax=No
         xm, ym = (xa + xk) / 2, (ya + yk) / 2
         dx, dy = d[0], d[1] * (1 if not bottom else -1)
         ax.add_patch(FancyArrow(xm, ym, dx * 5.5, dy * 5.5, width=2.6, head_width=4.2, head_length=2.2, length_includes_head=True,
-                                fc="#f4f4f4" if rgb and kind == "status" and k in new else col(k, kind), ec="#222", lw=0.5,
+                                fc="#f4f4f4" if kind == "status" and k in new else col(k, kind), ec="#222", lw=0.5,
                                 zorder=4, alpha=al(k)))
-        if rgb and kind == "status" and k in new:
+        if kind == "status" and k in new:
             for i, f in enumerate(("#e01818", "#14a032", "#1f5fe0")):
                 ax.add_patch(Circle((xm + (i - 1) * 0.85, ym + dy * 2.6), 0.42, fc=f, ec="none", zorder=5))
-        if k in new:
+        if k == "Status" and k in new:
+            for (h, c), (n, f) in STATUS_BEINE.items():
+                ax.text(X(h), fy(Y(c)) - dy * 1.9, n, ha="center", va="center", fontsize=6, fontweight="bold", color="white",
+                        zorder=9, bbox=dict(boxstyle="round,pad=0.12", fc=f, ec="none"))
+                if pads: pad(ax, fy, h, c, "#e00000")
+        elif k in new:
             for (x, y, n) in ((xa, ya, "A"), (xk, yk, "K")):
                 ax.text(x + (0 if k.startswith("Ecke") else 0), y - dy * 1.9 if not k.startswith("Ecke") else y,
                         n, ha="center", va="center", fontsize=7, fontweight="bold", color="white", zorder=9,
@@ -203,7 +216,7 @@ def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True, ax=No
                 ax.add_patch(Circle((x, fy(y)), 0.85, fc="none", ec="#e00000", lw=1.6, zorder=8))
             # Nummer bei 30 % des längsten Stücks, so überdecken sich die Schilder an Kreuzungen nicht
             a0, b0 = max(zip(pts, pts[1:]), key=lambda s: math.dist(*s))
-            t = .5 if k == "14" else .3  # 14: sonst läge das Schild auf D12
+            t = {"14": .5, "17": .75, "18": .75}.get(k, .3)  # sonst lägen Schilder auf D12 bzw. auf 05
             x0, y0 = a0[0] + t * (b0[0] - a0[0]), a0[1] + t * (b0[1] - a0[1])
             ax.text(x0, fy(y0), k, fontsize=6.5, ha="center", va="center", color="black", fontweight="bold", zorder=10,
                     bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="#000", lw=0.8))
@@ -217,7 +230,7 @@ def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True, ax=No
 
 
 R = list(RES); B = list(BR)
-WA = ["W01", "W02", "W03", "W04", "W05", "W13"]; WB = ["W07", "W08", "W09", "W10", "W11", "W12", "W06", "W14"]
+WA = ["W01", "W02", "W03", "W04", "W05", "W13", "W15", "W16", "W17", "W18"]; WB = ["W07", "W08", "W09", "W10", "W11", "W12", "W06", "W14"]
 HDR = ["HDR_A", "HDR_B"]; LED = list(LEDS)
 TOP_ALL = R + ["ELKO"] + HDR + ["TSOP", "BC"] + LED
 draw("p00_oben_gesamt", False, TOP_ALL, [], "Oberseite – Bestückung (ESP abgenommen)", esp_labels=True, pads=False)
@@ -226,7 +239,7 @@ draw("p03_leisten", False, HDR, R + ["ELKO"], "Schritt 3: Buchsenleisten (Oberse
 draw("p04_tsop_bc", False, ["TSOP", "BC"], R + ["ELKO"] + HDR, "Schritt 4: TSOP4838 und BC337 (Oberseite)")
 draw("p05_leds", False, LED, R + ["ELKO"] + HDR + ["TSOP", "BC"], "Schritt 5: LEDs (Oberseite)")
 draw("p06_bruecken", True, B, TOP_ALL, "Schritt 6: Lötbrücken (Unterseite)", esp_labels=True)
-draw("p07_draehte_a", True, WA, TOP_ALL + B, "Schritt 7: Drähte 01–05 und 13 (Unterseite)", esp_labels=True)
+draw("p07_draehte_a", True, WA, TOP_ALL + B, "Schritt 7: Drähte 01–05, 13 und 15–18 (Unterseite)", esp_labels=True)
 draw("p08_draehte_b", True, WB, TOP_ALL + B + WA, "Schritt 8: Drähte 07–12, zuletzt 06 und 14 (Unterseite)", esp_labels=True)
 draw("p09_unten_gesamt", True, B + WA + WB, TOP_ALL, "Unterseite – fertig", esp_labels=True, pads=False)
 print("ok")
@@ -250,21 +263,18 @@ def led_detail(ax):
     ax.add_patch(Wedge((3.6, 8.3), 1.35, 0, 180, fc="#f4f4f4", ec="#222", lw=1))
     ax.add_patch(Rectangle((2.25, 7.1), 2.7, 1.2, fc="#f4f4f4", ec="#222", lw=1))
     ax.add_patch(Rectangle((2.0, 6.8), 3.2, 0.35, fc="#dddddd", ec="#222", lw=1))
-    beine = ((2.4, "#1f5fe0", 5.6), (3.2, "#14a032", 5.6), (4.0, "#111111", 2.6), (4.8, "#e01818", 3.4))
-    for x, f, unten in beine:
+    # Reihenfolge wie im Plan der Oberseite: links Spalte E (blau) … rechts Spalte B (rot)
+    beine = ((2.4, "#1f5fe0", 3.4, "blau → E12 (17)"), (3.2, "#14a032", 3.4, "grün → D12 (18)"),
+             (4.0, "#111111", 2.6, "lang, K → C12 (14)"), (4.8, "#e01818", 3.4, "rot → B12 (03)"))
+    for i, (x, f, unten, t) in enumerate(beine):
         ax.plot([x, x], [6.8, unten], color=f, lw=3, solid_capstyle="butt")
-    for x in (2.4, 3.2):
-        ax.text(x, 5.45, "✂", fontsize=9, ha="center", va="top", family="DejaVu Sans")
-    ax.text(2.0, 5.2, "blau, grün:\nkurz abschneiden", fontsize=6.5, ha="right", va="center")
-    ax.annotate("rot → D12 (A)\nDraht 03, grün", xy=(4.8, 4.6), xytext=(5.9, 5.0), fontsize=7, va="center", color="#b00000",
-                fontweight="bold", arrowprops=dict(arrowstyle="-", color="#b00000", lw=0.8))
-    ax.annotate("langes Bein → C12 (K)\nDraht 14, schwarz", xy=(4.0, 2.9), xytext=(5.0, 2.3), fontsize=7, va="center",
-                fontweight="bold", arrowprops=dict(arrowstyle="-", color="#111", lw=0.8))
-    ax.text(0, 0.1, "Achtung: Draht 03 ist grün, gehört aber ans rote Bein.", fontsize=6.5, color="#b00000")
+        ax.annotate(t, xy=(x, unten + 0.2), xytext=(5.9, 6.0 - i * 1.25), fontsize=6.8, va="center", color=f if f != "#111111" else "#111",
+                    fontweight="bold", arrowprops=dict(arrowstyle="-", color=f, lw=0.7))
+    ax.text(0, 0.6, "Alle vier Beine bleiben dran. Reihenfolge wie oben im\nPlan (E D C B), vorher mit dem Diodentest prüfen.", fontsize=6.5, color="#b00000")
 
 
 def tabelle(ax, titel, kopf, zeilen, breiten):
-    ax.set_xlim(0, sum(breiten)); ax.set_ylim(9.2, -0.2); ax.axis("off")
+    ax.set_xlim(0, sum(breiten)); ax.set_ylim(max(9.2, len(zeilen) + 1.2), -0.2); ax.axis("off")
     ax.set_title(titel, fontsize=9, fontweight="bold", loc="left")
     xs = [sum(breiten[:i]) for i in range(len(breiten))]
     for x, t in zip(xs, kopf):
@@ -291,12 +301,12 @@ def steckplan():
     reihe = [k[1:] for k in WA + WB]
     zeile = lambda k: [k, f"{loch(WEGE[k][0][0])} → {loch(WEGE[k][0][-1])}", FARBE[k], f"{lens[k]['schnitt']} mm", WEGE[k][1]]
     br = {"B_5V": "5V", "B_G13": "GPIO13", "B_G32": "GPIO32", "B_IR12": "IR 1 → IR 2", "B_IR2C": "IR 2 → Kollektor"}
-    for x, w, t, ks in ((0.275, 0.262, "Drähte, in Lötreihenfolge", reihe[:7]), (0.55, 0.262, "", reihe[7:])):
+    for x, w, t, ks in ((0.275, 0.262, "Drähte, in Lötreihenfolge", reihe[:9]), (0.55, 0.262, "", reihe[9:])):
         tabelle(fig.add_axes([x, 0.04, w, 0.255]), t, ["Nr.", "von → nach", "Farbe", "Länge", "Zweck"], [zeile(k) for k in ks],
                 [1.2, 3.1, 3.7, 2.2, 7.2])
     tabelle(fig.add_axes([0.83, 0.04, 0.16, 0.255]), "Blanke Brücken", ["Löcher", "verbindet"],
             [[" – ".join(loch(q) for q in BR[k]), br[k]] for k in BR], [5.4, 5.0])
-    fig.text(0.03, 0.018, "B10 (CMD), C10, D10 und G10 bleiben frei.  Vor Draht 06 und 14: Kaptonband über D12–F12 und H12–R12.  "
+    fig.text(0.03, 0.018, "B10 (CMD), C10, D10 und G10 bleiben frei.  Vor Draht 06 und 14: Kaptonband über D12–F12 und H12–R12.  68 Ω in F9–F5 und G9–G5.  "
              "Transistor: E S12, B R12, C Q12 – BC337 mit der flachen Seite nach vorn, 2N2222A (E-B-C) nach hinten.",
              fontsize=7, color="#222")
     fig.savefig(os.path.join(OUT, "p10_steckplan.png"), facecolor="white")

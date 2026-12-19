@@ -140,9 +140,10 @@ story += [P("Teile und Werkzeug", "h1"),
                  ["IR-LED TSAL6200 (5 mm)", "4", "langes Bein = Anode (A)"],
                  ["IR-Empfänger TSOP4838", "1", "Linse (Kuppel) nach vorn"],
                  ["Transistor BC337-40", "1", "flache Seite nach vorn"],
-                 ["LED 5 mm, rot, gelb oder grün", "1", "Status; oder RGB-LED mit gemeinsamer Kathode, nur Rot genutzt (Schritt 5)"],
+                 ["RGB-LED 5 mm, gemeinsame Kathode", "1", "Status, alle drei Farben genutzt (Schritt 5)"],
                  ["Widerstand 22 Ω", "2", "je ein LED-Strang"],
-                 ["Widerstand 220 Ω", "1", "Status-LED"],
+                 ["Widerstand 220 Ω", "1", "Status-LED rot"],
+                 ["Widerstand 68 Ω", "2", "Status-LED grün und blau"],
                  ["Widerstand 470 Ω", "1", "Basis"],
                  ["Elko 100–220 µF, ≥ 6,3 V, Ø ≤ 6,3 mm", "1", "Streifen = Minus"],
                  ["Silikonlitze 30 AWG (0,05 mm²), 6 Farben", "ca. 50 cm", "Farben und Längen: Abschnitt „Draht, Farben und Höhen“"],
@@ -178,8 +179,8 @@ FARBEN = [["Farbe", "Bedeutung", "Drähte"],
           ["<font color='#e01818'><b>rot</b></font>", "5 V", "07, 11"],
           ["<b>schwarz</b>", "Masse (GND)", "05, 06, 12, 14"],
           ["<b>weiß</b>", "3,3 V", "04"],
-          ["<font color='#1f5fe0'><b>blau</b></font>", "Signale vom/zum ESP (GPIO32-Basis, GPIO14)", "02, 13"],
-          ["<font color='#14a032'><b>grün</b></font>", "Status-LED", "03"],
+          ["<font color='#1f5fe0'><b>blau</b></font>", "Signale vom/zum ESP (GPIO32-Basis, GPIO14, GPIO25, GPIO27)", "02, 13, 15, 16"],
+          ["<font color='#14a032'><b>grün</b></font>", "Status-LED (Widerstand → Bein)", "03, 17, 18"],
           ["<font color='#c09a00'><b>gelb</b></font>", "Strom durch die IR-LEDs", "01, 08, 09, 10"],
           ["blank (Beinreste)", "kurze Brücken über benachbarte Löcher", "5 Brücken"]]
 story += [P("Draht, Farben und Höhen", "h1"),
@@ -187,7 +188,7 @@ story += [P("Draht, Farben und Höhen", "h1"),
           bullets(["<b>Bauteilbeine</b> stecken in den Löchern und werden direkt gelötet.",
                    "<b>Blanke Brücken</b> (abgeschnittene Widerstandsbeine) verbinden Löcher, die direkt nebeneinander "
                    "oder über Eck liegen – 5 Stück, Schritt 6.",
-                   "<b>Isolierte Drähte</b> nur dort, wo ein Weg andere Lötstellen kreuzt oder länger ist – 14 Stück, Schritt 7 und 8."]),
+                   "<b>Isolierte Drähte</b> nur dort, wo ein Weg andere Lötstellen kreuzt oder länger ist – 18 Stück, Schritt 7 und 8."]),
           P("Welcher Draht? Die 30-AWG-Silikonlitze, nicht die Dupont-Kabel", "h2"),
           bullets(["<b>Strom reicht:</b> Der stärkste Draht trägt rund 160 mA (ein LED-Strang). 30 AWG verträgt auf wenigen Zentimetern "
                    "deutlich mehr. Die 5V-Versorgung des ESP läuft über seinen eigenen Pin, nicht über die Drähte.",
@@ -243,6 +244,8 @@ story += [P("Schritt 2 – Widerstände und Elko", "h1"),
                  ["22 Ω (Strang 2, für die Eck-LEDs)", "C8", "C4", BOX],
                  ["220 Ω (Status-LED)", "E9", "E5", BOX],
                  ["470 Ω (Basis)", "N9", "N5", BOX],
+                 ["68 Ω (Status grün)", "F9", "F5", BOX],
+                 ["68 Ω (Status blau)", "G9", "G5", BOX],
                  ["Elko 100 µF, liegend, Körper nach hinten", "+ J8", "− K8", BOX]],
                 [88 * mm, 30 * mm, 30 * mm, 12 * mm]),
           Spacer(1, 2 * mm),
@@ -254,6 +257,9 @@ story += [P("Schritt 2 – Widerstände und Elko", "h1"),
                  "Elko: Der <b>Streifen</b> auf dem Elko markiert <b>Minus</b> → Spalte K. Beide Beine ca. <b>1 mm hinter dem Gehäuse</b> "
                  "um 90° biegen, durchstecken, bis der Körper flach nach hinten auf der Platte liegt.",
                  "Löten, Beine unten auf <b>1 mm</b> kürzen, <b>Reste aufheben</b> (gerade Stücke ≥ 8 mm sind Brücken für Schritt 6)."]),
+          P("<b>Die zwei 68 Ω kamen mit der bunten Status-LED dazu.</b> Sind die Buchsenleisten schon eingelötet, lassen sie sich "
+            "nachträglich setzen, F9–F5 und G9–G5 sind frei. Unten liegt G9 direkt neben dem Leistenstift G10 (GPIO12): "
+            "wenig Zinn, kein Kontakt zum Stift.", "warn"),
           PageBreak()]
 
 # ---------- Schritt 3 ----------
@@ -305,7 +311,7 @@ story += [P("Schritt 5 – LEDs, ausgerichtet in der Wanne", "h1"),
                  ["IR 2", "O12", "P12", "20° nach oben", BOX],
                  ["IR Ecke rechts", "A13", "A14", "45° nach rechts vorn", BOX],
                  ["IR Ecke links", "T13", "T14", "45° nach links vorn", BOX],
-                 ["Status (RGB: s. u.)", "D12", "C12", "geradeaus", BOX]],
+                 ["Status RGB (s. u.)", "rot B12 · grün D12 · blau E12", "C12 (langes Bein)", "geradeaus", BOX]],
                 [32 * mm, 40 * mm, 28 * mm, 48 * mm, 12 * mm]),
           Spacer(1, 2 * mm),
           Table([[img("d1_led_schnitt", width=42 * mm),
@@ -327,9 +333,11 @@ story += [P("Schritt 5 – LEDs, ausgerichtet in der Wanne", "h1"),
                  "(die Platte ist beidseitig).",
                  "Platte herausnehmen, auf der Unterseite fertig löten, Beine kürzen.",
                  "Probe: Platte wieder einlegen – alle LEDs müssen ohne Druck in ihren Schlitzen liegen."]),
-          P("<b>Status als RGB-LED</b> (so ist der Prototyp gebaut) geht nur mit <b>gemeinsamer Kathode</b>. Diodentest: Schwarz an "
-            "das lange Bein, Rot an ein kurzes – die Farbe glimmt. Hier ist das <b>lange Bein die Kathode → C12</b>, das <b>rote "
-            "Bein → D12</b>. Die anderen zwei Beine am Gehäuse abknipsen, das lange vorher markieren.", "warn"),
+          P("<b>Status-LED: RGB mit gemeinsamer Kathode, alle vier Beine bleiben dran.</b> Diodentest: Schwarz an das lange Bein, "
+            "Rot an ein kurzes – die Farbe glimmt. Üblich ist die Reihenfolge rot – lang – grün – blau. Die LED so in den Schlitz legen, "
+            "dass das <b>rote Bein nach B12</b>, das <b>lange nach C12</b>, <b>grün nach D12</b> und <b>blau nach E12</b> geht. "
+            "Die vier Beine liegen enger als das Raster: die äußeren beiden nach dem Knick leicht auseinanderbiegen. "
+            "Das lange Bein vor dem Biegen markieren.", "warn"),
           PageBreak()]
 
 # ---------- Schritt 6 ----------
@@ -352,10 +360,14 @@ story += [P("Schritt 6 – Lötbrücken auf der Unterseite", "h1"),
 # ---------- Schritt 7 + 8 ----------
 WA = [["01", "A5", "L12", "22 Ω Strang 1 → Anode IR 1"],
       ["02", "N5", "R12", "470 Ω → Basis"],
-      ["03", "E5", "D12", "220 Ω → Anode Status"],
+      ["03", "E5", "B12", "220 Ω → Status rot"],
       ["04", "S10", "H12", "3V3-Pin → TSOP VS"],
       ["05", "F10", "G12", "GND-Pin → TSOP GND"],
-      ["13", "H10", "F12", "GPIO14 → TSOP OUT"]]
+      ["13", "H10", "F12", "GPIO14 → TSOP OUT"],
+      ["15", "I10", "G5", "GPIO27 → 68 Ω blau"],
+      ["16", "K10", "F5", "GPIO25 → 68 Ω grün"],
+      ["17", "G9", "E12", "68 Ω → Status blau"],
+      ["18", "F9", "D12", "68 Ω → Status grün"]]
 WB = [["07", "A9", "C8", "5V → 22 Ω Strang 2"],
       ["08", "C4", "A13", "22 Ω Strang 2 → Anode Ecke rechts"],
       ["09", "A14", "T13", "Kathode Ecke rechts → Anode Ecke links"],
@@ -383,7 +395,7 @@ story += [P("Schritt 7 – Drähte: Signale und Masse", "h1"),
                  "Ein Ende löten, den Draht <b>gerade</b> zum Ziel legen, dort kürzen und das zweite Ende löten. Er soll straff "
                  "anliegen, aber <b>nicht ziehen</b> – dauernder Zug löst das Lötauge.",
                  "In Reihe 10 stehen die Leistenstifte heraus. Dort <b>zwischen zwei Stiften</b> durchführen: 01 zwischen I und J, "
-                 "02 zwischen P und Q, 03 zwischen D und E. 04 läuft an R10 vorn vorbei. Die Stifte halten den Draht in der Spur.",
+                 "02 zwischen P und Q, 03 zwischen C und D, 17 zwischen F und G, 18 zwischen E und F. 04 läuft an R10 vorn vorbei. Die Stifte halten den Draht in der Spur.",
                  "Kreuzungen sind erlaubt, die Drähte sind isoliert. Höchstens zwei übereinander.",
                  "Nach jedem Draht im Plan abhaken."]),
           PageBreak(),
@@ -416,7 +428,9 @@ story += [P("Schritt 9 – Prüfen, bevor der ESP draufkommt", "h1"),
                  ["GPIO32", "M10 · M9 · N9", BOX],
                  ["Basis", "N5 · Basis R12", BOX],
                  ["GPIO13", "E10 · E9", BOX],
-                 ["Status A", "E5 · D12", BOX],
+                 ["Status rot", "E5 · B12", BOX],
+                 ["GPIO25 / grün", "K10 · F5 │ F9 · D12", BOX],
+                 ["GPIO27 / blau", "I10 · G5 │ G9 · E12", BOX],
                  ["IR-Strang 1", "A5 · L12 │ M12 · O12 │ P12 · Kollektor Q12", BOX],
                  ["IR-Strang 2", "C4 · A13 │ A14 · T13 │ T14 · Kollektor Q12", BOX]],
                 [24 * mm, 124 * mm, 12 * mm]),
@@ -432,21 +446,37 @@ story += [P("Schritt 9 – Prüfen, bevor der ESP draufkommt", "h1"),
 story += [P("Schritt 10 – Erster Start", "h1"),
           steps(["ESP in die Buchsenleisten stecken, <b>USB-Buchse rechts</b> am USB-Ende der Platte.",
                  "USB-Kabel an den <b>Rechner</b>. Nach 10 s mit dem Finger fühlen: Wird ein Bauteil warm, sofort abziehen.",
-                 "ESPHome per USB flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED GPIO13). "
+                 "ESPHome per USB flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED rot GPIO13, grün GPIO25, blau GPIO27). "
                  "Der erste Flash geht nur über USB, alle weiteren drahtlos.",
                  "Erst danach an ein Netzteil mit mindestens 1 A umstecken.",
-                 "Status-LED in HA schalten – sie muss leuchten.",
+                 "Status-LED in HA nacheinander rot, grün und blau schalten – jede Farbe muss leuchten. Leuchtet eine falsche Farbe, in der ESPHome-Konfiguration die Pins tauschen statt umzulöten.",
                  "<b>IR-LEDs prüfen:</b> Einen IR-Befehl senden und dabei mit der <b>Frontkamera</b> des Handys auf die LEDs schauen. "
                  "Die Kamera zeigt IR als violettes Flackern. Alle vier müssen blinken – sie hängen in zwei Strängen, "
                  "ein dunkler Strang zeigt also auf dessen Draht oder Brücke.",
                  "Empfänger prüfen: Eine Fernbedienung auf den TSOP richten, im ESPHome-Log müssen Codes erscheinen."]),
+          Spacer(1, 3 * mm),
+          P("Farben der Status-LED", "h2"),
+          P("Die ersten vier Zustände zeigt der Sender selbst an, sie stehen in der ESPHome-Konfiguration. "
+            "Weitere Farben setzt eine Automation in Home Assistant (<i>light.turn_on</i> mit <i>rgb_color</i>).", "p"),
+          table([["Farbe", "Bedeutung", "kommt von"],
+                 ["blau, pulsierend", "sucht WLAN", "ESPHome"],
+                 ["grün, 2 s", "mit Home Assistant verbunden", "ESPHome"],
+                 ["gelb, bleibt an", "WLAN da, aber keine Verbindung zu Home Assistant", "ESPHome"],
+                 ["rot, kurz", "sendet gerade IR", "ESPHome"],
+                 ["lila (Vorschlag)", "Anlernmodus, wartet auf die Fernbedienung", "Home Assistant"]],
+                [40 * mm, 95 * mm, 35 * mm]),
+          P("Grün und Blau leuchten an 3,3 V schwächer als Rot. Mischfarben wie Gelb und Lila stimmen deshalb nur ungefähr; "
+            "die Helligkeit je Farbe lässt sich in HA über <i>rgb_color</i> ausgleichen.", "s"),
           Spacer(1, 4 * mm),
           table([["Fehlerbild", "Wahrscheinliche Ursache"],
                  ["ESP startet nicht / Bootschleife", "Zinn an B10, C10, D10 oder G10 (Flash, GPIO12) oder 5V–GND-Schluss"],
                  ["Keine IR-LED leuchtet", "BC337 verdreht, Draht 02 oder Brücke GPIO32"],
                  ["Nur IR 1 + IR 2 oder nur die Eck-LEDs", "Drähte 07–10 bzw. 01 / Brücken des anderen Strangs"],
                  ["Ein Strang dunkel, obwohl seine Drähte und Brücken Durchgang haben", "eine LED dieses Strangs verpolt (langes Bein = Anode)"],
-                 ["Empfänger liefert nichts", "TSOP verdreht (Kuppel nach vorn, OUT links), Draht 13 oder 04"]],
+                 ["Empfänger liefert nichts", "TSOP verdreht (Kuppel nach vorn, OUT links), Draht 13 oder 04"],
+                 ["Status-LED: eine Farbe fehlt", "Draht 03 / 17 / 18, Draht 15 / 16 oder ein 68 Ω; rot und Kathode C12 prüfen"],
+                 ["Status-LED: Farben vertauscht", "Beinreihenfolge anders als rot – lang – grün – blau: Pins in der YAML tauschen"],
+                 ["Status-LED leuchtet gar nicht", "LED mit gemeinsamer Anode statt Kathode, oder Draht 14"]],
                 [70 * mm, 100 * mm]),
           PageBreak()]
 
@@ -457,12 +487,22 @@ story += [P("Schritt 11 – Gehäuse", "h1"),
                  "Am besten zuerst nur die Wanne drucken und die LED-Passung testen.",
                  "Bestückte Platte mit gestecktem ESP <b>senkrecht von oben</b> in die Wanne setzen. "
                  "Die LEDs gleiten in ihre Schlitze, die Platte liegt auf dem umlaufenden Absatz.",
-                 "<b>Mutter M3</b> in die Haube stecken: innen in der Mitte der Rückwand ist ein Schlitz, bis zum Anschlag hineinschieben.",
+                 "<b>Mutter M3</b> in die Haube stecken: Haube mit der offenen Seite nach oben hinlegen. Innen in der Mitte der Rückwand, "
+                 "etwa auf halber Höhe, ist ein flacher Schlitz (5,8 × 2,7 mm). Die Mutter liegend und <b>mit einer Ecke voran</b> "
+                 "hineinschieben, bis sie anstößt – die Spitze am Ende des Schlitzes zentriert sie über dem Schraubenloch. "
+                 "Mit der Schraube von oben durchs Loch prüfen, ob es frei ist.",
                  "USB-Kabel noch nicht einstecken.",
-                 "Haube senkrecht aufsetzen. Ihre vier Niederhalter drücken die Platte auf den Absatz, der Falz zentriert nur – er hält nicht.",
-                 "Alles zusammenhalten, umdrehen und die Schraube <b>M3×16</b> von unten einsetzen. Beim ersten Mal drückt sie durch "
-                 "eine 0,2 mm dünne Druckhaut. Handfest anziehen, nicht mehr.",
+                 "Haube senkrecht aufsetzen, dabei nicht kippen, damit die Mutter im Schlitz bleibt. Ihre vier Niederhalter drücken die "
+                 "Platte auf den Absatz, der Falz zentriert nur – er hält nicht.",
+                 "Alles zusammenhalten, umdrehen und die Schraube <b>M3×16</b> von unten einsetzen. Das Loch sieht beim ersten Mal "
+                 "geschlossen aus, das ist Absicht: Die Schraube drückt durch eine 0,2 mm dünne Druckhaut. Handfest anziehen, nicht mehr.",
                  "USB-Kabel durch die Öffnung an der Schmalseite einstecken."]),
+          Spacer(1, 2 * mm),
+          img("d6_mutter_schnitt", width=150 * mm),
+          P("Die Mutter sitzt in einer Tasche, die nur von innen offen ist. Beim Anziehen zieht die Schraube sie nach unten gegen "
+            "die Rückwand der Haube und presst so Haube und Wanne zusammen. Eine Tasche von außen wäre sichtbar, eine von unten "
+            "offene würde die Mutter herausziehen, statt die Haube zu halten.", "s"),
+          P("Rutscht die Mutter beim Aufsetzen aus dem Schlitz: ein Streifen Klebeband innen über die Öffnung kleben.", "warn"),
           Spacer(1, 3 * mm),
           table([["Stelle", "Spiel"],
                  ["Lochraster in der Wanne", "0,5 mm je Seite"],

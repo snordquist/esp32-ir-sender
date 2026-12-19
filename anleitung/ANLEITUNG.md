@@ -375,17 +375,19 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 ### Farben der Status-LED
 
-Die ersten vier Zustände zeigt der Sender selbst an, sie stehen in der ESPHome-Konfiguration. Weitere Farben setzt eine Automation in Home Assistant (*light.turn_on* mit *rgb_color*).
+Im Normalbetrieb bleibt die LED dunkel; sie meldet nur Abweichungen. Die Farben folgen IEC 60073 (grün normal, gelb eingeschränkt, rot Fehler), jeder Zustand ist zusätzlich am Muster erkennbar. Die mit ESPHome markierten Zustände zeigt der Sender selbst an. Weitere Farben setzt eine Automation in Home Assistant (*light.turn_on* mit *rgb_color*).
 
 | Farbe | Bedeutung | kommt von |
 |---|---|---|
+| aus | alles in Ordnung (Normalbetrieb) | – |
+| weiß, kurzer Blitz | sendet gerade einen IR-Befehl | ESPHome |
 | blau, pulsierend | sucht WLAN | ESPHome |
 | grün, 2 s | mit Home Assistant verbunden | ESPHome |
 | gelb, bleibt an | WLAN da, aber keine Verbindung zu Home Assistant | ESPHome |
-| rot, kurz | sendet gerade IR | ESPHome |
+| rot, blinkend | Fehler: seit 5 min kein WLAN | ESPHome |
 | lila (Vorschlag) | Anlernmodus, wartet auf die Fernbedienung | Home Assistant |
 
-*Grün und Blau leuchten an 3,3 V schwächer als Rot. Mischfarben wie Gelb und Lila stimmen deshalb nur ungefähr; die Helligkeit je Farbe lässt sich in HA über *rgb_color* ausgleichen.*
+*Grün und Blau leuchten an 3,3 V schwächer als Rot. Mischfarben wie Weiß, Gelb und Lila stimmen deshalb nur ungefähr; die Helligkeit je Farbe lässt sich in HA über *rgb_color* ausgleichen.*
 
 | Fehlerbild | Wahrscheinliche Ursache |
 |---|---|

@@ -108,6 +108,7 @@ in der YAML als Hinweis vermerkt, weil die Komponente noch experimentell ist.
 python3 -m venv .venv && .venv/bin/pip install -r werkzeuge/requirements.txt
 .venv/bin/python werkzeuge/plaene.py      # Lochpläne + Drahtlängen
 .venv/bin/python werkzeuge/mutter_schnitt.py  # Schnittbild der Mutter-Tasche aus den STL-Dateien
+# 3D-Bilder 00–09 und d5: werkzeuge/freecad_bilder.py in der Python-Konsole von FreeCAD ausführen
 .venv/bin/python werkzeuge/pdf_bauen.py   # PDF
 .venv/bin/python werkzeuge/md_bauen.py    # anleitung/ANLEITUNG.md aus demselben Inhalt
 .venv/bin/python werkzeuge/netzliste.py   # Gegenprobe: Netze aus dem Lötplan

@@ -456,16 +456,20 @@ story += [P("Schritt 10 – Erster Start", "h1"),
                  "Empfänger prüfen: Eine Fernbedienung auf den TSOP richten, im ESPHome-Log müssen Codes erscheinen."]),
           Spacer(1, 3 * mm),
           P("Farben der Status-LED", "h2"),
-          P("Die ersten vier Zustände zeigt der Sender selbst an, sie stehen in der ESPHome-Konfiguration. "
+          P("Im Normalbetrieb bleibt die LED dunkel; sie meldet nur Abweichungen. Die Farben folgen IEC 60073 "
+            "(grün normal, gelb eingeschränkt, rot Fehler), jeder Zustand ist zusätzlich am Muster erkennbar. "
+            "Die mit ESPHome markierten Zustände zeigt der Sender selbst an. "
             "Weitere Farben setzt eine Automation in Home Assistant (<i>light.turn_on</i> mit <i>rgb_color</i>).", "p"),
           table([["Farbe", "Bedeutung", "kommt von"],
+                 ["aus", "alles in Ordnung (Normalbetrieb)", "–"],
+                 ["weiß, kurzer Blitz", "sendet gerade einen IR-Befehl", "ESPHome"],
                  ["blau, pulsierend", "sucht WLAN", "ESPHome"],
                  ["grün, 2 s", "mit Home Assistant verbunden", "ESPHome"],
                  ["gelb, bleibt an", "WLAN da, aber keine Verbindung zu Home Assistant", "ESPHome"],
-                 ["rot, kurz", "sendet gerade IR", "ESPHome"],
+                 ["rot, blinkend", "Fehler: seit 5 min kein WLAN", "ESPHome"],
                  ["lila (Vorschlag)", "Anlernmodus, wartet auf die Fernbedienung", "Home Assistant"]],
                 [40 * mm, 95 * mm, 35 * mm]),
-          P("Grün und Blau leuchten an 3,3 V schwächer als Rot. Mischfarben wie Gelb und Lila stimmen deshalb nur ungefähr; "
+          P("Grün und Blau leuchten an 3,3 V schwächer als Rot. Mischfarben wie Weiß, Gelb und Lila stimmen deshalb nur ungefähr; "
             "die Helligkeit je Farbe lässt sich in HA über <i>rgb_color</i> ausgleichen.", "s"),
           Spacer(1, 4 * mm),
           table([["Fehlerbild", "Wahrscheinliche Ursache"],

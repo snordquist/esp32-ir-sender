@@ -3,6 +3,30 @@
 esphome:
   name: ir-sender
   friendly_name: IR-Sender
+  # Nach dem Start: blau pulsierend, bis das WLAN steht.
+  on_boot:
+    priority: -100
+    then:
+      - if:
+          condition:
+            not: wifi.connected
+          then:
+            - light.turn_on: { id: status_led, red: 0%, green: 0%, blue: 100%, brightness: 60%, effect: Pulsieren }
+            - script.execute: wlan_fehler
+
+# Farben nach IEC 60073: grün normal, gelb eingeschränkt, rot Fehler.
+# Im Normalbetrieb bleibt die LED aus. Jeder Zustand ist auch am Muster erkennbar.
+script:
+  # Fehler: nach 5 min ohne WLAN rot blinkend.
+  - id: wlan_fehler
+    mode: restart
+    then:
+      - delay: 5min
+      - if:
+          condition:
+            not: wifi.connected
+          then:
+            - light.turn_on: { id: status_led, effect: Fehler }
 
 esp32:
   board: esp32dev
@@ -33,7 +57,9 @@ wifi:
   # Sucht WLAN: blau pulsierend.
   on_disconnect:
     - light.turn_on: { id: status_led, red: 0%, green: 0%, blue: 100%, brightness: 60%, effect: Pulsieren }
+    - script.execute: wlan_fehler
   on_connect:
+    - script.stop: wlan_fehler
     - light.turn_off: status_led
 
 # Sender: BC337 an GPIO32 schaltet zwei Stränge aus je 2× TSAL6200 (≈80 mA je Strang)
@@ -42,9 +68,9 @@ remote_transmitter:
   pin: GPIO32
   carrier_duty_percent: 50%
   non_blocking: true
-  # Sendet: kurz rot.
+  # Sendet: kurzer weißer Blitz.
   on_transmit:
-    - light.turn_on: { id: status_led, red: 100%, green: 0%, blue: 0%, brightness: 60%, effect: none }
+    - light.turn_on: { id: status_led, red: 100%, green: 100%, blue: 100%, brightness: 60%, effect: none }
   on_complete:
     - delay: 150ms
     - light.turn_off: status_led
@@ -88,6 +114,17 @@ light:
           name: Pulsieren
       - strobe:
           name: Blinken
+      - strobe:
+          name: Fehler
+          colors:
+            - state: true
+              brightness: 60%
+              red: 100%
+              green: 0%
+              blue: 0%
+              duration: 500ms
+            - state: false
+              duration: 500ms
 
 # Für die Home-Assistant-Integration „Infrared“ (ab HA 2026.4) kommt hier der
 # ESPHome-Proxy für ir_tx/ir_rx dazu. Die Komponente ist noch experimentell und

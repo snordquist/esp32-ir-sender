@@ -70,10 +70,12 @@ remote_transmitter:
   non_blocking: true
   # Sendet: kurzer weißer Blitz.
   on_transmit:
+    - globals.set: { id: sendet, value: 'true' }
     - light.turn_on: { id: status_led, red: 100%, green: 100%, blue: 100%, brightness: 60%, effect: none }
   on_complete:
     - delay: 150ms
     - light.turn_off: status_led
+    - globals.set: { id: sendet, value: 'false' }
 
 # Empfänger: TSOP4838, Ausgang aktiv-low
 remote_receiver:
@@ -85,6 +87,60 @@ remote_receiver:
       input: true
       pullup: true
   dump: all
+  # Merkt sich jede empfangene Taste für den Testknopf unten. Kurze Störimpulse und das
+  # Echo der eigenen Sendung zählen nicht – sonst verschleift sich der Code mit jedem Druck.
+  on_raw:
+    - lambda: |-
+        if (!id(sendet) && x.size() >= 16) id(letzter_code) = x;
+
+globals:
+  - id: letzter_code
+    type: std::vector<int32_t>
+  - id: sendet
+    type: bool
+    initial_value: 'false'
+
+# Testknopf: sendet die zuletzt empfangene Taste wieder aus (38 kHz), zweimal wie eine
+# Fernbedienung. Zum Prüfen von Transistor und IR-LEDs. Die Zeiten sind die gemessenen des
+# Empfängers (Pulse etwas zu lang, Pausen zu kurz) – für den Dauerbetrieb besser feste
+# Codes wie unten eintragen.
+button:
+  - platform: template
+    name: Letzte Taste senden
+    icon: mdi:remote
+    on_press:
+      - if:
+          condition:
+            lambda: 'return !id(letzter_code).empty();'
+          then:
+            - remote_transmitter.transmit_raw:
+                carrier_frequency: 38kHz
+                repeat: { times: 2, wait_time: 40ms }
+                code: !lambda 'return id(letzter_code);'
+
+  # Beispiel für feste Codes: LED-Christbaumkerzen mit IR-Fernbedienung.
+  # Aufgenommen mit „dump: all“, dann geglättet: Kopf 9,07/4,05 ms, 8 Bit
+  # (0 = 520/500 µs, 1 = 1000/1080 µs), Schlusspuls 520 µs. Jede Taste zweimal.
+  - platform: template
+    name: Kerzen an
+    icon: mdi:candle
+    on_press:
+      - remote_transmitter.transmit_raw:
+          carrier_frequency: 38kHz
+          repeat: { times: 2, wait_time: 40ms }
+          # 0000 0011
+          code: [9070, -4050, 520, -500, 520, -500, 520, -500, 520, -500, 520, -500, 520, -500,
+                 1000, -1080, 1000, -1080, 520]
+  - platform: template
+    name: Kerzen aus
+    icon: mdi:candle
+    on_press:
+      - remote_transmitter.transmit_raw:
+          carrier_frequency: 38kHz
+          repeat: { times: 2, wait_time: 40ms }
+          # 0000 1100
+          code: [9070, -4050, 520, -500, 520, -500, 520, -500, 520, -500, 1000, -1080, 1000, -1080,
+                 520, -500, 520, -500, 520]
 
 # Status-LED: RGB mit gemeinsamer Kathode. Rot über 220 Ω an GPIO2,
 # Grün über 68 Ω an GPIO18, Blau über 68 Ω an GPIO17.

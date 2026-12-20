@@ -15,13 +15,13 @@
   "farbe": "grün"
  },
  "04": {
-  "pfad": 28.5,
-  "schnitt": 40,
+  "pfad": 52.6,
+  "schnitt": 65,
   "farbe": "weiß"
  },
  "05": {
-  "pfad": 5.7,
-  "schnitt": 20,
+  "pfad": 16.1,
+  "schnitt": 30,
   "farbe": "schwarz"
  },
  "13": {
@@ -49,6 +49,11 @@
   "schnitt": 25,
   "farbe": "grün"
  },
+ "19": {
+  "pfad": 20.5,
+  "schnitt": 35,
+  "farbe": "rot"
+ },
  "07": {
   "pfad": 5.7,
   "schnitt": 20,
@@ -75,8 +80,8 @@
   "farbe": "rot"
  },
  "12": {
-  "pfad": 13.7,
-  "schnitt": 25,
+  "pfad": 7.2,
+  "schnitt": 20,
   "farbe": "schwarz"
  },
  "06": {

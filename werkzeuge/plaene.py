@@ -11,8 +11,13 @@ P = 2.54
 X = lambda h: 54.13 - (h - 1) * P
 Y = lambda c: 3.49 + (c - 1) * P
 
-ESP_A = {1: '5V', 2: 'CMD', 3: 'SD3', 4: 'SD2', 5: 'G13', 6: 'GND', 7: 'G12', 8: 'G14', 9: 'G27', 10: 'G26',
+# Steckt der ESP mit der USB-Buchse am A-Ende, sitzt die CLK-Reihe vorn in Reihe 10 und die 5V-Reihe hinten in Reihe 1.
+# (Bis 2026-12-20 stand hier die 5V-Reihe in Reihe 10 – gespiegelt, der Prototyp lief damit nicht.)
+ESP_A = {1: 'CLK', 2: 'SD0', 3: 'SD1', 4: 'G15', 5: 'G2', 6: 'G0', 7: 'G4', 8: 'G16', 9: 'G17', 10: 'G5',
+         11: 'G18', 12: 'G19', 13: 'GND', 14: 'G21', 15: 'RX', 16: 'TX', 17: 'G22', 18: 'G23', 19: 'GND'}
+ESP_B = {1: '5V', 2: 'CMD', 3: 'SD3', 4: 'SD2', 5: 'G13', 6: 'GND', 7: 'G12', 8: 'G14', 9: 'G27', 10: 'G26',
          11: 'G25', 12: 'G33', 13: 'G32', 14: 'G35', 15: 'G34', 16: 'SVN', 17: 'SVP', 18: 'EN', 19: '3V3'}
+FREI = ("CLK", "SD0", "SD1", "G0")  # dürfen in Reihe 10 nichts tragen
 
 # Elko-Beine in Reihe 8: + an J (10), − an K (11) – so ist der Prototyp gelötet.
 ELKO_PLUS, ELKO_MINUS = 10, 11
@@ -24,26 +29,27 @@ STATUS_BEINE = {(2, 12): ("rt", "#e01818"), (3, 12): ("K", "#111111"), (4, 12): 
 LEDS = {"IR1": ((12, 12), (13, 12), (0, 1), "IR 1"), "IR2": ((15, 12), (16, 12), (0, 1), "IR 2 (20° hoch)"),
         "EckeR": ((1, 13), (1, 14), (0.7, 0.7), "Ecke rechts"), "EckeL": ((20, 13), (20, 14), (-0.7, 0.7), "Ecke links"),
         "Status": ((4, 12), (3, 12), (0, 1), "Status (RGB)")}
-BR = {"B_5V": [(1, 10), (1, 9)], "B_G13": [(5, 10), (5, 9)], "B_G32": [(13, 10), (13, 9), (14, 9)],
+BR = {"B_G2": [(5, 10), (5, 9)], "B_G21": [(14, 10), (14, 9)],
       "B_IR12": [(13, 12), (14, 12), (15, 12)], "B_IR2C": [(16, 12), (17, 12)]}
 # Gerade Drähte als (Spalte, Reihe). Zwischenpunkte führen zwischen den Stiften der Buchsenleiste (Reihe 10) hindurch.
 WEGE = {
     "01": ([(1, 5), (9.5, 10), (12, 12)], "22 Ω → IR 1 Anode"),
     "02": ([(14, 5), (16.5, 10), (18, 12)], "470 Ω → Basis"),
     "03": ([(5, 5), (3.5, 10), (2, 12)], "220 Ω → Status rot"),
-    "04": ([(19, 10), (18, 10.5), (8, 12)], "3V3 → TSOP VS"),
-    "05": ([(6, 10), (7, 12)], "GND → TSOP GND"),
-    "13": ([(8, 10), (6, 12)], "GPIO14 → TSOP OUT"),
-    "15": ([(9, 10), (7, 5)], "GPIO27 → 68 Ω blau"),
-    "16": ([(11, 10), (6, 5)], "GPIO25 → 68 Ω grün"),
+    "04": ([(19, 1), (19.5, 10), (18, 10.6), (8, 12)], "3V3 (S1) → TSOP VS"),
+    "05": ([(13, 10), (7, 12)], "GND (M10) → TSOP GND"),
+    "13": ([(8, 10), (6, 12)], "GPIO16 → TSOP OUT"),
+    "15": ([(9, 10), (7, 5)], "GPIO17 → 68 Ω blau"),
+    "16": ([(11, 10), (6, 5)], "GPIO18 → 68 Ω grün"),
     "17": ([(7, 9), (6.5, 10), (5, 12)], "68 Ω → Status blau"),
     "18": ([(6, 9), (5.5, 10), (4, 12)], "68 Ω → Status grün"),
+    "19": ([(1, 1), (0.4, 5), (1, 9)], "5V (A1) → erster 22 Ω"),
     "07": ([(1, 9), (3, 8)], "5V → zweiter 22 Ω"),
     "08": ([(3, 4), (1.5, 10), (1, 13)], "22 Ω → Ecke rechts Anode"),
     "09": ([(1, 14), (20, 13)], "Ecke re. K → Ecke li. A"),
     "10": ([(20, 14), (17, 12)], "Ecke links K → Kollektor"),
     "11": ([(3, 8), (ELKO_PLUS, 8)], "5V → Elko +"),
-    "12": ([(ELKO_MINUS, 8), (6, 10)], "Elko − → GND"),
+    "12": ([(ELKO_MINUS, 8), (13, 10)], "Elko − → GND (M10)"),
     # zuletzt, über Klebeband auf den Lötstellen in Reihe 12
     "06": ([(7, 12), (19, 12)], "TSOP GND → Emitter"),
     "14": ([(3, 12), (7, 12)], "Status-Kathode → GND"),
@@ -52,7 +58,7 @@ W = {k: ([(X(h), Y(c)) for h, c in pts], lab) for k, (pts, lab) in WEGE.items()}
 GREY = "#b8b8b8"
 FARBE = {"01": "gelb", "02": "blau", "03": "grün", "04": "weiß", "05": "schwarz", "06": "schwarz", "07": "rot",
          "08": "gelb", "09": "gelb", "10": "gelb", "11": "rot", "12": "schwarz", "13": "blau", "14": "schwarz",
-         "15": "blau", "16": "blau", "17": "grün", "18": "grün"}
+         "15": "blau", "16": "blau", "17": "grün", "18": "grün", "19": "rot"}
 HEX = {"gelb": "#f2c200", "blau": "#1f5fe0", "grün": "#14a032", "weiß": "#ffffff", "schwarz": "#111111", "rot": "#e01818"}
 NEWC = {"res": "#c8962e", "elko": "#2b4fa8", "hdr": "#222222", "led": "#e0522a", "status": "#d9b400", "tsop": "#3a3a5a",
         "bc": "#111111", "br": "#e69500", "w": "#6c5ce7"}
@@ -112,10 +118,14 @@ def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True, ax=No
     if esp_labels:
         yb = -4.0 if not bottom else 44.0
         for h, n in ESP_A.items():
-            bad = n in ("CMD", "SD3", "SD2", "G12")
+            bad = n in FREI
             ax.text(X(h), yb, n, rotation=90, ha="center", va="top" if not bottom else "bottom", fontsize=6,
                     color="#d00000" if bad else "#222", fontweight="bold", zorder=9)
         ax.text(X(19) - 2.6, yb, "ESP-Pin\n(Reihe 10)", ha="right", va="top" if not bottom else "bottom", fontsize=6, color="#444")
+        # In Reihe 1 sind nur die beiden Versorgungspins belegt.
+        for h in (1, 19):
+            ax.text(X(h), fy(Y(1)) + (-1.9 if not bottom else 1.9), ESP_B[h], ha="center", va="center", fontsize=5.5, color="white",
+                    fontweight="bold", zorder=9, bbox=dict(boxstyle="round,pad=0.12", fc="#b00000", ec="none"))
     # Widerstände
     for k, (lab, h, c1, c2) in RES.items():
         if k not in show: continue
@@ -230,7 +240,7 @@ def draw(fname, bottom, new, old, title=None, esp_labels=False, pads=True, ax=No
 
 
 R = list(RES); B = list(BR)
-WA = ["W01", "W02", "W03", "W04", "W05", "W13", "W15", "W16", "W17", "W18"]; WB = ["W07", "W08", "W09", "W10", "W11", "W12", "W06", "W14"]
+WA = ["W01", "W02", "W03", "W04", "W05", "W13", "W15", "W16", "W17", "W18"]; WB = ["W19", "W07", "W08", "W09", "W10", "W11", "W12", "W06", "W14"]
 HDR = ["HDR_A", "HDR_B"]; LED = list(LEDS)
 TOP_ALL = R + ["ELKO"] + HDR + ["TSOP", "BC"] + LED
 draw("p00_oben_gesamt", False, TOP_ALL, [], "Oberseite – Bestückung (ESP abgenommen)", esp_labels=True, pads=False)
@@ -240,7 +250,7 @@ draw("p04_tsop_bc", False, ["TSOP", "BC"], R + ["ELKO"] + HDR, "Schritt 4: TSOP4
 draw("p05_leds", False, LED, R + ["ELKO"] + HDR + ["TSOP", "BC"], "Schritt 5: LEDs (Oberseite)")
 draw("p06_bruecken", True, B, TOP_ALL, "Schritt 6: Lötbrücken (Unterseite)", esp_labels=True)
 draw("p07_draehte_a", True, WA, TOP_ALL + B, "Schritt 7: Drähte 01–05, 13 und 15–18 (Unterseite)", esp_labels=True)
-draw("p08_draehte_b", True, WB, TOP_ALL + B + WA, "Schritt 8: Drähte 07–12, zuletzt 06 und 14 (Unterseite)", esp_labels=True)
+draw("p08_draehte_b", True, WB, TOP_ALL + B + WA, "Schritt 8: Drähte 19 und 07–12, zuletzt 06 und 14 (Unterseite)", esp_labels=True)
 draw("p09_unten_gesamt", True, B + WA + WB, TOP_ALL, "Unterseite – fertig", esp_labels=True, pads=False)
 print("ok")
 
@@ -300,13 +310,13 @@ def steckplan():
     led_detail(fig.add_axes([0.03, 0.04, 0.24, 0.255]))
     reihe = [k[1:] for k in WA + WB]
     zeile = lambda k: [k, f"{loch(WEGE[k][0][0])} → {loch(WEGE[k][0][-1])}", FARBE[k], f"{lens[k]['schnitt']} mm", WEGE[k][1]]
-    br = {"B_5V": "5V", "B_G13": "GPIO13", "B_G32": "GPIO32", "B_IR12": "IR 1 → IR 2", "B_IR2C": "IR 2 → Kollektor"}
-    for x, w, t, ks in ((0.275, 0.262, "Drähte, in Lötreihenfolge", reihe[:9]), (0.55, 0.262, "", reihe[9:])):
+    br = {"B_G2": "GPIO2", "B_G21": "GPIO21", "B_IR12": "IR 1 → IR 2", "B_IR2C": "IR 2 → Kollektor"}
+    for x, w, t, ks in ((0.275, 0.262, "Drähte, in Lötreihenfolge", reihe[:10]), (0.55, 0.262, "", reihe[10:])):
         tabelle(fig.add_axes([x, 0.04, w, 0.255]), t, ["Nr.", "von → nach", "Farbe", "Länge", "Zweck"], [zeile(k) for k in ks],
                 [1.2, 3.1, 3.7, 2.2, 7.2])
     tabelle(fig.add_axes([0.83, 0.04, 0.16, 0.255]), "Blanke Brücken", ["Löcher", "verbindet"],
             [[" – ".join(loch(q) for q in BR[k]), br[k]] for k in BR], [5.4, 5.0])
-    fig.text(0.03, 0.018, "B10 (CMD), C10, D10 und G10 bleiben frei.  Vor Draht 06 und 14: Kaptonband über D12–F12 und H12–R12.  68 Ω in F9–F5 und G9–G5.  "
+    fig.text(0.03, 0.018, "A10 (CLK), B10, C10 und F10 (GPIO0) bleiben frei.  Vor Draht 06 und 14: Kaptonband über D12–F12 und H12–R12.  68 Ω in F9–F5 und G9–G5.  "
              "Transistor: E S12, B R12, C Q12 – BC337 mit der flachen Seite nach vorn, 2N2222A (E-B-C) nach hinten.",
              fontsize=7, color="#222")
     fig.savefig(os.path.join(OUT, "p10_steckplan.png"), facecolor="white")

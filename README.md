@@ -29,10 +29,10 @@ Fernbedienungen und ein zweiteiliges 3D-Druck-Gehäuse. Gesteuert wird er über 
 | | |
 |---|---|
 | Platine | Lochraster 60 × 40 mm (14 × 20 Löcher), ESP32-DevKitC 38 Pin in Buchsenleisten |
-| Senden | 4× TSAL6200 in zwei Strängen à 2 LEDs, je ≈ 80 mA, geschaltet über BC337 an **GPIO32** |
+| Senden | 4× TSAL6200 in zwei Strängen à 2 LEDs, je ≈ 80 mA, geschaltet über BC337 an **GPIO21** |
 | Abdeckung | geradeaus, 20° nach oben, zwei Eck-LEDs 45° schräg – zusammen ≈ 125° waagerecht plus Decke |
-| Empfangen | TSOP4838 an 3,3 V, Ausgang an **GPIO14** |
-| Status | RGB-LED mit gemeinsamer Kathode: rot **GPIO13**, grün **GPIO25**, blau **GPIO27** |
+| Empfangen | TSOP4838 an 3,3 V, Ausgang an **GPIO16** |
+| Status | RGB-LED mit gemeinsamer Kathode: rot **GPIO2**, grün **GPIO18**, blau **GPIO17** |
 | Versorgung | über die USB-C-Buchse des ESP, Netzteil ≥ 1 A (Spitze ≈ 0,45 A) |
 | Gehäuse | Wanne + Haube, 65,8 × 51 × 26,5 mm, mit einer Schraube M3×16 von unten verschraubt, ohne Stützmaterial druckbar |
 
@@ -61,12 +61,12 @@ Fernbedienungen und ein zweiteiliges 3D-Druck-Gehäuse. Gesteuert wird er über 
 5V ─┬─ 22 Ω ── IR1 ─► IR2 ──┐
     ├─ 22 Ω ── Ecke R ─► Ecke L ──┤
     └─ Elko 100 µF ─ GND          C
-GPIO32 ── 470 Ω ─────────── B  BC337
+GPIO21 ── 470 Ω ─────────── B  BC337
                                   E ── GND
-3V3 ── TSOP4838 VS · GND ── GND · OUT ── GPIO14
-GPIO13 ── 220 Ω ── Status rot   ─┐
-GPIO25 ──  68 Ω ── Status grün  ─┼─ gemeinsame Kathode ── GND
-GPIO27 ──  68 Ω ── Status blau  ─┘
+3V3 ── TSOP4838 VS · GND ── GND · OUT ── GPIO16
+GPIO2 ── 220 Ω ── Status rot   ─┐
+GPIO18 ──  68 Ω ── Status grün  ─┼─ gemeinsame Kathode ── GND
+GPIO17 ──  68 Ω ── Status blau  ─┘
 ```
 
 GPIO12, SD2, SD3 und CMD bleiben frei – GPIO12 ist ein Strapping-Pin, die anderen gehören zum Flash. Eine Lötbrücke dort

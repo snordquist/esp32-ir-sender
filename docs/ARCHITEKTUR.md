@@ -15,7 +15,7 @@ Begriffe: [Glossar](GLOSSAR.md) · Bau: [Lötanleitung](../anleitung/ANLEITUNG.m
 | [E3](#e3-vier-ir-leds-in-zwei-strängen-an-5-v-über-einen-transistor) | Vier IR-LEDs in zwei Strängen an 5 V über einen Transistor | gilt |
 | [E4](#e4-abstrahlrichtungen-geradeaus-20-nach-oben-zwei-ecken-45) | Abstrahlrichtungen: geradeaus, 20° nach oben, zwei Ecken 45° | gilt |
 | [E5](#e5-empfänger-tsop4838-an-33-v) | Empfänger TSOP4838 an 3,3 V | gilt |
-| [E6](#e6-pinwahl-gpio32--gpio14--gpio13) | Pinwahl GPIO32 / GPIO14 / GPIO13 | gilt |
+| [E6](#e6-pinwahl-gpio21--gpio16--gpio2) | Pinwahl GPIO21 / GPIO16 / GPIO2 | gilt |
 | [E7](#e7-elko-als-puffer-für-die-strompulse) | Elko als Puffer für die Strompulse | gilt |
 | [E8](#e8-gehäuse-aus-wanne-und-haube-mit-einer-m3-schraube) | Gehäuse aus Wanne und Haube, mit einer M3-Schraube | gilt, Testdruck sitzt gut |
 | [E9](#e9-silikonlitze-30-awg-mit-farbcode-statt-dupont-adern) | Silikonlitze 30 AWG mit Farbcode statt Dupont-Adern | gilt |
@@ -41,7 +41,7 @@ erst, wenn der Prototyp funktioniert.
 **Folgen:**
 - Das Gehäuse ist um diese Bauhöhe herum konstruiert: zwischen ESP und Haube sind 1,4 mm Luft. Ein Board mit anderen
   Maßen (Länge über 48,4 mm, Reihenabstand ungleich 22,86 mm) passt nicht ([Einkaufsliste](EINKAUFSLISTE.md)).
-- Die ganze Masse der Platte hängt an einem einzigen ESP-Stift, F10. Das reicht: Es fließen höchstens etwa 200 mA.
+- Die ganze Masse der Platte hängt an einem einzigen ESP-Stift, M10. Das reicht: Es fließen höchstens etwa 200 mA.
 
 **Verworfen:**
 - Nacktes ESP32-Modul auf eigener Platine: Dann bräuchte es Regler, USB-Wandler und Programmierung selbst.
@@ -119,31 +119,36 @@ invertiert und hat einen Pullup.
 - Codes mit 36 oder 40 kHz werden schwächer empfangen, meist aber trotzdem gelesen.
 - Die Kuppel sitzt hinter einem Fenster in der Haube.
 
-## E6: Pinwahl GPIO32 / GPIO14 / GPIO13
+## E6: Pinwahl GPIO21 / GPIO16 / GPIO2
 
 **Kontext:**
 - Auf dem DevKit sind einige Pins belegt oder heikel.
 - GPIO6–11 (SD0–SD3, CLK, CMD) gehören zum Flash.
-- **CMD liegt direkt neben 5V.** Manche Boards drucken dort fälschlich „GND“ oder „CND“ auf. Ein früherer Stand dieses
-  Plans hat B10 deshalb als Masse benutzt.
-- GPIO12 ist ein Strapping-Pin: Liegt er beim Start auf High, bootet der ESP nicht.
+- GPIO0 ist ein Strapping-Pin: Liegt er beim Start auf Masse, startet der ESP im Download-Modus statt die Firmware zu laden.
+- **Welche Pinreihe vorn steckt, legt das Gehäuse fest.** Die USB-Buchse sitzt am A-Ende der Platte. Damit steckt die
+  CLK-Reihe des ESP (CLK, SD0, SD1, 15, 2, 0, 4, 16, 17, 5, 18, 19, GND, 21 …) vorn in Reihe 10 und die 5V-Reihe
+  (5V, CMD, SD3, SD2, 13, GND, 12, 14, 27 …) hinten in Reihe 1.
+- **Der Plan bis 20.12.2026 hatte die beiden Reihen vertauscht.** Er rechnete in Reihe 10 mit 5V, GPIO13, GND, GPIO14,
+  GPIO27, GPIO25, GPIO32 und 3V3. Tatsächlich lagen dort CLK am 5V-Netz und GPIO0 an Masse: Der Flash antwortete nicht,
+  und der ESP startete im Download-Modus (`boot:0x3`, „waiting for download“). Allein am USB-Kabel lief er einwandfrei.
+  Gefunden über das Boot-Log und die Beschriftung auf der Unterseite des ESP.
 
 **Entscheidung:**
-- **GPIO32** Sender (Basis BC337)
-- **GPIO14** Empfänger
-- **GPIO13, GPIO25, GPIO27** Status-LED rot, grün, blau (RGB, gemeinsame Kathode, seit 19.12.2026)
-- GPIO12, SD2, SD3 und CMD bekommen **keine Brücke, keinen Draht und kein Zinn in der Nähe**.
-- Masse kommt nur von **F10**, dem GND-Stift zwischen GPIO13 und GPIO12.
+- **GPIO21** (N10) Sender, Basis des BC337
+- **GPIO16** (H10) Empfänger
+- **GPIO2, GPIO18, GPIO17** (E10, K10, I10) Status-LED rot, grün, blau (RGB, gemeinsame Kathode)
+- **Masse von M10**, 5V per Draht von **A1**, 3,3 V per Draht von **S1**
+- A10, B10, C10 (CLK, SD0, SD1) und F10 (GPIO0) bekommen **keine Brücke, keinen Draht und kein Zinn in der Nähe**.
 
-**Gründe:** Die Pins liegen in der vorderen Leiste nahe an ihren Bauteilen, sind keine Strapping-Pins und können
-alle per RMT senden oder empfangen.
-GPIO25 und GPIO27 sind die freien Ausgänge, die der Status-LED am nächsten liegen; GPIO26 bleibt für den LED-Ring frei.
+**Gründe:** Die Signalpins sind die, die in der vorderen Leiste an den Löchern des alten Plans liegen. So blieben beim
+Umbau des Prototyps vier von acht Anschlüssen unverändert, umgelötet wurden nur 5V, 3,3 V, Masse und der Sendepin.
+Alle fünf können per RMT senden oder empfangen bzw. per LEDC dimmen. GPIO16 und GPIO17 sind beim WROOM-32 frei (kein PSRAM).
+GPIO2 ist ein Strapping-Pin, der beim Start nicht hochgezogen sein darf; die LED mit 220 Ω nach Masse zieht ihn eher herunter.
 Grün und Blau brauchen an 3,3 V rund 3 V, deshalb nur 68 Ω: Bei 3,0 V fließen etwa 4 mA, selbst bei 2,6 V höchstens 10 mA.
 Die zwei 68 Ω liegen in F9–F5 und G9–G5, weil dort nach dem Einlöten von Leisten, Elko und Transistor noch Platz war.
-Die Drähte 01 und 12 bleiben dafür unverändert; geprüft sind Netzliste, Abstand zu fremden Lötaugen (≥ 1,2 mm) und dass
-sich nirgends drei Drähte übereinander stapeln.
 
-**Folgen:** In den Lochplänen sind die verbotenen Löcher B10, C10, D10 und G10 rot markiert.
+**Folgen:** In den Lochplänen sind die verbotenen Löcher A10, B10, C10 und F10 rot markiert. Die Anleitung verlangt beim
+Einstecken eine Gegenprobe an der Beschriftung (5V in A1, CLK in A10), und die Netzliste rechnet mit beiden Pinreihen.
 
 ## E7: Elko als Puffer für die Strompulse
 

@@ -127,7 +127,7 @@ story += [P("IR-Sender mit ESP32 – Lötanleitung", "h0"),
               "In jedem Schritt ist <b>Neues farbig</b>, schon Verbautes grau. <font color='#e00000'><b>Rote Kreise</b></font> "
               "sind die Lötstellen dieses Schritts.",
               "Am Rand der Pläne steht unter jeder Spalte, welcher ESP-Pin dort in Reihe 10 steckt. "
-              "<font color='#d00000'><b>CMD, SD3, SD2 und G12</b></font> (Spalte B, C, D, G) sind tabu: keine Brücke, kein Draht, kein Zinn daneben.",
+              "<font color='#d00000'><b>CLK, SD0, SD1 und G0</b></font> (A10, B10, C10, F10) sind tabu: keine Brücke, kein Draht, kein Zinn daneben. In Reihe 1 steckt die andere Pinreihe des ESP; dort sind nur <b>A1 (5V)</b> und <b>S1 (3V3)</b> belegt.",
           ]),
           PageBreak()]
 
@@ -176,13 +176,13 @@ story += [P("Teile und Werkzeug", "h1"),
 
 # ---------- Draht, Farben, Höhen ----------
 FARBEN = [["Farbe", "Bedeutung", "Drähte"],
-          ["<font color='#e01818'><b>rot</b></font>", "5 V", "07, 11"],
+          ["<font color='#e01818'><b>rot</b></font>", "5 V", "07, 11, 19"],
           ["<b>schwarz</b>", "Masse (GND)", "05, 06, 12, 14"],
           ["<b>weiß</b>", "3,3 V", "04"],
-          ["<font color='#1f5fe0'><b>blau</b></font>", "Signale vom/zum ESP (GPIO32-Basis, GPIO14, GPIO25, GPIO27)", "02, 13, 15, 16"],
+          ["<font color='#1f5fe0'><b>blau</b></font>", "Signale vom/zum ESP (Basis, GPIO16, GPIO18, GPIO17)", "02, 13, 15, 16"],
           ["<font color='#14a032'><b>grün</b></font>", "Status-LED (Widerstand → Bein)", "03, 17, 18"],
           ["<font color='#c09a00'><b>gelb</b></font>", "Strom durch die IR-LEDs", "01, 08, 09, 10"],
-          ["blank (Beinreste)", "kurze Brücken über benachbarte Löcher", "5 Brücken"]]
+          ["blank (Beinreste)", "kurze Brücken über benachbarte Löcher", "4 Brücken"]]
 story += [P("Draht, Farben und Höhen", "h1"),
           P("Womit wird verbunden?", "h2"),
           bullets(["<b>Bauteilbeine</b> stecken in den Löchern und werden direkt gelötet.",
@@ -258,7 +258,7 @@ story += [P("Schritt 2 – Widerstände und Elko", "h1"),
                  "um 90° biegen, durchstecken, bis der Körper flach nach hinten auf der Platte liegt.",
                  "Löten, Beine unten auf <b>1 mm</b> kürzen, <b>Reste aufheben</b> (gerade Stücke ≥ 8 mm sind Brücken für Schritt 6)."]),
           P("<b>Die zwei 68 Ω kamen mit der bunten Status-LED dazu.</b> Sind die Buchsenleisten schon eingelötet, lassen sie sich "
-            "nachträglich setzen, F9–F5 und G9–G5 sind frei. Unten liegt G9 direkt neben dem Leistenstift G10 (GPIO12): "
+            "nachträglich setzen, F9–F5 und G9–G5 sind frei. Unten liegt F9 direkt neben dem Leistenstift F10 (GPIO0): "
             "wenig Zinn, kein Kontakt zum Stift.", "warn"),
           PageBreak()]
 
@@ -273,13 +273,14 @@ story += [P("Schritt 3 – Buchsenleisten", "h1"),
                  "Die Leiste <b>bis zum Anschlag</b> einstecken: Der Kunststoff liegt plan auf der Platte, die Stifte ragen unten ca. 1,5 mm heraus. "
                  "<b>Nicht kürzen.</b>",
                  "Den ESP in <b>beide</b> Leisten stecken, USB-Buchse nach rechts, und das Ganze in die Platte setzen. "
+                 "<b>Gegenprobe an der Beschriftung des ESP:</b> Der Pin <b>5V</b> steckt hinten in <b>A1</b>, der Pin <b>CLK</b> vorn in <b>A10</b>. "
                  "Der ESP ist die Lehre für den Abstand der Leisten.",
                  "Erst je <b>einen Stift an beiden Enden</b> jeder Leiste anlöten. Prüfen, ob beide Leisten gerade und plan aufliegen.",
                  "Dann die übrigen 17 Stifte je Leiste löten.",
                  "<b>ESP wieder abziehen.</b> Bis Schritt 10 bleibt er draußen."]),
-          P("Kritisch: B10, C10, D10 und G10 (CMD, SD3, SD2, GPIO12). Dort darf kein Zinn zum Nachbarloch laufen, sonst startet "
-            "der ESP nicht. <b>B10 neben 5V ist keine Masse</b>, auch wenn auf manchen Boards dort „GND“ oder „CND“ steht: "
-            "Es ist CMD, eine Leitung zum Flash. Masse ist F10.", "warn"),
+          P("Kritisch: A10, B10, C10 (CLK, SD0, SD1 – Leitungen zum Flash) und F10 (GPIO0). Dort darf kein Zinn zum Nachbarloch "
+            "laufen, sonst startet der ESP nicht. Dasselbe gilt in Reihe 1 für B1, C1 und D1 (CMD, SD3, SD2). <b>B1 neben 5V ist keine "
+            "Masse</b>, auch wenn auf manchen Boards dort „GND“ oder „CND“ steht. Masse liegt in Reihe 10 an <b>M10</b> und S10.", "warn"),
           PageBreak()]
 
 # ---------- Schritt 4 ----------
@@ -344,9 +345,8 @@ story += [P("Schritt 5 – LEDs, ausgerichtet in der Wanne", "h1"),
 story += [P("Schritt 6 – Lötbrücken auf der Unterseite", "h1"),
           img("p06_bruecken", width=150 * mm),
           table([["Brücke", "Löcher", "verbindet", BOX],
-                 ["5V", "A10 – A9", "5V-Pin → 22 Ω Strang 1", BOX],
-                 ["GPIO13", "E10 – E9", "GPIO13 → 220 Ω", BOX],
-                 ["GPIO32", "M10 – M9 – N9", "GPIO32 → 470 Ω", BOX],
+                 ["GPIO2", "E10 – E9", "GPIO2 → 220 Ω", BOX],
+                 ["GPIO21", "N10 – N9", "GPIO21 → 470 Ω", BOX],
                  ["IR 1 → IR 2", "M12 – N12 – O12", "Kathode IR 1 → Anode IR 2", BOX],
                  ["IR 2 → C", "P12 – Q12", "Kathode IR 2 → Kollektor", BOX]],
                 [26 * mm, 64 * mm, 58 * mm, 12 * mm]),
@@ -354,26 +354,28 @@ story += [P("Schritt 6 – Lötbrücken auf der Unterseite", "h1"),
           steps(["Ein abgeschnittenes Widerstandsbein gerade ziehen, flach über die Lötaugen legen und an <b>jedem</b> Auge anlöten.",
                  "Bei zwei benachbarten Löchern genügt es, die beiden Beinreste zueinander zu biegen und zu verlöten.",
                  "Wo schon ein Bauteilbein steckt, die Brücke an dessen Lötstelle anlegen und kurz nachwärmen (Flussmittel hilft).",
-                 "<b>GPIO32</b> knickt um die Ecke: M10 → M9 → N9. Kein Zinn an <b>N10</b> – dort steckt GPIO35."]),
+                 "<b>A10 bekommt keine Brücke</b>, obwohl A9 direkt daneben liegt: A10 ist CLK. Die 5 V kommen in Schritt 8 per Draht 19 von A1.",
+                 "Kein Zinn von N10 hinüber nach <b>M10</b> – dort liegt Masse."]),
           PageBreak()]
 
 # ---------- Schritt 7 + 8 ----------
 WA = [["01", "A5", "L12", "22 Ω Strang 1 → Anode IR 1"],
       ["02", "N5", "R12", "470 Ω → Basis"],
       ["03", "E5", "B12", "220 Ω → Status rot"],
-      ["04", "S10", "H12", "3V3-Pin → TSOP VS"],
-      ["05", "F10", "G12", "GND-Pin → TSOP GND"],
-      ["13", "H10", "F12", "GPIO14 → TSOP OUT"],
-      ["15", "I10", "G5", "GPIO27 → 68 Ω blau"],
-      ["16", "K10", "F5", "GPIO25 → 68 Ω grün"],
+      ["04", "S1", "H12", "3V3-Pin → TSOP VS"],
+      ["05", "M10", "G12", "GND-Pin → TSOP GND"],
+      ["13", "H10", "F12", "GPIO16 → TSOP OUT"],
+      ["15", "I10", "G5", "GPIO17 → 68 Ω blau"],
+      ["16", "K10", "F5", "GPIO18 → 68 Ω grün"],
       ["17", "G9", "E12", "68 Ω → Status blau"],
       ["18", "F9", "D12", "68 Ω → Status grün"]]
-WB = [["07", "A9", "C8", "5V → 22 Ω Strang 2"],
+WB = [["19", "A1", "A9", "5V-Pin → 22 Ω Strang 1"],
+      ["07", "A9", "C8", "5V → 22 Ω Strang 2"],
       ["08", "C4", "A13", "22 Ω Strang 2 → Anode Ecke rechts"],
       ["09", "A14", "T13", "Kathode Ecke rechts → Anode Ecke links"],
       ["10", "T14", "Q12", "Kathode Ecke links → Kollektor"],
       ["11", "C8", "J8", "5V → Elko +"],
-      ["12", "K8", "F10", "Elko − → GND-Pin"],
+      ["12", "K8", "M10", "Elko − → GND-Pin"],
       ["06", "G12", "S12", "TSOP GND → Emitter, über das Band"],
       ["14", "C12", "G12", "Kathode Status → TSOP GND, über das Band"]]
 hdr = ["Nr.", "von", "nach", "Zweck", "Farbe", "Länge", BOX]
@@ -395,7 +397,7 @@ story += [P("Schritt 7 – Drähte: Signale und Masse", "h1"),
                  "Ein Ende löten, den Draht <b>gerade</b> zum Ziel legen, dort kürzen und das zweite Ende löten. Er soll straff "
                  "anliegen, aber <b>nicht ziehen</b> – dauernder Zug löst das Lötauge.",
                  "In Reihe 10 stehen die Leistenstifte heraus. Dort <b>zwischen zwei Stiften</b> durchführen: 01 zwischen I und J, "
-                 "02 zwischen P und Q, 03 zwischen C und D, 17 zwischen F und G, 18 zwischen E und F. 04 läuft an R10 vorn vorbei. Die Stifte halten den Draht in der Spur.",
+                 "02 zwischen P und Q, 03 zwischen C und D, 17 zwischen F und G, 18 zwischen E und F. 04 kommt von S1, läuft außen an S10 vorbei (zwischen S und T) und dann vor R10 entlang. Die Stifte halten den Draht in der Spur.",
                  "Kreuzungen sind erlaubt, die Drähte sind isoliert. Höchstens zwei übereinander.",
                  "Nach jedem Draht im Plan abhaken."]),
           PageBreak(),
@@ -403,7 +405,8 @@ story += [P("Schritt 7 – Drähte: Signale und Masse", "h1"),
           img("p08_draehte_b", width=150 * mm),
           table([hdr] + wrows(WB), WW),
           Spacer(1, 2 * mm),
-          steps(["Drähte <b>07–12</b> wie in Schritt 7 löten. <b>08</b> in Reihe 10 zwischen den Stiften A und B durchführen.",
+          steps(["Drähte <b>19 und 07–12</b> wie in Schritt 7 löten. <b>19</b> am Plattenrand neben Spalte A entlangführen, nicht über die "
+                 "Lötstelle A5. <b>08</b> in Reihe 10 zwischen den Stiften A und B durchführen.",
                  "Alle Beine in Reihe 12 auf 1 mm kürzen. Jetzt einen schmalen Streifen <b>Kaptonband</b> über die Lötstellen D12–F12 und "
                  "einen über H12–R12 kleben. <b>C12, G12 und S12 bleiben frei.</b>",
                  "<b>Zuletzt 06 und 14</b> gerade über das Band legen und löten. Das Band verhindert, dass sich ein Beinstumpf durch die "
@@ -417,28 +420,29 @@ story += [P("Schritt 9 – Prüfen, bevor der ESP draufkommt", "h1"),
           two_img("d5_unterseite_schraeg", "p09_unten_gesamt", h=62 * mm),
           P("Sichtprüfung", "h2"),
           bullets(["Platte gegen das Licht halten, mit Lupe oder Handy-Zoom jede Lötstelle ansehen: glänzend, kegelförmig, kein Zinn zum Nachbarloch.",
-                   "Besonders B10, C10, D10 und G10 (CMD, SD3, SD2, GPIO12).",
+                   "Besonders A10, B10, C10 und F10 (CLK, SD0, SD1, GPIO0).",
                    "Beinreste ≤ 1 mm, Drähte flach."]),
           P("Durchgangsprüfung mit dem Multimeter", "h2"),
           table([["Netz", "Diese Löcher müssen untereinander Durchgang haben", BOX],
-                 ["5V", "A10 · A9 · C8 · Elko + J8", BOX],
-                 ["GND", "F10 · Elko − K8 · TSOP GND G12 · Emitter S12 · Status K C12", BOX],
-                 ["3V3", "S10 · TSOP VS H12", BOX],
-                 ["GPIO14", "H10 · TSOP OUT F12", BOX],
-                 ["GPIO32", "M10 · M9 · N9", BOX],
+                 ["5V", "A1 · A9 · C8 · Elko + J8", BOX],
+                 ["GND", "M10 · Elko − K8 · TSOP GND G12 · Emitter S12 · Status K C12", BOX],
+                 ["3V3", "S1 · TSOP VS H12", BOX],
+                 ["GPIO16", "H10 · TSOP OUT F12", BOX],
+                 ["GPIO21", "N10 · N9", BOX],
                  ["Basis", "N5 · Basis R12", BOX],
-                 ["GPIO13", "E10 · E9", BOX],
+                 ["GPIO2", "E10 · E9", BOX],
                  ["Status rot", "E5 · B12", BOX],
-                 ["GPIO25 / grün", "K10 · F5 │ F9 · D12", BOX],
-                 ["GPIO27 / blau", "I10 · G5 │ G9 · E12", BOX],
+                 ["GPIO18 / grün", "K10 · F5 │ F9 · D12", BOX],
+                 ["GPIO17 / blau", "I10 · G5 │ G9 · E12", BOX],
                  ["IR-Strang 1", "A5 · L12 │ M12 · O12 │ P12 · Kollektor Q12", BOX],
                  ["IR-Strang 2", "C4 · A13 │ A14 · T13 │ T14 · Kollektor Q12", BOX]],
                 [24 * mm, 124 * mm, 12 * mm]),
           Spacer(1, 2 * mm),
           table([["Darf KEINEN Durchgang haben", BOX],
-                 ["5V A10 ↔ GND F10", BOX], ["3V3 S10 ↔ GND F10", BOX], ["5V A10 ↔ 3V3 S10", BOX],
+                 ["5V A1 ↔ GND M10", BOX], ["3V3 S1 ↔ GND M10", BOX], ["5V A1 ↔ 3V3 S1", BOX],
+                 ["A10 ↔ A9 (CLK darf nicht am 5V-Netz hängen)", BOX], ["F10 ↔ GND M10 (GPIO0 muss frei sein)", BOX],
                  ["Kollektor Q12 ↔ Emitter S12", BOX],
-                 ["B10, C10, D10, G10 ↔ jedes Nachbarloch und GND F10", BOX]], [148 * mm, 12 * mm]),
+                 ["A10, B10, C10, F10 ↔ jedes Nachbarloch und GND M10", BOX]], [148 * mm, 12 * mm]),
           P("„│“ trennt Abschnitte, die über eine LED laufen – zwischen ihnen piept der Prüfer nicht.", "s"),
           PageBreak()]
 
@@ -446,7 +450,7 @@ story += [P("Schritt 9 – Prüfen, bevor der ESP draufkommt", "h1"),
 story += [P("Schritt 10 – Erster Start", "h1"),
           steps(["ESP in die Buchsenleisten stecken, <b>USB-Buchse rechts</b> am USB-Ende der Platte.",
                  "USB-Kabel an den <b>Rechner</b>. Nach 10 s mit dem Finger fühlen: Wird ein Bauteil warm, sofort abziehen.",
-                 "ESPHome per USB flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED rot GPIO13, grün GPIO25, blau GPIO27). "
+                 "ESPHome per USB flashen (TX GPIO21, RX GPIO16 invertiert mit Pullup, Status-LED rot GPIO2, grün GPIO18, blau GPIO17). "
                  "Der erste Flash geht nur über USB, alle weiteren drahtlos.",
                  "Erst danach an ein Netzteil mit mindestens 1 A umstecken.",
                  "Status-LED in HA nacheinander rot, grün und blau schalten – jede Farbe muss leuchten. Leuchtet eine falsche Farbe, in der ESPHome-Konfiguration die Pins tauschen statt umzulöten.",
@@ -473,8 +477,9 @@ story += [P("Schritt 10 – Erster Start", "h1"),
             "die Helligkeit je Farbe lässt sich in HA über <i>rgb_color</i> ausgleichen.", "s"),
           Spacer(1, 4 * mm),
           table([["Fehlerbild", "Wahrscheinliche Ursache"],
-                 ["ESP startet nicht / Bootschleife", "Zinn an B10, C10, D10 oder G10 (Flash, GPIO12) oder 5V–GND-Schluss"],
-                 ["Keine IR-LED leuchtet", "BC337 verdreht, Draht 02 oder Brücke GPIO32"],
+                 ["ESP startet nicht / Bootschleife", "Zinn an A10, B10, C10 (Flash) oder 5V–GND-Schluss"],
+                 ["Flashen bricht ab, Log zeigt „waiting for download“", "F10 (GPIO0) hat Kontakt zu Masse, oder A10 (CLK) hängt am 5V-Netz"],
+                 ["Keine IR-LED leuchtet", "BC337 verdreht, Draht 02 oder Brücke GPIO21"],
                  ["Nur IR 1 + IR 2 oder nur die Eck-LEDs", "Drähte 07–10 bzw. 01 / Brücken des anderen Strangs"],
                  ["Ein Strang dunkel, obwohl seine Drähte und Brücken Durchgang haben", "eine LED dieses Strangs verpolt (langes Bein = Anode)"],
                  ["Empfänger liefert nichts", "TSOP verdreht (Kuppel nach vorn, OUT links), Draht 13 oder 04"],

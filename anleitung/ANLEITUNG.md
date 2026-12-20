@@ -17,7 +17,7 @@ Als PDF zum Ausdrucken: [ir_sender_loetanleitung.pdf](ir_sender_loetanleitung.pd
 - **Oberseite** = Bauteilseite. **Unterseite** = Lötseite, hier liegen Brücken und Drähte.
 - Die Platte **immer über die lange Kante drehen**. Dann bleibt das USB-Ende rechts, nur vorn und hinten tauschen. Genau so sind die Pläne der Unterseite gezeichnet.
 - In jedem Schritt ist **Neues farbig**, schon Verbautes grau. **Rote Kreise** sind die Lötstellen dieses Schritts.
-- Am Rand der Pläne steht unter jeder Spalte, welcher ESP-Pin dort in Reihe 10 steckt. **CMD, SD3, SD2 und G12** (Spalte B, C, D, G) sind tabu: keine Brücke, kein Draht, kein Zinn daneben.
+- Am Rand der Pläne steht unter jeder Spalte, welcher ESP-Pin dort in Reihe 10 steckt. **CLK, SD0, SD1 und G0** (A10, B10, C10, F10) sind tabu: keine Brücke, kein Draht, kein Zinn daneben. In Reihe 1 steckt die andere Pinreihe des ESP; dort sind nur **A1 (5V)** und **S1 (3V3)** belegt.
 
 ---
 
@@ -112,13 +112,13 @@ Beim Löten lüften – der Rauch kommt vom Flussmittel und reizt die Atemwege. 
 
 | Farbe | Bedeutung | Drähte |
 |---|---|---|
-| **rot** | 5 V | 07, 11 |
+| **rot** | 5 V | 07, 11, 19 |
 | **schwarz** | Masse (GND) | 05, 06, 12, 14 |
 | **weiß** | 3,3 V | 04 |
-| **blau** | Signale vom/zum ESP (GPIO32-Basis, GPIO14, GPIO25, GPIO27) | 02, 13, 15, 16 |
+| **blau** | Signale vom/zum ESP (Basis, GPIO16, GPIO18, GPIO17) | 02, 13, 15, 16 |
 | **grün** | Status-LED (Widerstand → Bein) | 03, 17, 18 |
 | **gelb** | Strom durch die IR-LEDs | 01, 08, 09, 10 |
-| blank (Beinreste) | kurze Brücken über benachbarte Löcher | 5 Brücken |
+| blank (Beinreste) | kurze Brücken über benachbarte Löcher | 4 Brücken |
 
 ### Höhenregel für die Unterseite
 
@@ -180,7 +180,7 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 3. Elko: Der **Streifen** auf dem Elko markiert **Minus** → Spalte K. Beide Beine ca. **1 mm hinter dem Gehäuse** um 90° biegen, durchstecken, bis der Körper flach nach hinten auf der Platte liegt.
 4. Löten, Beine unten auf **1 mm** kürzen, **Reste aufheben** (gerade Stücke ≥ 8 mm sind Brücken für Schritt 6).
 
-> ⚠️ **Die zwei 68 Ω kamen mit der bunten Status-LED dazu.** Sind die Buchsenleisten schon eingelötet, lassen sie sich nachträglich setzen, F9–F5 und G9–G5 sind frei. Unten liegt G9 direkt neben dem Leistenstift G10 (GPIO12): wenig Zinn, kein Kontakt zum Stift.
+> ⚠️ **Die zwei 68 Ω kamen mit der bunten Status-LED dazu.** Sind die Buchsenleisten schon eingelötet, lassen sie sich nachträglich setzen, F9–F5 und G9–G5 sind frei. Unten liegt F9 direkt neben dem Leistenstift F10 (GPIO0): wenig Zinn, kein Kontakt zum Stift.
 
 ---
 
@@ -195,12 +195,12 @@ Sie liegen flach unter dem ESP. Weil die Platte beim Löten auf dem Kopf liegt, 
 
 1. Spalte T bleibt bei beiden Leisten frei.
 2. Die Leiste **bis zum Anschlag** einstecken: Der Kunststoff liegt plan auf der Platte, die Stifte ragen unten ca. 1,5 mm heraus. **Nicht kürzen.**
-3. Den ESP in **beide** Leisten stecken, USB-Buchse nach rechts, und das Ganze in die Platte setzen. Der ESP ist die Lehre für den Abstand der Leisten.
+3. Den ESP in **beide** Leisten stecken, USB-Buchse nach rechts, und das Ganze in die Platte setzen. **Gegenprobe an der Beschriftung des ESP:** Der Pin **5V** steckt hinten in **A1**, der Pin **CLK** vorn in **A10**. Der ESP ist die Lehre für den Abstand der Leisten.
 4. Erst je **einen Stift an beiden Enden** jeder Leiste anlöten. Prüfen, ob beide Leisten gerade und plan aufliegen.
 5. Dann die übrigen 17 Stifte je Leiste löten.
 6. **ESP wieder abziehen.** Bis Schritt 10 bleibt er draußen.
 
-> ⚠️ Kritisch: B10, C10, D10 und G10 (CMD, SD3, SD2, GPIO12). Dort darf kein Zinn zum Nachbarloch laufen, sonst startet der ESP nicht. **B10 neben 5V ist keine Masse**, auch wenn auf manchen Boards dort „GND“ oder „CND“ steht: Es ist CMD, eine Leitung zum Flash. Masse ist F10.
+> ⚠️ Kritisch: A10, B10, C10 (CLK, SD0, SD1 – Leitungen zum Flash) und F10 (GPIO0). Dort darf kein Zinn zum Nachbarloch laufen, sonst startet der ESP nicht. Dasselbe gilt in Reihe 1 für B1, C1 und D1 (CMD, SD3, SD2). **B1 neben 5V ist keine Masse**, auch wenn auf manchen Boards dort „GND“ oder „CND“ steht. Masse liegt in Reihe 10 an **M10** und S10.
 
 ---
 
@@ -262,16 +262,16 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 | Brücke | Löcher | verbindet | □ |
 |---|---|---|---|
-| 5V | A10 – A9 | 5V-Pin → 22 Ω Strang 1 | □ |
-| GPIO13 | E10 – E9 | GPIO13 → 220 Ω | □ |
-| GPIO32 | M10 – M9 – N9 | GPIO32 → 470 Ω | □ |
+| GPIO2 | E10 – E9 | GPIO2 → 220 Ω | □ |
+| GPIO21 | N10 – N9 | GPIO21 → 470 Ω | □ |
 | IR 1 → IR 2 | M12 – N12 – O12 | Kathode IR 1 → Anode IR 2 | □ |
 | IR 2 → C | P12 – Q12 | Kathode IR 2 → Kollektor | □ |
 
 1. Ein abgeschnittenes Widerstandsbein gerade ziehen, flach über die Lötaugen legen und an **jedem** Auge anlöten.
 2. Bei zwei benachbarten Löchern genügt es, die beiden Beinreste zueinander zu biegen und zu verlöten.
 3. Wo schon ein Bauteilbein steckt, die Brücke an dessen Lötstelle anlegen und kurz nachwärmen (Flussmittel hilft).
-4. **GPIO32** knickt um die Ecke: M10 → M9 → N9. Kein Zinn an **N10** – dort steckt GPIO35.
+4. **A10 bekommt keine Brücke**, obwohl A9 direkt daneben liegt: A10 ist CLK. Die 5 V kommen in Schritt 8 per Draht 19 von A1.
+5. Kein Zinn von N10 hinüber nach **M10** – dort liegt Masse.
 
 ---
 
@@ -284,18 +284,18 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 | 01 | A5 | L12 | 22 Ω Strang 1 → Anode IR 1 | **gelb** | 45 mm | □ |
 | 02 | N5 | R12 | 470 Ω → Basis | **blau** | 35 mm | □ |
 | 03 | E5 | B12 | 220 Ω → Status rot | **grün** | 35 mm | □ |
-| 04 | S10 | H12 | 3V3-Pin → TSOP VS | **weiß** | 40 mm | □ |
-| 05 | F10 | G12 | GND-Pin → TSOP GND | **schwarz** | 20 mm | □ |
-| 13 | H10 | F12 | GPIO14 → TSOP OUT | **blau** | 20 mm | □ |
-| 15 | I10 | G5 | GPIO27 → 68 Ω blau | **blau** | 25 mm | □ |
-| 16 | K10 | F5 | GPIO25 → 68 Ω grün | **blau** | 30 mm | □ |
+| 04 | S1 | H12 | 3V3-Pin → TSOP VS | **weiß** | 65 mm | □ |
+| 05 | M10 | G12 | GND-Pin → TSOP GND | **schwarz** | 30 mm | □ |
+| 13 | H10 | F12 | GPIO16 → TSOP OUT | **blau** | 20 mm | □ |
+| 15 | I10 | G5 | GPIO17 → 68 Ω blau | **blau** | 25 mm | □ |
+| 16 | K10 | F5 | GPIO18 → 68 Ω grün | **blau** | 30 mm | □ |
 | 17 | G9 | E12 | 68 Ω → Status blau | **grün** | 25 mm | □ |
 | 18 | F9 | D12 | 68 Ω → Status grün | **grün** | 25 mm | □ |
 
 1. Draht nach der Tabelle zuschneiden, an beiden Enden 2 mm abisolieren, vorverzinnen.
 2. Die Löcher an den Enden sind schon belegt. Das verzinnte Ende **flach an den Beinstumpf** bzw. Leistenstift legen, mit der Pinzette halten und die vorhandene Lötstelle kurz nachwärmen, bis das Zinn den Draht umschließt.
 3. Ein Ende löten, den Draht **gerade** zum Ziel legen, dort kürzen und das zweite Ende löten. Er soll straff anliegen, aber **nicht ziehen** – dauernder Zug löst das Lötauge.
-4. In Reihe 10 stehen die Leistenstifte heraus. Dort **zwischen zwei Stiften** durchführen: 01 zwischen I und J, 02 zwischen P und Q, 03 zwischen C und D, 17 zwischen F und G, 18 zwischen E und F. 04 läuft an R10 vorn vorbei. Die Stifte halten den Draht in der Spur.
+4. In Reihe 10 stehen die Leistenstifte heraus. Dort **zwischen zwei Stiften** durchführen: 01 zwischen I und J, 02 zwischen P und Q, 03 zwischen C und D, 17 zwischen F und G, 18 zwischen E und F. 04 kommt von S1, läuft außen an S10 vorbei (zwischen S und T) und dann vor R10 entlang. Die Stifte halten den Draht in der Spur.
 5. Kreuzungen sind erlaubt, die Drähte sind isoliert. Höchstens zwei übereinander.
 6. Nach jedem Draht im Plan abhaken.
 
@@ -307,16 +307,17 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 | Nr. | von | nach | Zweck | Farbe | Länge | □ |
 |---|---|---|---|---|---|---|
+| 19 | A1 | A9 | 5V-Pin → 22 Ω Strang 1 | **rot** | 35 mm | □ |
 | 07 | A9 | C8 | 5V → 22 Ω Strang 2 | **rot** | 20 mm | □ |
 | 08 | C4 | A13 | 22 Ω Strang 2 → Anode Ecke rechts | **gelb** | 35 mm | □ |
 | 09 | A14 | T13 | Kathode Ecke rechts → Anode Ecke links | **gelb** | 60 mm | □ |
 | 10 | T14 | Q12 | Kathode Ecke links → Kollektor | **gelb** | 25 mm | □ |
 | 11 | C8 | J8 | 5V → Elko + | **rot** | 30 mm | □ |
-| 12 | K8 | F10 | Elko − → GND-Pin | **schwarz** | 25 mm | □ |
+| 12 | K8 | M10 | Elko − → GND-Pin | **schwarz** | 20 mm | □ |
 | 06 | G12 | S12 | TSOP GND → Emitter, über das Band | **schwarz** | 45 mm | □ |
 | 14 | C12 | G12 | Kathode Status → TSOP GND, über das Band | **schwarz** | 25 mm | □ |
 
-1. Drähte **07–12** wie in Schritt 7 löten. **08** in Reihe 10 zwischen den Stiften A und B durchführen.
+1. Drähte **19 und 07–12** wie in Schritt 7 löten. **19** am Plattenrand neben Spalte A entlangführen, nicht über die Lötstelle A5. **08** in Reihe 10 zwischen den Stiften A und B durchführen.
 2. Alle Beine in Reihe 12 auf 1 mm kürzen. Jetzt einen schmalen Streifen **Kaptonband** über die Lötstellen D12–F12 und einen über H12–R12 kleben. **C12, G12 und S12 bleiben frei.**
 3. **Zuletzt 06 und 14** gerade über das Band legen und löten. Das Band verhindert, dass sich ein Beinstumpf durch die weiche Isolierung drückt.
 
@@ -331,33 +332,35 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 ### Sichtprüfung
 
 - Platte gegen das Licht halten, mit Lupe oder Handy-Zoom jede Lötstelle ansehen: glänzend, kegelförmig, kein Zinn zum Nachbarloch.
-- Besonders B10, C10, D10 und G10 (CMD, SD3, SD2, GPIO12).
+- Besonders A10, B10, C10 und F10 (CLK, SD0, SD1, GPIO0).
 - Beinreste ≤ 1 mm, Drähte flach.
 
 ### Durchgangsprüfung mit dem Multimeter
 
 | Netz | Diese Löcher müssen untereinander Durchgang haben | □ |
 |---|---|---|
-| 5V | A10 · A9 · C8 · Elko + J8 | □ |
-| GND | F10 · Elko − K8 · TSOP GND G12 · Emitter S12 · Status K C12 | □ |
-| 3V3 | S10 · TSOP VS H12 | □ |
-| GPIO14 | H10 · TSOP OUT F12 | □ |
-| GPIO32 | M10 · M9 · N9 | □ |
+| 5V | A1 · A9 · C8 · Elko + J8 | □ |
+| GND | M10 · Elko − K8 · TSOP GND G12 · Emitter S12 · Status K C12 | □ |
+| 3V3 | S1 · TSOP VS H12 | □ |
+| GPIO16 | H10 · TSOP OUT F12 | □ |
+| GPIO21 | N10 · N9 | □ |
 | Basis | N5 · Basis R12 | □ |
-| GPIO13 | E10 · E9 | □ |
+| GPIO2 | E10 · E9 | □ |
 | Status rot | E5 · B12 | □ |
-| GPIO25 / grün | K10 · F5 │ F9 · D12 | □ |
-| GPIO27 / blau | I10 · G5 │ G9 · E12 | □ |
+| GPIO18 / grün | K10 · F5 │ F9 · D12 | □ |
+| GPIO17 / blau | I10 · G5 │ G9 · E12 | □ |
 | IR-Strang 1 | A5 · L12 │ M12 · O12 │ P12 · Kollektor Q12 | □ |
 | IR-Strang 2 | C4 · A13 │ A14 · T13 │ T14 · Kollektor Q12 | □ |
 
 | Darf KEINEN Durchgang haben | □ |
 |---|---|
-| 5V A10 ↔ GND F10 | □ |
-| 3V3 S10 ↔ GND F10 | □ |
-| 5V A10 ↔ 3V3 S10 | □ |
+| 5V A1 ↔ GND M10 | □ |
+| 3V3 S1 ↔ GND M10 | □ |
+| 5V A1 ↔ 3V3 S1 | □ |
+| A10 ↔ A9 (CLK darf nicht am 5V-Netz hängen) | □ |
+| F10 ↔ GND M10 (GPIO0 muss frei sein) | □ |
 | Kollektor Q12 ↔ Emitter S12 | □ |
-| B10, C10, D10, G10 ↔ jedes Nachbarloch und GND F10 | □ |
+| A10, B10, C10, F10 ↔ jedes Nachbarloch und GND M10 | □ |
 
 *„│“ trennt Abschnitte, die über eine LED laufen – zwischen ihnen piept der Prüfer nicht.*
 
@@ -367,7 +370,7 @@ Die LEDs liegen waagerecht und schauen durch die Wand. Ihre Lage gibt die **Wann
 
 1. ESP in die Buchsenleisten stecken, **USB-Buchse rechts** am USB-Ende der Platte.
 2. USB-Kabel an den **Rechner**. Nach 10 s mit dem Finger fühlen: Wird ein Bauteil warm, sofort abziehen.
-3. ESPHome per USB flashen (TX GPIO32, RX GPIO14 invertiert mit Pullup, Status-LED rot GPIO13, grün GPIO25, blau GPIO27). Der erste Flash geht nur über USB, alle weiteren drahtlos.
+3. ESPHome per USB flashen (TX GPIO21, RX GPIO16 invertiert mit Pullup, Status-LED rot GPIO2, grün GPIO18, blau GPIO17). Der erste Flash geht nur über USB, alle weiteren drahtlos.
 4. Erst danach an ein Netzteil mit mindestens 1 A umstecken.
 5. Status-LED in HA nacheinander rot, grün und blau schalten – jede Farbe muss leuchten. Leuchtet eine falsche Farbe, in der ESPHome-Konfiguration die Pins tauschen statt umzulöten.
 6. **IR-LEDs prüfen:** Einen IR-Befehl senden und dabei mit der **Frontkamera** des Handys auf die LEDs schauen. Die Kamera zeigt IR als violettes Flackern. Alle vier müssen blinken – sie hängen in zwei Strängen, ein dunkler Strang zeigt also auf dessen Draht oder Brücke.
@@ -391,8 +394,9 @@ Im Normalbetrieb bleibt die LED dunkel; sie meldet nur Abweichungen. Die Farben 
 
 | Fehlerbild | Wahrscheinliche Ursache |
 |---|---|
-| ESP startet nicht / Bootschleife | Zinn an B10, C10, D10 oder G10 (Flash, GPIO12) oder 5V–GND-Schluss |
-| Keine IR-LED leuchtet | BC337 verdreht, Draht 02 oder Brücke GPIO32 |
+| ESP startet nicht / Bootschleife | Zinn an A10, B10, C10 (Flash) oder 5V–GND-Schluss |
+| Flashen bricht ab, Log zeigt „waiting for download“ | F10 (GPIO0) hat Kontakt zu Masse, oder A10 (CLK) hängt am 5V-Netz |
+| Keine IR-LED leuchtet | BC337 verdreht, Draht 02 oder Brücke GPIO21 |
 | Nur IR 1 + IR 2 oder nur die Eck-LEDs | Drähte 07–10 bzw. 01 / Brücken des anderen Strangs |
 | Ein Strang dunkel, obwohl seine Drähte und Brücken Durchgang haben | eine LED dieses Strangs verpolt (langes Bein = Anode) |
 | Empfänger liefert nichts | TSOP verdreht (Kuppel nach vorn, OUT links), Draht 13 oder 04 |

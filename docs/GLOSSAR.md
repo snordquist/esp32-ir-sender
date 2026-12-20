@@ -48,7 +48,7 @@ alphabetisch.
 | **RMT** | Remote Control Peripheral des ESP32. Diese Hardware erzeugt und liest IR-Signale zeitgenau. |
 | **Silikonlitze** | Feindrähtiger Draht mit Silikonisolierung. Er ist flexibel und schmilzt nicht am Lötkolben. |
 | **Spalte** | Lochspalte der Platte, A–T, auf eine Längsseite gedruckt. A liegt am USB-Ende. |
-| **Status-LED** | Sichtbare LED an GPIO13, aus Home Assistant schaltbar. Beim ersten Start zeigt sie, dass Firmware und Verdrahtung stimmen. Statt einer einfarbigen LED geht eine RGB-LED mit gemeinsamer Kathode, von der nur Rot angeschlossen wird. |
+| **Status-LED** | Sichtbare LED an GPIO2, aus Home Assistant schaltbar. Beim ersten Start zeigt sie, dass Firmware und Verdrahtung stimmen. Statt einer einfarbigen LED geht eine RGB-LED mit gemeinsamer Kathode, von der nur Rot angeschlossen wird. |
 | **Strang (LED-Strang)** | Zwei LEDs hintereinander geschaltet, mit einem gemeinsamen Vorwiderstand. Strang 1: IR 1 + IR 2, Strang 2: die Eck-LEDs. |
 | **Strapping-Pin** | Pin, den der ESP32 beim Start einliest, um die Betriebsart zu wählen. Hier wichtig: **GPIO12**. Eine Brücke dort kann das Booten verhindern. |
 | **Träger (Trägerfrequenz)** | IR-Fernbedienungen schalten das Licht schnell ein und aus, meist mit 38 kHz, damit der Empfänger Sonnen- und Lampenlicht ausblenden kann. |

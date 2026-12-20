@@ -62,10 +62,10 @@ wifi:
     - script.stop: wlan_fehler
     - light.turn_off: status_led
 
-# Sender: BC337 an GPIO32 schaltet zwei Stränge aus je 2× TSAL6200 (≈80 mA je Strang)
+# Sender: BC337 an GPIO21 schaltet zwei Stränge aus je 2× TSAL6200 (≈80 mA je Strang)
 remote_transmitter:
   id: ir_tx
-  pin: GPIO32
+  pin: GPIO21
   carrier_duty_percent: 50%
   non_blocking: true
   # Sendet: kurzer weißer Blitz.
@@ -79,27 +79,27 @@ remote_transmitter:
 remote_receiver:
   id: ir_rx
   pin:
-    number: GPIO14
+    number: GPIO16
     inverted: true
     mode:
       input: true
       pullup: true
   dump: all
 
-# Status-LED: RGB mit gemeinsamer Kathode. Rot über 220 Ω an GPIO13,
-# Grün über 68 Ω an GPIO25, Blau über 68 Ω an GPIO27.
+# Status-LED: RGB mit gemeinsamer Kathode. Rot über 220 Ω an GPIO2,
+# Grün über 68 Ω an GPIO18, Blau über 68 Ω an GPIO17.
 # WLAN, Verbindung und Senden zeigt das Gerät selbst an (bei api, wifi, remote_transmitter).
 # Weitere Farben, z. B. lila für den Anlernmodus, setzt Home Assistant (light.turn_on mit rgb_color).
 output:
   - platform: ledc
     id: status_rot
-    pin: GPIO13
+    pin: GPIO2
   - platform: ledc
     id: status_gruen
-    pin: GPIO25
+    pin: GPIO18
   - platform: ledc
     id: status_blau
-    pin: GPIO27
+    pin: GPIO17
 
 light:
   - platform: rgb

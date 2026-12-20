@@ -93,6 +93,19 @@ remote_receiver:
     - lambda: |-
         if (!id(sendet) && x.size() >= 16) id(letzter_code) = x;
 
+# Infrared-Proxy: macht Sender und Empfänger für die Infrarot-Integrationen von
+# Home Assistant nutzbar (Entitäten der Domäne „infrared“). Die Geräte-Integrationen
+# dort bringen ihre Codes selbst mit und senden über diesen Sender.
+# In ESPHome noch als experimentell gekennzeichnet.
+infrared:
+  - platform: ir_rf_proxy
+    name: Sender
+    remote_transmitter_id: ir_tx
+  - platform: ir_rf_proxy
+    name: Empfänger
+    remote_receiver_id: ir_rx
+    receiver_frequency: 38kHz
+
 globals:
   - id: letzter_code
     type: std::vector<int32_t>
@@ -120,27 +133,70 @@ button:
 
   # Beispiel für feste Codes: LED-Christbaumkerzen mit IR-Fernbedienung.
   # Aufgenommen mit „dump: all“, dann geglättet: Kopf 9,07/4,05 ms, 8 Bit
-  # (0 = 520/500 µs, 1 = 1000/1080 µs), Schlusspuls 520 µs. Jede Taste zweimal.
+  # (0 = 520/500 µs, 1 = 1000/1080 µs), Schlusspuls 520 µs. Die Fernbedienung sendet jede Taste zweimal.
+  # An, aus und Flackern setzen einen festen Zustand und gehen fünfmal raus, damit auch
+  # verdeckte Kerzen sie mitbekommen; heller und dunkler zählen Stufen und bleiben bei zwei.
+  # Tasten der Fernbedienung: ON, OFF, +, −, 6H (Timer), TWINKLE (Flackern).
   - platform: template
     name: Kerzen an
     icon: mdi:candle
     on_press:
       - remote_transmitter.transmit_raw:
           carrier_frequency: 38kHz
-          repeat: { times: 2, wait_time: 40ms }
+          repeat: { times: 5, wait_time: 40ms }
           # 0000 0011
-          code: [9070, -4050, 520, -500, 520, -500, 520, -500, 520, -500, 520, -500, 520, -500,
-                 1000, -1080, 1000, -1080, 520]
+          code: [9070, -4050, 520, -500, 520, -500, 520, -500, 520, -500,
+                 520, -500, 520, -500, 1000, -1080, 1000, -1080, 520]
   - platform: template
     name: Kerzen aus
     icon: mdi:candle
     on_press:
       - remote_transmitter.transmit_raw:
           carrier_frequency: 38kHz
-          repeat: { times: 2, wait_time: 40ms }
+          repeat: { times: 5, wait_time: 40ms }
           # 0000 1100
-          code: [9070, -4050, 520, -500, 520, -500, 520, -500, 520, -500, 1000, -1080, 1000, -1080,
-                 520, -500, 520, -500, 520]
+          code: [9070, -4050, 520, -500, 520, -500, 520, -500, 520, -500,
+                 1000, -1080, 1000, -1080, 520, -500, 520, -500, 520]
+  - platform: template
+    name: Kerzen heller
+    icon: mdi:brightness-7
+    on_press:
+      - remote_transmitter.transmit_raw:
+          carrier_frequency: 38kHz
+          repeat: { times: 2, wait_time: 40ms }
+          # 0000 1010
+          code: [9070, -4050, 520, -500, 520, -500, 520, -500, 520, -500,
+                 1000, -1080, 520, -500, 1000, -1080, 520, -500, 520]
+  - platform: template
+    name: Kerzen dunkler
+    icon: mdi:brightness-5
+    on_press:
+      - remote_transmitter.transmit_raw:
+          carrier_frequency: 38kHz
+          repeat: { times: 2, wait_time: 40ms }
+          # 0000 1011
+          code: [9070, -4050, 520, -500, 520, -500, 520, -500, 520, -500,
+                 1000, -1080, 520, -500, 1000, -1080, 1000, -1080, 520]
+  - platform: template
+    name: Kerzen 6 Stunden
+    icon: mdi:timer-outline
+    on_press:
+      - remote_transmitter.transmit_raw:
+          carrier_frequency: 38kHz
+          repeat: { times: 2, wait_time: 40ms }
+          # 0000 1101
+          code: [9070, -4050, 520, -500, 520, -500, 520, -500, 520, -500,
+                 1000, -1080, 1000, -1080, 520, -500, 1000, -1080, 520]
+  - platform: template
+    name: Kerzen Flackern
+    icon: mdi:creation
+    on_press:
+      - remote_transmitter.transmit_raw:
+          carrier_frequency: 38kHz
+          repeat: { times: 5, wait_time: 40ms }
+          # 0001 0001
+          code: [9070, -4050, 520, -500, 520, -500, 520, -500, 1000, -1080,
+                 520, -500, 520, -500, 520, -500, 1000, -1080, 520]
 
 # Status-LED: RGB mit gemeinsamer Kathode. Rot über 220 Ω an GPIO2,
 # Grün über 68 Ω an GPIO18, Blau über 68 Ω an GPIO17.
@@ -181,7 +237,3 @@ light:
               duration: 500ms
             - state: false
               duration: 500ms
-
-# Für die Home-Assistant-Integration „Infrared“ (ab HA 2026.4) kommt hier der
-# ESPHome-Proxy für ir_tx/ir_rx dazu. Die Komponente ist noch experimentell und
-# braucht eine aktuelle ESPHome-Version – Syntax bitte in der ESPHome-Doku prüfen.

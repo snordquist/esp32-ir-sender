@@ -9,6 +9,9 @@ esphome:
     - id: kerzen
       name: Weihnachtsbaum Kerzen
       relation: via   # über den IR-Sender erreichbar, kein Teil von ihm
+    - id: lichterkette
+      name: Geschenke Lichterkette
+      relation: via
   # Nach dem Start: blau pulsierend, bis das WLAN steht.
   on_boot:
     priority: -100
@@ -209,6 +212,123 @@ button:
           # 0001 0001
           code: [9070, -4050, 520, -500, 520, -500, 520, -500, 1000, -1080,
                  520, -500, 520, -500, 520, -500, 1000, -1080, 520]
+  # Lichterkette in den Deko-Geschenken: Fernbedienung mit 13 Tasten (ON, TIMER, OFF,
+  # MODE 1–8, DIM −/+), Protokoll NEC, Adresse 0xFF00. Dimmen und Timer zählen bzw.
+  # schalten um und gehen deshalb nur einmal raus, alles andere zweimal.
+  - platform: template
+    name: An
+    device_id: lichterkette
+    icon: mdi:string-lights
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xBA45
+          repeat: { times: 2, wait_time: 60ms }
+  - platform: template
+    name: Aus
+    device_id: lichterkette
+    icon: mdi:string-lights-off
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xB847
+          repeat: { times: 2, wait_time: 60ms }
+  - platform: template
+    name: Timer
+    device_id: lichterkette
+    icon: mdi:timer-outline
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xB946
+  - platform: template
+    name: Modus 1
+    device_id: lichterkette
+    icon: mdi:numeric-1-circle-outline
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xBB44
+          repeat: { times: 2, wait_time: 60ms }
+  - platform: template
+    name: Modus 2
+    device_id: lichterkette
+    icon: mdi:numeric-2-circle-outline
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xBC43
+          repeat: { times: 2, wait_time: 60ms }
+  - platform: template
+    name: Modus 3
+    device_id: lichterkette
+    icon: mdi:numeric-3-circle-outline
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xF807
+          repeat: { times: 2, wait_time: 60ms }
+  - platform: template
+    name: Modus 4
+    device_id: lichterkette
+    icon: mdi:numeric-4-circle-outline
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xF609
+          repeat: { times: 2, wait_time: 60ms }
+  - platform: template
+    name: Modus 5
+    device_id: lichterkette
+    icon: mdi:numeric-5-circle-outline
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xE916
+          repeat: { times: 2, wait_time: 60ms }
+  - platform: template
+    name: Modus 6
+    device_id: lichterkette
+    icon: mdi:numeric-6-circle-outline
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xF20D
+          repeat: { times: 2, wait_time: 60ms }
+  - platform: template
+    name: Modus 7
+    device_id: lichterkette
+    icon: mdi:numeric-7-circle-outline
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xF30C
+          repeat: { times: 2, wait_time: 60ms }
+  - platform: template
+    name: Modus 8
+    device_id: lichterkette
+    icon: mdi:numeric-8-circle-outline
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xA15E
+          repeat: { times: 2, wait_time: 60ms }
+  - platform: template
+    name: Dunkler
+    device_id: lichterkette
+    icon: mdi:brightness-5
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xF708
+  - platform: template
+    name: Heller
+    device_id: lichterkette
+    icon: mdi:brightness-7
+    on_press:
+      - remote_transmitter.transmit_nec:
+          address: 0xFF00
+          command: 0xA55A
 
 # Status-LED: RGB mit gemeinsamer Kathode. Rot über 220 Ω an GPIO2,
 # Grün über 68 Ω an GPIO18, Blau über 68 Ω an GPIO17.

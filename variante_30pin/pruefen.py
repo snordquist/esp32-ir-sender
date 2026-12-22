@@ -5,6 +5,7 @@ import sys
 import loetplan_daten as d
 
 MIN_BLANK = 1.6    # blanke Brücke zu fremder Lötstelle (Mitte zu Mitte)
+MIN_KREUZ = 1.0    # zwischen zwei Kreuzungen, sonst liegen drei Drähte übereinander
 MIN_DRAHT = 1.0    # isolierter Draht zu fremder Lötstelle
 
 
@@ -17,6 +18,25 @@ def abstand(p, a, b):
     l2 = (bx - ax) ** 2 + (by - ay) ** 2
     t = max(0, min(1, ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / l2))
     return math.dist((px, py), (ax + t * (bx - ax), ay + t * (by - ay)))
+
+
+def kreuzungen():
+    """Alle Stellen, an denen sich zwei Drähte kreuzen: [(Draht, Draht, Punkt in mm)]."""
+    teile = [(k, mm(a), mm(b)) for k, (pts, _, _) in d.DRAHT.items() for a, b in zip(pts, pts[1:])]
+    aus = []
+    for i, (k, a, b) in enumerate(teile):
+        for l, c, e in teile[i + 1:]:
+            r, s = (b[0] - a[0], b[1] - a[1]), (e[0] - c[0], e[1] - c[1])
+            n = r[0] * s[1] - r[1] * s[0]
+            if k == l or abs(n) < 1e-9:
+                continue
+            t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / n
+            u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / n
+            p = (a[0] + t * r[0], a[1] + t * r[1])
+            enden = [mm(w[j]) for x in (k, l) for w in (d.DRAHT[x][0],) for j in (0, -1)]
+            if -1e-6 <= t <= 1 + 1e-6 and -1e-6 <= u <= 1 + 1e-6 and min(math.dist(p, q) for q in enden) > 0.01:
+                aus.append((k, l, p))
+    return aus
 
 
 def netze():
@@ -61,6 +81,11 @@ def main():
                 m = min(abstand(p, a, b) for a, b in zip(pts, pts[1:]))
                 if m < grenze:
                     fehler.append(f"{art} {k}: nur {m:.2f} mm zu {d.loch(p)} ({name})")
+    kreuz = kreuzungen()
+    for i, (a, b, p) in enumerate(kreuz):
+        for c, e, q in kreuz[i + 1:]:
+            if len({a, b, c, e}) == 3 and math.dist(p, q) < MIN_KREUZ:
+                fehler.append(f"Drähte {', '.join(sorted({a, b, c, e}))} liegen übereinander (Kreuzungen nur {math.dist(p, q):.2f} mm auseinander)")
     print("Fehler:" if fehler else "Netze und Abstände in Ordnung.")
     print("\n".join("  " + f for f in fehler))
     return bool(fehler)

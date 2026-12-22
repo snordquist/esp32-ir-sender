@@ -5,7 +5,7 @@ wie beim [38-Pin-Sender](../README.md), nur Lötplan und Haube sind neu.
 
 > **Stand 22.12.2026:** Entworfen und im Modell geprüft, **nicht gebaut**. Die Maße stammen von der Produktseite.
 
-**→ [Lötplan als PDF](loetplan_30pin.pdf)** · [Oberseite](oben.png) · [Unterseite](unten.png)
+**→ [Lötanleitung Schritt für Schritt](ANLEITUNG.md)** · [Zum Abhaken als Issue](https://github.com/snordquist/esp32-ir-sender/issues/new?template=sender_30pin.md) · [Lötplan als PDF](loetplan_30pin.pdf) · [Oberseite](oben.png) · [Unterseite](unten.png)
 
 ## Zuerst am echten Board prüfen
 
@@ -21,7 +21,7 @@ wie beim [38-Pin-Sender](../README.md), nur Lötplan und Haube sind neu.
 |---|---|---|
 | Buchsenleisten | 2 × 19 Pole in Reihe 1 und 10 | 2 × 15 Pole in Reihe 1 und 11, Spalten D bis R |
 | Masse, 5 V, 3,3 V | M10, A1, S1 | E11, D1, D11 |
-| TSOP4838 und BC337 | Reihe 12 | Reihe 13 |
+| TSOP4838 und Transistor | Reihe 12 | Reihe 13 |
 | Ecke links | Anode T13, Kathode T14 | **umgekehrt:** Anode T14, Kathode T13 |
 | Drähte | 19 | 14 |
 | Wanne | [`ir_sender_wanne.stl`](../druck/ir_sender_wanne.stl) | dieselbe |
@@ -32,6 +32,8 @@ wie beim [38-Pin-Sender](../README.md), nur Lötplan und Haube sind neu.
 ```bash
 python3 variante_30pin/pruefen.py               # Netze und Abstände
 .venv/bin/python variante_30pin/zeichnen.py     # Pläne und PDF
+# 3D-Bilder: bilder3d.py in FreeCAD mit Oberfläche ausführen, siehe Kopf der Datei
+.venv/bin/python variante_30pin/anleitung_bauen.py   # ANLEITUNG.md und Issue-Vorlage
 /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd variante_30pin/gehaeuse.py  # Haube, mit Kollisionsprüfung
 ```
 

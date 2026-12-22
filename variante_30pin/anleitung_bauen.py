@@ -34,6 +34,16 @@ def bruecken():
     return "\n".join(f"- [ ] **{' – '.join(L(p) for p in w)}** · {k}" for k, w in d.BRUECKE.items())
 
 
+def klartext(name):
+    """Name aus loetplan_daten.pins() → so, wie das Teil in der Anleitung heißt."""
+    teil, bein = name.split("@")[0].split(".", 1)
+    if teil == "ESP":
+        return bein
+    if teil in d.WIDERSTAND:
+        return d.WIDERSTAND[teil][0]
+    return {"BC337": "Transistor", "IR1": "IR 1", "IR2": "IR 2", "EckeR": "Ecke rechts", "EckeL": "Ecke links"}.get(teil, teil) + " " + bein
+
+
 def durchgang():
     _, wurzel = pruefen.netze()
     n = {}
@@ -43,9 +53,8 @@ def durchgang():
     for v in n.values():
         if len(v) > 1:
             v.sort(key=lambda x: not x[0].startswith("ESP."))
-            v = [(x.replace("BC337", "Transistor"), l) for x, l in v]
-            z.append("- [ ] " + " · ".join(f"**{l}** ({name.replace('ESP.', '').split('@')[0].replace('.1', '').replace('.2', '').replace('.', ' ')})"
-                                          for name, l in v))
+            v = [(klartext(x), l) for x, l in v]
+            z.append("- [ ] " + " · ".join(f"**{l}** ({name})" for name, l in v))
     return "\n".join(z)
 
 

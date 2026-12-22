@@ -5,7 +5,7 @@ wie beim [38-Pin-Sender](../README.md), nur Lötplan und Haube sind neu.
 
 > **Stand 22.12.2026:** Entworfen und im Modell geprüft, **nicht gebaut**. Die Maße stammen von der Produktseite.
 
-**→ [Lötanleitung Schritt für Schritt](ANLEITUNG.md)** · [Zum Abhaken als Issue](https://github.com/snordquist/esp32-ir-sender/issues/new?template=sender_30pin.md) · [Lötplan als PDF](loetplan_30pin.pdf) · [Oberseite](oben.png) · [Unterseite](unten.png)
+**→ [Lötanleitung Schritt für Schritt](ANLEITUNG.md)** · [Zum Abhaken als Issue](https://github.com/snordquist/esp32-ir-sender/issues/new?template=sender_30pin.md) · [Anleitung als PDF](loetanleitung_30pin.pdf) · [Lötplan als PDF](loetplan_30pin.pdf) · [Oberseite](oben.png) · [Unterseite](unten.png)
 
 ## Zuerst am echten Board prüfen
 
@@ -34,6 +34,7 @@ python3 variante_30pin/pruefen.py               # Netze und Abstände
 .venv/bin/python variante_30pin/zeichnen.py     # Pläne und PDF
 # 3D-Bilder: bilder3d.py in FreeCAD mit Oberfläche ausführen, siehe Kopf der Datei
 .venv/bin/python variante_30pin/anleitung_bauen.py   # ANLEITUNG.md und Issue-Vorlage
+.venv/bin/python variante_30pin/pdf_bauen.py          # Anleitung als PDF zum Abhaken mit dem Stift
 /Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd variante_30pin/gehaeuse.py  # Haube, mit Kollisionsprüfung
 ```
 

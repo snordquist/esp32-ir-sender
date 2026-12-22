@@ -26,17 +26,17 @@ ESP = {(ERSTE + i, VORN): n for i, n in enumerate(PINS_VORN)} | {(ERSTE + i, HIN
 
 # Name: (Aufschrift, Loch 1, Loch 2)
 WIDERSTAND = {
-    "R22a": ("22 Ω", (13, 6), (13, 10)),
+    "R22a": ("22 Ω", (9, 6), (15, 6)),
     "R22b": ("22 Ω", (1, 8), (1, 12)),
-    "R220": ("220 Ω", (7, 9), (3, 9)),
-    "R68bl": ("68 Ω", (10, 8), (6, 8)),
-    "R68gr": ("68 Ω", (12, 7), (8, 7)),
-    "R470": ("470 Ω", (14, 9), (18, 9)),
+    "R220": ("220 Ω", (11, 8), (7, 8)),
+    "R68bl": ("68 Ω", (2, 7), (2, 11)),
+    "R68gr": ("68 Ω", (3, 7), (3, 11)),
+    "R470": ("470 Ω", (19, 5), (19, 9)),
 }
 # Name: {Bein: Loch}
 BAUTEIL = {
-    "Elko": {"+": (4, 8), "−": (5, 8)},
-    "Status": {"rot": (2, 12), "K": (3, 12), "grün": (4, 12), "blau": (5, 12)},
+    "Elko": {"+": (4, 2), "−": (5, 2)},
+    "Status": {"rot": (5, 12), "K": (4, 12), "grün": (3, 12), "blau": (2, 12)},
     "TSOP": {"OUT": (6, 13), "GND": (7, 13), "VS": (8, 13)},
     "BC337": {"C": (17, 13), "B": (18, 13), "E": (19, 13)},
     "IR1": {"A": (12, 12), "K": (13, 12)},
@@ -44,39 +44,46 @@ BAUTEIL = {
     "EckeR": {"A": (1, 13), "K": (1, 14)},
     "EckeL": {"A": (20, 14), "K": (20, 13)},
 }
-# Blanke Brücken auf der Unterseite
+# Verbindungen ohne Draht. Nachbarlöcher (2,54 mm): Zinnbrücke. Weiter weg: das Bein im ersten Loch nicht kürzen, sondern umbiegen
+# und nur an beiden Enden löten.
 BRUECKE = {
-    "5 V": [(1, 8), (2, 8), (3, 8), (4, 8)],
-    "GND": [(5, 8), (5, 9), (5, 10), (5, 11)],
-    "GPIO2": [(7, 11), (7, 10), (7, 9)],
-    "GPIO17": [(10, 11), (10, 10), (10, 9), (10, 8)],
-    "GPIO18": [(12, 11), (12, 10), (12, 9), (12, 8), (12, 7)],
-    "GPIO21": [(14, 11), (14, 10), (14, 9)],
-    "22 Ω → Ecke rechts": [(1, 12), (1, 13)],
-    "IR 1 → IR 2": [(13, 12), (14, 12), (15, 12)],
-    "IR 2 → Kollektor": [(16, 12), (17, 12), (17, 13)],
+    "VIN (5 V) – Elko +": [(4, 1), (4, 2)],
+    "GND – Elko −": [(5, 1), (5, 2)],
+    "22 Ω – Ecke rechts": [(1, 12), (1, 13)],
+    "68 Ω – Status blau": [(2, 11), (2, 12)],
+    "68 Ω – Status grün": [(3, 11), (3, 12)],
+    "Ecke links – T12": [(20, 13), (20, 12)],
+    "Status-Kathode – GND": [(4, 12), (5, 11)],
+    "IR 1 – IR 2": [(13, 12), (15, 12)],
+    "IR 2 – Kollektor": [(16, 12), (17, 13)],
+    "Emitter – S11": [(19, 13), (19, 11)],
 }
-# Isolierte Drähte: (Weg, Farbe, Zweck). Zwischenpunkte führen zwischen den Lötstellen hindurch.
+# Isolierte Drähte in Lötreihenfolge: (Weg, Farbe, Zweck). Alle gerade von Loch zu Loch, denn ein Knick wird nirgends gehalten.
 DRAHT = {
-    "01": ([(4, 1), (4, 8)], "rot", "VIN (5 V) → Elko +"),
-    "02": ([(4, 1), (13, 6)], "rot", "VIN (5 V) → 22 Ω"),
-    "03": ([(13, 10), (12, 12)], "gelb", "22 Ω → IR 1 Anode"),
-    "04": ([(3, 9), (2, 12)], "grün", "220 Ω → Status rot"),
-    "05": ([(6, 8), (5.5, 11), (5, 12)], "grün", "68 Ω → Status blau"),
-    "06": ([(8, 7), (6.4, 8.8), (5.9, 9.3), (4.5, 9.5), (3.5, 10.4), (3.5, 11.5), (4, 12)], "grün", "68 Ω → Status grün"),
-    "07": ([(3, 12), (5, 11)], "schwarz", "Status-Kathode → GND"),
-    "08": ([(9, 11), (6, 13)], "blau", "GPIO16 → TSOP OUT"),
-    "09": ([(5, 10), (6.5, 10.4), (6.5, 12.5), (7, 13)], "schwarz", "GND → TSOP GND"),
-    "10": ([(4, 11), (5, 11.5), (7.5, 12), (8, 13)], "weiß", "3V3 → TSOP VS"),
-    "11": ([(18, 9), (18.7, 11), (18, 13)], "blau", "470 Ω → Basis"),
-    "12": ([(20, 13), (19.3, 12), (17, 12)], "gelb", "Ecke links K → Kollektor"),
-    "13": ([(7, 13), (7.7, 13.5), (18.3, 13.5), (19, 13)], "schwarz", "GND → Emitter"),
-    "14": ([(1, 14), (20, 14)], "gelb", "Ecke rechts K → Ecke links A"),
+    "01": ([(7, 8), (5, 12)], "grün", "220 Ω → Status rot"),
+    "02": ([(4, 11), (8, 13)], "weiß", "3V3 → TSOP VS"),
+    "03": ([(9, 11), (6, 13)], "blau", "GPIO16 → TSOP OUT"),
+    "04": ([(12, 11), (3, 7)], "grün", "GPIO18 → 68 Ω (Status grün)"),
+    "05": ([(15, 6), (12, 12)], "gelb", "22 Ω → IR 1 Anode"),
+    "06": ([(10, 11), (2, 7)], "grün", "GPIO17 → 68 Ω (Status blau)"),
+    "07": ([(7, 11), (11, 8)], "grün", "GPIO2 → 220 Ω (Status rot)"),
+    "08": ([(4, 2), (9, 6)], "rot", "5 V → 22 Ω (IR 1 und IR 2)"),
+    "09": ([(4, 1), (1, 8)], "rot", "VIN (5 V) → 22 Ω (Ecken)"),
+    "10": ([(5, 2), (19, 11)], "schwarz", "GND → Emitter"),
+    "11": ([(14, 11), (19, 5)], "blau", "GPIO21 → 470 Ω"),
+    "12": ([(19, 9), (18, 13)], "blau", "470 Ω → Basis"),
+    "13": ([(20, 12), (16, 12)], "gelb", "Ecke links K → IR 2 K und Kollektor"),
+    "14": ([(7, 13), (19, 13)], "schwarz", "GND → TSOP GND"),
+    "15": ([(1, 14), (20, 14)], "gelb", "Ecke rechts K → Ecke links A"),
 }
+# Diese Drähte laufen über fertige Lötstellen: vorher Kaptonband darüber, zum Schluss löten.
+KAPTON = {"14": [(8, 13), (17, 13), (18, 13)]}
+VORAB = {"14"}     # erstes Ende vor allen anderen Drähten anlöten, sonst liegen dort schon zwei Drähte
 # Was am Ende verbunden sein muss – und sonst nichts.
 SOLL = [
     {"ESP.VIN", "Elko.+", "R22a.1", "R22b.1"},
-    {"ESP.GND@E11", "Elko.−", "Status.K", "TSOP.GND", "BC337.E"},
+    # Beide GND-Netze verbindet das gesteckte ESP-Board.
+    {"ESP.GND@E1", "Elko.−", "TSOP.GND", "BC337.E"}, {"ESP.GND@E11", "Status.K"},
     {"ESP.3V3", "TSOP.VS"},
     {"ESP.GPIO16", "TSOP.OUT"},
     {"ESP.GPIO21", "R470.1"}, {"R470.2", "BC337.B"},
@@ -87,6 +94,11 @@ SOLL = [
     {"R22b.2", "EckeR.A"}, {"EckeR.K", "EckeL.A"},
     {"IR2.K", "EckeL.K", "BC337.C"},
 ]
+
+
+def umbiegen():
+    """Löcher, deren Bein lang bleibt, weil es zum übernächsten oder schrägen Loch reicht."""
+    return [w[0] for w in BRUECKE.values() if abs(w[0][0] - w[1][0]) + abs(w[0][1] - w[1][1]) > 1]
 
 
 def loch(p):

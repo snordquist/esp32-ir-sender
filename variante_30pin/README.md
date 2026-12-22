@@ -20,10 +20,11 @@ wie beim [38-Pin-Sender](../README.md), nur Lötplan und Haube sind neu.
 | | 38 Pin | 30 Pin |
 |---|---|---|
 | Buchsenleisten | 2 × 19 Pole in Reihe 1 und 10 | 2 × 15 Pole in Reihe 1 und 11, Spalten D bis R |
-| Masse, 5 V, 3,3 V | M10, A1, S1 | E11, D1, D11 |
+| Masse, 5 V, 3,3 V | M10, A1, S1 | E1 und E11, D1, D11 |
 | TSOP4838 und Transistor | Reihe 12 | Reihe 13 |
 | Ecke links | Anode T13, Kathode T14 | **umgekehrt:** Anode T14, Kathode T13 |
-| Drähte | 19 | 14 |
+| Status-LED | rot am USB-Ende | **umgedreht:** blau am USB-Ende |
+| Drähte | 19 | 15, alle gerade, keiner kürzer als 9 mm |
 | Wanne | [`ir_sender_wanne.stl`](../druck/ir_sender_wanne.stl) | dieselbe |
 | Haube | [`ir_sender_haube.stl`](../druck/ir_sender_haube.stl) | [`haube_30pin.stl`](haube_30pin.stl), USB-Öffnung 1,3 mm versetzt und höher |
 

@@ -79,7 +79,10 @@ def modell():
     streifen.rotate(V(0, 0, 0), V(0, 0, 1), 110)   # zeigt nach oben und zur Seite des Minusbeins
     streifen.Placement = lage.multiply(streifen.Placement)
     dazu("widerstand", streifen, (.85, .87, .9))
-    SCHILD["widerstand"] += [("Elko", V(m.x, m.y - 7, z + 3.1)), ("+", ort(e["+"], z)), ("−", ort(e["−"], z))]
+    for i in range(len(TEILE) - 7, len(TEILE)):   # Beine, Körper und Streifen: nach vorn statt nach hinten
+        g, f, c = TEILE[i]
+        TEILE[i] = (g, f.mirror(V(0, m.y, 0), V(0, 1, 0)), c)
+    SCHILD["widerstand"] += [("Elko", V(m.x, m.y + 7, z + 3.1)), ("+", ort(e["+"], z)), ("−", ort(e["−"], z))]
     for reihe, t in ((D.HINTEN, "Reihe 1"), (D.VORN, "Reihe 11")):
         x0, y = D.X(D.ERSTE + 14) - 1.27, D.Y(reihe)
         l = Part.makeBox(15 * D.P, 2.5, 8.5, V(x0, y - 1.25, OBEN))
@@ -154,13 +157,17 @@ def foto(v, name, rot, schilder):
     im = Image.open(f).convert("RGB")
     z = ImageDraw.Draw(im)
     schrift = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 30)
+    belegt = []
     for t, p in schilder:
         r = p - mitte
         x, y = W / 2 + r.dot(xc) / hoehe * H, H / 2 - r.dot(yc) / hoehe * H
         if t in "+−":
             z.text((x, y), t, font=schrift, fill="black", anchor="mm", stroke_width=5, stroke_fill="white")
             continue
-        yt = y - 62
+        yt, breit = y - 62, z.textlength(t, font=schrift) + 24
+        while any(abs(x - u) < (breit + b) / 2 and abs(yt - v) < 52 for u, v, b in belegt):
+            yt -= 10                          # Schilder stapeln statt überdecken
+        belegt.append((x, yt, breit))
         z.line((x, y, x, yt), fill="black", width=3)
         k = z.textbbox((x, yt), t, font=schrift, anchor="mm")
         z.rounded_rectangle((k[0] - 9, k[1] - 7, k[2] + 9, k[3] + 7), 7, fill="white", outline="black", width=2)
@@ -171,6 +178,11 @@ def foto(v, name, rot, schilder):
 
 def bauen():
     modell()
+    fest = [(i, g, f) for i, (g, f, _) in enumerate(TEILE) if g in ("widerstand", "leiste", "tsop", "led")]
+    for n, (i, g, f) in enumerate(fest):
+        for j, h, e in fest[n + 1:]:
+            if g != h and f.BoundBox.intersect(e.BoundBox) and f.common(e).Volume > .01:
+                print("KOLLISION", g, i, h, j, round(f.common(e).Volume, 2))
     trans = Part.makeCompound([f for g, f, _ in TEILE if g == "tsop"][:1])
     print("Transistor – LEDs:", round(min(trans.distToShape(f)[0] for g, f, _ in TEILE if g == "led"), 2), "mm")
     doc = App.newDocument("ir30_bilder")

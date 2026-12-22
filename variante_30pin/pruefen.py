@@ -6,6 +6,7 @@ import loetplan_daten as d
 
 MIN_BLANK = 1.6    # blanke Brücke zu fremder Lötstelle (Mitte zu Mitte)
 MIN_KREUZ = 1.0    # zwischen zwei Kreuzungen, sonst liegen drei Drähte übereinander
+MIN_LAENGE = 9.0   # kürzere Drähte lösen sich am ersten Ende, wenn das zweite heiß wird
 MIN_DRAHT = 1.0    # isolierter Draht zu fremder Lötstelle
 
 
@@ -36,6 +37,23 @@ def kreuzungen():
             enden = [mm(w[j]) for x in (k, l) for w in (d.DRAHT[x][0],) for j in (0, -1)]
             if -1e-6 <= t <= 1 + 1e-6 and -1e-6 <= u <= 1 + 1e-6 and min(math.dist(p, q) for q in enden) > 0.01:
                 aus.append((k, l, p))
+    return aus
+
+
+def stellen():
+    """Alle Lötstellen: Bauteilbeine, Stifte und die Ecken und Enden der Brücken."""
+    return {p: k for k, w in d.BRUECKE.items() for p in w} | d.pins()
+
+
+def enge():
+    """Je Drahtende, was das Löten erschwert: (Draht, Loch, Drahtenden im selben Loch, andere Drahtenden im Nachbarloch, schon liegende Drähte)."""
+    enden = [(k, w[i]) for k, (w, _, _) in d.DRAHT.items() for i in (0, -1)]
+    aus = []
+    for k, p in enden:
+        gleich = sum(q == p for l, q in enden if l != k)
+        neben = sum(0.1 < math.dist(mm(p), mm(q)) < 3.7 for l, q in enden if l != k)
+        davor = sum(p not in (w[0], w[-1]) and min(abstand(p, a, b) for a, b in zip(w, w[1:])) < 1.5 for l, (w, _, _) in d.DRAHT.items() if l < k and not (k in d.VORAB and p == d.DRAHT[k][0][0]))
+        aus.append((k, d.loch(p), gleich, neben, davor))
     return aus
 
 
@@ -75,12 +93,23 @@ def main():
     for art, menge, grenze in (("Brücke", {k: v for k, v in d.BRUECKE.items()}, MIN_BLANK),
                                ("Draht", {k: v[0] for k, v in d.DRAHT.items()}, MIN_DRAHT)):
         for k, pts in menge.items():
-            for p, name in d.pins().items():
-                if wurzel(p) == wurzel(pts[0]):
+            for p, name in stellen().items():
+                if wurzel(p) == wurzel(pts[0]) or p in d.KAPTON.get(k, []):
                     continue
                 m = min(abstand(p, a, b) for a, b in zip(pts, pts[1:]))
                 if m < grenze:
                     fehler.append(f"{art} {k}: nur {m:.2f} mm zu {d.loch(p)} ({name})")
+    for k, (w, _, _) in d.DRAHT.items():
+        if len(w) > 2:
+            fehler.append(f"Draht {k} hat einen Knick, der nirgends gehalten wird")
+        if math.dist(mm(w[0]), mm(w[-1])) < MIN_LAENGE:
+            fehler.append(f"Draht {k} ist mit {math.dist(mm(w[0]), mm(w[-1])):.1f} mm zu kurz zum Löten")
+    for k, w in d.BRUECKE.items():
+        if len(w) > 2 or math.dist(mm(w[0]), mm(w[1])) > 5.1:
+            fehler.append(f"Brücke {k} ist zu lang, besser ein Draht")
+    for k, p, gleich, neben, davor in enge():
+        if gleich or davor:
+            fehler.append(f"Draht {k} an {p}: {gleich} weitere Drahtenden im Loch, {davor} liegende Drähte unter 1,5 mm")
     kreuz = kreuzungen()
     for i, (a, b, p) in enumerate(kreuz):
         for c, e, q in kreuz[i + 1:]:

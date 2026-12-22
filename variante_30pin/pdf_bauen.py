@@ -31,7 +31,7 @@ p:has(img + img) img { max-width: 49% }
 """
 # Bildhöhen in mm, damit jeder Schritt auf seine Seite passt (Vorgabe 84)
 HOEHE = {"oben": 150, "s2_widerstaende": 88, "d2_widerstaende": 66, "d3_leisten": 78, "s3_leisten": 100, "s4_tsop_bc337": 96, "s5_leds": 94,
-         "d5_leds": 64, "d1_led_schnitt": 110, "s6_bruecken": 125, "s7_draehte_a": 125, "s8_draehte_b": 94, "d8_unterseite": 60, "unten": 150}
+         "d5_leds": 64, "d1_led_schnitt": 110, "s6_bruecken": 112, "s7_draehte_a": 108, "s8_draehte_b": 100, "d8_unterseite": 52, "unten": 150}
 
 
 def zuschnitt(pfad, ordner):

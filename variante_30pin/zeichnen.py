@@ -14,8 +14,8 @@ import pruefen
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 HEX = {"gelb": "#f2c200", "blau": "#1f5fe0", "grün": "#14a032", "weiß": "#ffffff", "schwarz": "#111111", "rot": "#e01818"}
-DRAHTSCHRITTE = (("s7_draehte_a", "Schritt 7: Drähte 01 bis 07", ["01", "02", "03", "04", "05", "06", "07"]),
-                 ("s8_draehte_b", "Schritt 8: Drähte 08 bis 14", ["08", "09", "10", "11", "12", "13", "14"]))
+DRAHTSCHRITTE = (("s7_draehte_a", "Schritt 7: Drähte 01 bis 07", [f"{i:02d}" for i in range(1, 8)]),
+                 ("s8_draehte_b", "Schritt 8: Drähte 08 bis 15", [f"{i:02d}" for i in range(8, 16)]))
 GRAU, KUPFER = "#9a9a9a", "#e69500"
 X, Y = d.X, d.Y
 KANTE_USB = X(d.ERSTE) + 9.98          # Platinenkante des ESP am USB-Ende, aus dem Maßfoto
@@ -52,7 +52,7 @@ def esp_pins(ax, fy, blass):
     for reihe in (d.HINTEN, d.VORN):
         x0 = X(d.ERSTE + 14) - 1.27
         ax.add_patch(Rectangle((x0, fy(Y(reihe)) - 1.27), 15 * d.P, 2.54, fc="#222", ec="none", alpha=0.25 if blass else 0.9, zorder=2))
-    belegt = {pts[0] for pts in d.BRUECKE.values()} | {p for w, _, _ in d.DRAHT.values() for p in (w[0], w[-1])} | {(5, 11)}
+    belegt = {p for pts in d.BRUECKE.values() for p in pts} | {p for w, _, _ in d.DRAHT.values() for p in (w[0], w[-1])}
     for (h, c), n in d.ESP.items():
         t = d.AUFDRUCK.get(n, n.replace("GPIO", "D"))
         nutz = (h, c) in belegt
@@ -98,10 +98,10 @@ def oben(ax, titel, schritt=None):
         ax.text(xm, ym, t, ha="center", va="center", fontsize=6.3, rotation=0 if ya == yb else 90, zorder=14, fontweight="bold")
     e = d.BAUTEIL["Elko"]
     xm = (X(e["+"][0]) + X(e["−"][0])) / 2
-    ax.add_patch(Rectangle((xm - 3.15, Y(8) - 12.2), 6.3, 11, fc=ton(2, "#2b4fa8"), ec="#111", zorder=4))
-    ax.text(xm, Y(8) - 7, "100 µF\nliegend", ha="center", va="center", fontsize=6.5, color="white", zorder=14)
-    schild(ax, X(4), Y(8), "+", "#b00000", 8)
-    schild(ax, X(5), Y(8), "−", "#000", 8)
+    ax.add_patch(Rectangle((xm - 3.15, Y(e["+"][1]) + 1.2), 6.3, 11, fc=ton(2, "#2b4fa8"), ec="#111", zorder=4))
+    ax.text(xm, Y(e["+"][1]) + 7, "100 µF\nliegend", ha="center", va="center", fontsize=6.5, color="white", zorder=14)
+    schild(ax, X(e["+"][0]), Y(e["+"][1]), "+", "#b00000", 8)
+    schild(ax, X(e["−"][0]), Y(e["−"][1]), "−", "#000", 8)
     if not da(4):
         ax.set_title(titel, fontsize=11, fontweight="bold")
         return
@@ -146,6 +146,9 @@ def unten(ax, titel, schritt=None, neu=None):
                         path_effects=[pe.withStroke(linewidth=1.8, foreground="white")])
     for pts in d.BRUECKE.values():
         ax.plot([X(h) for h, _ in pts], [fy(Y(c)) for _, c in pts], color=KUPFER if schritt in (None, 6) else "#c9b48a", lw=4, solid_capstyle="round", zorder=4)
+    for k, loecher in d.KAPTON.items():
+        for h, c in loecher if schritt is None or (neu and k in neu) else ():
+            ax.add_patch(Rectangle((X(h) - 1.2, fy(Y(c)) - 1.5), 2.4, 3, fc="#ff9d2e", ec="#a85a00", lw=0.6, alpha=0.75, zorder=6))
     for k, (pts, f, _) in d.DRAHT.items():
         if schritt == 6 or (neu and k > max(neu)):
             continue
@@ -158,7 +161,7 @@ def unten(ax, titel, schritt=None, neu=None):
         for x, y in ((xs[0], ys[0]), (xs[-1], ys[-1])):
             ax.add_patch(Circle((x, y), 0.95, fc="none", ec="#e00000", lw=1.3, zorder=8))
         i = max(range(len(xs) - 1), key=lambda j: math.dist((xs[j], ys[j]), (xs[j + 1], ys[j + 1])))
-        t = {"04": 0.35, "05": 0.35, "07": 0.75, "08": 0.25, "09": 0.6, "10": 0.75, "11": 0.75, "12": 0.3}.get(k, 0.5)
+        t = {"01": 0.12, "02": 0.65, "03": 0.2, "04": 0.8, "06": 0.75, "07": 0.8, "12": 0.35}.get(k, 0.5)
         ax.text(xs[i] + t * (xs[i + 1] - xs[i]), ys[i] + t * (ys[i + 1] - ys[i]), k, fontsize=6.3, ha="center", va="center", fontweight="bold", zorder=16,
                 bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="#000", lw=0.7))
     ax.set_title(titel, fontsize=11, fontweight="bold")
@@ -195,13 +198,13 @@ def main():
     if pruefen.main():
         raise SystemExit("Lötplan fehlerhaft, nichts gezeichnet.")
     for f, name, titel in ((oben, "oben", "Oberseite: Bestückung (ESP gestrichelt)"),
-                           (unten, "unten", "Unterseite: Brücken und Drähte (Platte über die lange Kante gedreht)")):
+                           (unten, "unten", "Unterseite: Verbindungen und Drähte (Platte über die lange Kante gedreht)")):
         bild(name, f, titel)
     os.makedirs(os.path.join(HIER, "bilder"), exist_ok=True)
     for name, titel, schritt in (("s2_widerstaende", "Schritt 2: Widerstände und Elko", 2), ("s3_leisten", "Schritt 3: Buchsenleisten", 3),
                                  ("s4_tsop_bc337", "Schritt 4: IR-Empfänger und Transistor", 4), ("s5_leds", "Schritt 5: LEDs", 5)):
         bild("bilder/" + name, oben, "Oberseite – " + titel, schritt=schritt)
-    bild("bilder/s6_bruecken", unten, "Unterseite – Schritt 6: Brücken", schritt=6)
+    bild("bilder/s6_bruecken", unten, "Unterseite – Schritt 6: Verbindungen ohne Draht", schritt=6)
     for name, titel, nummern in DRAHTSCHRITTE:
         bild("bilder/" + name, unten, "Unterseite – " + titel, schritt=7, neu=nummern)
     with PdfPages(os.path.join(HIER, "loetplan_30pin.pdf"), metadata={"CreationDate": None}) as pdf:
@@ -217,16 +220,16 @@ def main():
         fig = plt.figure(figsize=(11.69, 8.27))
         liste(fig.add_axes([0.04, 0.42, 0.56, 0.5]), "Drähte in Lötreihenfolge", ["Nr.", "von → nach", "Farbe", "Länge", "Zweck"],
               [[k, f"{d.loch(p[0])} → {d.loch(p[-1])}", f, f"{schnitt(p)} mm", z] for k, (p, f, z) in d.DRAHT.items()], [0, 7, 24, 42, 54])
-        liste(fig.add_axes([0.64, 0.58, 0.33, 0.34]), "Blanke Brücken (zuerst löten)", ["Löcher", "verbindet"],
+        liste(fig.add_axes([0.64, 0.58, 0.33, 0.34]), "Zinnbrücken und umgebogene Beine (zuerst)", ["Löcher", "verbindet"],
               [[" – ".join(d.loch(q) for q in p), k] for k, p in d.BRUECKE.items()], [0, 55])
         liste(fig.add_axes([0.04, 0.08, 0.4, 0.27]), "Widerstände", ["Wert", "Löcher", "Aufgabe"],
               [[t, f"{d.loch(a)} – {d.loch(b)}", z] for (t, a, b), z in zip(d.WIDERSTAND.values(), (
                   "IR 1 und IR 2", "Ecken rechts und links", "Status rot", "Status blau", "Status grün", "Basis des Transistors"))], [0, 20, 48])
         liste(fig.add_axes([0.5, 0.03, 0.47, 0.34]), "Durchgang messen, ohne ESP", ["von", "nach", "Soll"],
-              [["D1 (VIN)", "D8, A8, M6", "Durchgang"], ["E11 (GND)", "S13, G13, C12, E8", "Durchgang"], ["D11 (3V3)", "H13", "Durchgang"],
-               ["I11 (RX2)", "F13", "Durchgang"], ["D1 (VIN)", "E11 (GND)", "kein Dauerton (Elko)"], ["D11 (3V3)", "E11 (GND)", "kein Durchgang"],
+              [["D1 (VIN)", "D2, A8, M6", "Durchgang"], ["E1 (GND)", "E2, S13, G13", "Durchgang"], ["E11 (GND)", "D12", "Durchgang"], ["D11 (3V3)", "H13", "Durchgang"],
+               ["I11 (RX2)", "F13", "Durchgang"], ["D1 (VIN)", "E1 (GND)", "kein Dauerton (Elko)"], ["D11 (3V3)", "E11 (GND)", "kein Durchgang"],
                ["D1 (VIN)", "D11 (3V3)", "kein Durchgang"], ["D1 (VIN)", "L12, A13", "je 22 Ω"], ["N11 (D21)", "R13", "470 Ω"],
-               ["G11 (D2)", "B12", "220 Ω"], ["L11 (D18)", "D12", "68 Ω"], ["J11 (TX2)", "E12", "68 Ω"]], [0, 27, 68])
+               ["G11 (D2)", "E12", "220 Ω"], ["L11 (D18)", "C12", "68 Ω"], ["J11 (TX2)", "B12", "68 Ω"]], [0, 27, 68])
         pdf.savefig(fig)
         plt.close(fig)
     print("ok")

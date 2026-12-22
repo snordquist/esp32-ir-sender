@@ -53,6 +53,7 @@ Fernbedienungen und ein zweiteiliges 3D-Druck-Gehäuse. Gesteuert wird er über 
 | [`druck/`](druck/) | STL und STEP für Wanne und Haube, bereits in Drucklage |
 | [`cad/`](cad/) | FreeCAD-Modelle: `ir_sender.FCStd` (Gehäuse mit Elektronik als Maßreferenz), `ir_sender_loetplan.FCStd` (jedes Bauteil, jede Brücke, jeder Draht einzeln) |
 | [`esphome/`](esphome/) | ESPHome-Konfiguration und Vorlage für `secrets.yaml` |
+| [`variante_30pin/`](variante_30pin/) | Zweite Variante für ESP32-Boards mit **30 Pins** (ELEGOO, DevKit V1): eigener Lötplan und eigene Haube. Noch nicht gebaut |
 | [`werkzeuge/`](werkzeuge/) | Python-Skripte für Lochpläne, PDF, Markdown-Anleitung und Netzliste |
 
 ## Schaltung
